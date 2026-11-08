@@ -6,8 +6,8 @@
 
 - [제품 요구사항 문서(PRD)](docs/PRD.md)
 - 목표: 동작 원리 이해 → 병목 분석 → 설계 선택을 재현 가능한 실험으로 증명
-- 첫 공개 범위: 이벤트 대시보드, 동기·Promise·Worker 비교, 실행 기록, 분석 보고서
-- 예정 기술: Next.js, React, TypeScript, Web Worker, IndexedDB, MDX
+- 첫 공개 범위: 이벤트 대시보드, 동기·Promise·Worker 비교, 실행 기록, 블로그 분석 글 연계
+- 예정 기술: Next.js, React, TypeScript, Web Worker, IndexedDB
 
 ## 실험 원칙
 
@@ -27,3 +27,7 @@
 6. Next.js 렌더링 전략 실험
 
 세부 완료 기준과 제외 범위는 PRD를 따릅니다. 실행 명령은 애플리케이션 구현 시 추가합니다.
+
+## 블로그 연계
+
+Lab은 실행 코드와 측정 근거를 제공하고, 분석 글은 [Fanta Jin 블로그](https://www.fantajin.com)의 기존 Obsidian → MDX 발행 흐름으로 관리합니다. 실험과 글을 양방향으로 연결하며, 원본 결과와 코드 버전을 함께 남깁니다. 단계별 범위는 PRD 13절을 참고하세요.
