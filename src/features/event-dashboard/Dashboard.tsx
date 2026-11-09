@@ -22,7 +22,7 @@ function PagedResults({ events }: { events: readonly AnalyticsEvent[] }) {
   </>;
 }
 
-function PreparedDataset({ conditions, onBusy }: { conditions: ExperimentConditions; onBusy: (busy: boolean) => void }) {
+function PreparedDataset({ conditions, onBusy, view }: { conditions: ExperimentConditions; onBusy: (busy: boolean) => void; view: "compare" | "explore" }) {
   const dataset = useDataset(conditions.dataset);
   const { search, eventType, sort } = conditions.dashboard;
   const { field, direction } = sort;
@@ -33,9 +33,10 @@ function PreparedDataset({ conditions, onBusy }: { conditions: ExperimentConditi
   if (dataset.status === "failed") return <div className="empty-state"><p role="alert">{dataset.error}</p><button type="button" onClick={dataset.retry}>데이터 준비 재시도</button></div>;
   return <section aria-label="데이터 탐색 결과">
     <p className="dataset-status" role="status">데이터 준비 완료 · seed {conditions.dataset.seed} · {conditions.dataset.count.toLocaleString("ko-KR")}건</p>
-    <ExperimentPanel key={serializeConditions(conditions)} events={dataset.events} conditions={conditions} onBusy={onBusy} />
+    <div hidden={view !== "compare"}><ExperimentPanel key={serializeConditions(conditions)} events={dataset.events} conditions={conditions} onBusy={onBusy} /></div>
+    <div hidden={view !== "explore"} className="exploration-panel">
     <Summary summary={summary} totalCount={dataset.events.length} />
-    <PagedResults key={serializeConditions(conditions)} events={sorted} />
+    <PagedResults key={serializeConditions(conditions)} events={sorted} /></div>
   </section>;
 }
 
@@ -47,6 +48,7 @@ export function Dashboard() {
   const [approvedDataset, setApprovedDataset] = useState<string | null>(null);
   const [shareStatus, setShareStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<"compare" | "explore">("compare");
   const requiresApproval = conditions.dataset.count === 1_000_000 && approvedDataset !== datasetKey;
   function apply(value: ExperimentConditions) {
     const encoded = serializeConditions(value);
@@ -62,15 +64,16 @@ export function Dashboard() {
     }
   }
   return <>
-    <header><Link className="wordmark" href="/" aria-label="실험실 홈">F / P / L</Link><span className="edition">01 / MAIN THREAD</span></header>
+    <header><Link className="wordmark" href="/" aria-label="실험실 홈"><span className="brand-icon">F</span> Performance Lab</Link><Link className="header-link" href="/runs">실행 기록 ↗</Link></header>
     <section className="dashboard-intro">
-      <p className="eyebrow">데이터 탐색 / 첫 번째 실험</p>
-      <h1>같은 데이터에서,<br /><em>질문을 시작합니다.</em></h1>
-      <p className="lead">이벤트 데이터를 탐색하고, 같은 입력에서 동기·Promise·Worker cold/warm의 실행 원본값을 확인해 보세요.</p>
+      <p className="eyebrow">EXPERIMENT 01 · BROWSER</p>
+      <h1>메인 스레드 실험</h1>
+      <p className="lead">같은 데이터, 네 가지 실행 방식. 처리 시간과 화면 반응을 직접 비교하세요.</p>
     </section>
-    <fieldset disabled={busy} className="dashboard-settings"><legend className="sr-only">데이터·탐색 조건</legend><Filters key={canonical} conditions={conditions} onApply={apply} /></fieldset>
+    <nav className="workspace-nav" aria-label="작업 화면"><button type="button" aria-pressed={view === "compare"} onClick={() => setView("compare")}>실행 비교</button><button type="button" aria-pressed={view === "explore"} onClick={() => setView("explore")}>데이터 탐색</button><Link href="/runs">실행 기록</Link></nav>
+    <fieldset disabled={busy} className="dashboard-settings"><legend className="sr-only">데이터·탐색 조건</legend><Filters key={canonical} conditions={conditions} onApply={apply} view={view} /></fieldset>
     <div className="share-controls"><button type="button" onClick={copyLink}>현재 조건 링크 복사</button><a href={`?${canonical}`}>조건 공유 링크</a><p role="status">{shareStatus}</p></div>
-    {requiresApproval ? <section className="empty-state" aria-label="대규모 데이터 확인"><h2>100만 건 데이터 준비</h2><p>데이터 생성·전달·탐색에 많은 메모리와 시간이 필요하며 기기에 따라 화면 반응이 늦어질 수 있습니다.</p><button type="button" className="primary-button" onClick={() => setApprovedDataset(datasetKey)}>100만 건 준비 시작</button></section> : <PreparedDataset key={datasetKey} conditions={conditions} onBusy={setBusy} />}
-    <aside className="measurement-note"><h2>지금 보이는 것은 탐색 결과입니다.</h2><p>데이터 생성은 준비용 Worker에서 수행합니다. 이 화면의 필터·정렬과 표시 비용은 성능 측정값으로 기록하지 않습니다. 실행 비교는 별도의 핵심 구간만 관측하며, 위 탐색 비용과 섞지 않습니다.</p><p className="muted">생성기: {conditions.dataset.generatorVersion} · 고정 기준 시각: 2025-01-01 UTC · 동률은 이벤트 ID 오름차순</p></aside>
+    {requiresApproval ? <section className="empty-state" aria-label="대규모 데이터 확인"><h2>100만 건 데이터 준비</h2><p>데이터 생성·전달·탐색에 많은 메모리와 시간이 필요하며 기기에 따라 화면 반응이 늦어질 수 있습니다.</p><button type="button" className="primary-button" onClick={() => setApprovedDataset(datasetKey)}>100만 건 준비 시작</button></section> : <PreparedDataset key={datasetKey} conditions={conditions} onBusy={setBusy} view={view} />}
+    <details className="measurement-note"><summary>측정 범위와 데이터 생성 방법</summary><p>데이터 생성은 준비용 Worker에서 수행합니다. 데이터 탐색의 필터·정렬·표시 비용은 비교 측정에 포함하지 않습니다. 비교 실행은 준비한 전체 데이터를 사용합니다.</p><p className="muted">생성기: {conditions.dataset.generatorVersion} · 고정 기준 시각: 2025-01-01 UTC · 동률은 이벤트 ID 오름차순</p></details>
   </>;
 }

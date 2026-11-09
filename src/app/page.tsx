@@ -4,10 +4,10 @@ import { mainThreadExperiment } from "../content/experiments/main-thread";
 export default function Home() {
   return (
     <main id="main">
-      <header><span className="wordmark">F / P / L</span><span className="edition">BROWSER EXPERIMENTS · 001</span></header>
+      <header><span className="wordmark"><span className="brand-icon">F</span> Performance Lab</span><span className="edition">BROWSER EXPERIMENTS · 001</span></header>
       <section className="intro" aria-labelledby="title">
         <p className="eyebrow">Frontend Performance Lab</p>
-        <h1 id="title">빠르다는 말 대신,<br /><em>측정의 근거.</em></h1>
+        <h1 id="title">브라우저 성능을<br /><em>직접 비교하세요.</em></h1>
         <p className="lead">같은 데이터에 다른 실행 전략을 적용합니다. 브라우저가 멈추는 이유와 다시 반응하는 순간을 직접 확인하는 프론트엔드 실험실입니다.</p>
       </section>
       <section className="experiment" aria-labelledby="experiment-title">
@@ -22,7 +22,7 @@ export default function Home() {
       </section>
       <section className="article-links" aria-label="분석 글">
         <p className="eyebrow">ANALYSIS / {mainThreadExperiment.experimentVersion}</p>
-        <h2>실행의 다음은, 해석입니다.</h2>
+        <h2>분석과 측정 근거</h2>
         {mainThreadExperiment.articles.length ? <ul>{mainThreadExperiment.articles.map((article) => <li key={article.url}><a href={article.url}>{article.title} ↗</a><span> · {article.publishedAt} · 실험 {article.experimentVersion}</span></li>)}</ul> : <p className="muted">분석 글 준비 중입니다. 발행된 글을 이곳에서 실험·원본 데이터와 연결합니다.</p>}
         <p className="muted">주제: {mainThreadExperiment.topics.join(" · ")} · 블로그에 접속할 수 없어도 실험은 독립적으로 실행됩니다.</p>
       </section>
