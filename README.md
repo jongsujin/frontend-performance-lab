@@ -39,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-개발 홈: `http://localhost:3000`. production 실행과 CI 동일 검증:
+개발 홈: `http://localhost:3000`. production 실행과 로컬 검증:
 
 ```sh
 npm run typecheck
@@ -51,7 +51,7 @@ npm run test:e2e
 npm run start
 ```
 
-`typecheck`는 Next.js 경로 타입을 먼저 생성하므로 깨끗한 checkout에서도 실행할 수 있습니다. E2E는 build 이후 포트 3100의 별도 production 서버를 자동 시작·종료합니다. Linux CI는 `npx playwright install --with-deps chromium`을 사용합니다. 단위 검증은 공유 타입·데이터 결정성/범위·공통 계산·준비 Worker 수명주기·URL 계약 24건입니다. E2E 10건은 홈·키보드 진입·모바일 너비·404 복귀·데이터 준비/탐색·실패 후 재시도·URL 복원을 검증합니다. 실패 trace와 스크린샷은 CI artifact에 보존하며 성능 절대 시간을 통과 기준으로 사용하지 않습니다.
+`typecheck`는 Next.js 경로 타입을 먼저 생성하므로 깨끗한 checkout에서도 실행할 수 있습니다. E2E는 build 이후 포트 3100의 별도 production 서버를 자동 시작·종료합니다. Linux에서는 `npx playwright install --with-deps chromium`을 사용합니다. 단위 검증은 공유 타입·데이터 결정성/범위·공통 계산·준비 Worker 수명주기·URL 계약 24건입니다. E2E 10건은 홈·키보드 진입·모바일 너비·404 복귀·데이터 준비/탐색·실패 후 재시도·URL 복원을 검증합니다. 실패 trace와 스크린샷은 로컬 `test-results/`에 보존하며 성능 절대 시간을 통과 기준으로 사용하지 않습니다.
 
 공유 계약은 `src/lib/dataset/types.ts`, `src/lib/runs/types.ts`, `src/workers/protocol.ts`에 있습니다. 미지원 측정값은 `null`과 사유로 표현하고, Worker cold/warm과 메인 스레드 전략을 타입으로 구분합니다. 준비 Worker와 응답 검증을 구현했으며, 정렬 Worker와 실제 전략 실행은 후속 작업입니다.
 
@@ -72,3 +72,5 @@ npm run start
 ## 블로그 연계
 
 Lab은 실행 코드와 측정 근거를 제공하고, 분석 글은 [Fanta Jin 블로그](https://www.fantajin.com)의 기존 Obsidian → MDX 발행 흐름으로 관리합니다. 실험과 글을 양방향으로 연결하며, 원본 결과와 코드 버전을 함께 남깁니다. 단계별 범위는 PRD 13절을 참고하세요.
+
+원격 GitHub Actions CI는 사용자 요청으로 일시 제거했습니다. 로컬 검증 명령과 테스트는 유지하며, 다시 활성화하기 전까지 PR에서 실제 실행한 검증 결과를 기록합니다.
