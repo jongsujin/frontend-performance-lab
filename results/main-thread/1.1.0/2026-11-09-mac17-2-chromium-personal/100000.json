@@ -1,0 +1,2352 @@
+{
+  "schemaVersion": 1,
+  "runId": "9212ce99-0403-4e6a-abe0-b0842be4014e",
+  "experimentId": "main-thread",
+  "experimentVersion": "1.1.0",
+  "buildCommit": {
+    "status": "collected",
+    "value": "779dcc48e4b2c77378940ac6970e49b6a2e66433",
+    "reason": null
+  },
+  "conditions": {
+    "dataset": {
+      "generatorVersion": "mulberry32-v1",
+      "seed": 42,
+      "count": 100000
+    },
+    "dashboard": {
+      "search": "",
+      "eventType": "all",
+      "sort": {
+        "field": "timestamp",
+        "direction": "desc"
+      }
+    },
+    "targets": [
+      {
+        "strategy": "sync",
+        "workerMode": null
+      },
+      {
+        "strategy": "microtask",
+        "workerMode": null
+      },
+      {
+        "strategy": "worker",
+        "workerMode": "cold"
+      },
+      {
+        "strategy": "worker",
+        "workerMode": "warm"
+      }
+    ],
+    "warmupsPerTarget": 1,
+    "repetitionsPerTarget": 10,
+    "workerTimeoutMs": 30000
+  },
+  "environment": {
+    "deviceDescription": "Mac17,2; arm64; 16 GiB; 10 logical CPUs; desktop background load not controlled",
+    "osDescription": "macOS 26.5.1",
+    "throttling": "CDP CPU rate 1; no network emulation",
+    "devtools": "closed",
+    "cacheConditions": "new context per scale; bundles loaded before measure; Worker asset cache may warm after warmup; tracing disabled",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+    "language": "en-US",
+    "hardwareConcurrency": {
+      "status": "collected",
+      "value": 10,
+      "reason": null
+    },
+    "buildMode": "production",
+    "initialVisibility": "visible"
+  },
+  "samples": [
+    {
+      "sampleId": "ea9db6f8-4839-4a18-be04-6d87e9b356ed",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 0,
+      "sequence": 0,
+      "phase": "warmup",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.700000047683716,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.800000071525574,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 4.100000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "1a2c7588-ef35-4edf-8371-a89a083f4dd9",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 0,
+      "sequence": 1,
+      "phase": "warmup",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.09999990463256836,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 20.100000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 20.100000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 4,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "1cedb802-1297-4922-b6a8-4d6a7e0a079a",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 0,
+      "sequence": 2,
+      "phase": "warmup",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 22.200000047683716,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 99,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 6.100000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "403a814a-ab90-4f5d-b718-ac4f9de2900c",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 0,
+      "sequence": 3,
+      "phase": "warmup",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 23.90000009536743,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 91.89999997615814,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.299999952316284,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "9476939c-4f52-46d9-874b-da8f8e2860ba",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 0,
+      "sequence": 4,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.699999928474426,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.699999928474426,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 1.8000000715255737,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "6cc98e93-c349-4b69-8a3c-aa518a1efdb9",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 0,
+      "sequence": 5,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.8000000715255737,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "f1b2b748-78d5-44cc-9e9c-5a2c044b87bd",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 0,
+      "sequence": 6,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 23.200000047683716,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 94.60000002384186,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.100000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "f09cbb6a-171a-4784-9961-80b433af9d6d",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 0,
+      "sequence": 7,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.09999990463256836,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21.699999928474426,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 83.5,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.200000047683716,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "6b6f70da-ee1c-4626-8650-1b3e3e549e3e",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 1,
+      "sequence": 8,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 1.7999999523162842,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "181a63f0-717e-4344-b519-a27787f1f0d5",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 1,
+      "sequence": 9,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 22.800000071525574,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 89.70000004768372,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.100000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "427c416e-437d-43fa-90d1-ad9ba292fb8a",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 1,
+      "sequence": 10,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 80.19999992847443,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.100000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "8a00db17-0668-4f96-ac7c-43552f5523d5",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 1,
+      "sequence": 11,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.09999990463256836,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.800000071525574,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.800000071525574,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 1.7000000476837158,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "36b2a815-c1ba-4147-841c-4ebab58747d3",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 2,
+      "sequence": 12,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 23.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 91.10000002384186,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 4.899999976158142,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "0b841e2d-8a7a-4af6-a7b2-11dc3f77fc33",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 2,
+      "sequence": 13,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21.100000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 85.29999995231628,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.199999928474426,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "9666c5a3-3edc-4683-85fd-39f184360b9b",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 2,
+      "sequence": 14,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.799999952316284,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.799999952316284,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "8dc30ae1-58cd-4e2c-aaee-7128ca6fb152",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 2,
+      "sequence": 15,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.3000000715255737,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "6030d50a-9c66-48c5-95b8-7577b45a784e",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 3,
+      "sequence": 16,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21.200000047683716,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 81.10000002384186,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 4.899999976158142,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "7c63de96-027a-48ea-a416-5294a6722651",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 3,
+      "sequence": 17,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.399999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.5,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "b79752f3-70b3-417f-815a-a86ea9980e4b",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 3,
+      "sequence": 18,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.399999976158142,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "5770f89a-c4b1-4495-b520-d78a41766bc9",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 3,
+      "sequence": 19,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 22.899999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 88.89999997615814,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 6,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "f7fabaed-eb8a-4a10-917e-44991c4963f3",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 4,
+      "sequence": 20,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 20,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 20,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.1999999284744263,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "a0fcd2cb-e4c4-4ff3-86e0-1f6896285d95",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 4,
+      "sequence": 21,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 20.399999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 20.5,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.899999976158142,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "e7d099ec-de1e-40fd-9a1e-2db613bc4376",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 4,
+      "sequence": 22,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 23.699999928474426,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 89,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 4.799999952316284,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "2138840b-a547-4828-95fd-dbce82feb889",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 4,
+      "sequence": 23,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 20.700000047683716,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 83.09999990463257,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.100000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "0dc09c90-84cd-4061-a40c-30f159f867ef",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 5,
+      "sequence": 24,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 20,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 20,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.100000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "65a1f40f-0e8d-4074-9c11-d7a794ba144a",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 5,
+      "sequence": 25,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 23.399999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 91.10000002384186,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 4.899999976158142,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "62bcbc59-b637-4c14-89a8-57ba0500e79a",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 5,
+      "sequence": 26,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 79.19999992847443,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "a8682057-86b1-4ba8-ab0a-43e094fed56a",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 5,
+      "sequence": 27,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.700000047683716,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.700000047683716,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 1.5999999046325684,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "678a9942-a96f-4c0f-a9c6-68e6bc29405b",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 6,
+      "sequence": 28,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 22.899999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 88.89999997615814,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.199999928474426,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "d78c3aaa-3542-4a2c-94a6-dd806eb81355",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 6,
+      "sequence": 29,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21.100000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 83.69999992847443,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.200000047683716,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "d1530151-efba-4398-8602-afe9826c80a9",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 6,
+      "sequence": 30,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.09999990463256836,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 20.300000071525574,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 20.300000071525574,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.3000000715255737,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "16b442de-2fc9-4910-9600-53267c3130ed",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 6,
+      "sequence": 31,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.600000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "5c438eff-02f8-4a86-9d5f-75270c292b3f",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 7,
+      "sequence": 32,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21.299999952316284,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 84.89999997615814,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.099999904632568,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "af7a71cf-c0f3-4fca-8273-309345fa0a3b",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 7,
+      "sequence": 33,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 1.7000000476837158,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "9712bcd9-6bc8-4850-a7be-a55b44a37b69",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 7,
+      "sequence": 34,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.5,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.5,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.5,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "89fad56e-537d-4267-a1f6-52f441466313",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 7,
+      "sequence": 35,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 22.899999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 92.19999992847443,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "d7e7071e-526f-435b-b29a-77d03a52d48b",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 8,
+      "sequence": 36,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 1.8000000715255737,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "f08699f6-9168-4dc1-8af1-a26c030bf7d6",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 8,
+      "sequence": 37,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.4000000953674316,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "0b0b4ef1-2809-4300-92b8-21f10d3557f4",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 8,
+      "sequence": 38,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 23.299999952316284,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 90.5,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "de6e6fd8-6d95-4333-90f9-5ddb0d3cf7f3",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 8,
+      "sequence": 39,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 22.299999952316284,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 86.10000002384186,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5.399999976158142,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "157fff2b-45bf-49bd-b763-fa44547c62e3",
+      "strategy": "microtask",
+      "workerMode": null,
+      "iteration": 9,
+      "sequence": 40,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 19.600000023841858,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 1.7000000476837158,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "682b2acd-95b8-44ec-979f-134d5dbf97d8",
+      "strategy": "worker",
+      "workerMode": "cold",
+      "iteration": 9,
+      "sequence": 41,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 24.899999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 95,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 4.799999952316284,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "9192e573-6196-474b-bd5f-4bda377356d2",
+      "strategy": "worker",
+      "workerMode": "warm",
+      "iteration": 9,
+      "sequence": 42,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0.10000002384185791,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 21.100000023841858,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 79.19999992847443,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 5,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    },
+    {
+      "sampleId": "30249f76-d47c-4b0d-ab65-286de2b20107",
+      "strategy": "sync",
+      "workerMode": null,
+      "iteration": 9,
+      "sequence": 43,
+      "phase": "measurement",
+      "timings": {
+        "unit": "ms",
+        "restore": {
+          "status": "collected",
+          "value": 0,
+          "reason": null
+        },
+        "compute": {
+          "status": "collected",
+          "value": 20.399999976158142,
+          "reason": null
+        },
+        "completion": {
+          "status": "collected",
+          "value": 20.399999976158142,
+          "reason": null
+        },
+        "validation": {
+          "status": "collected",
+          "value": 2.600000023841858,
+          "reason": null
+        },
+        "render": {
+          "status": "not-collected",
+          "value": null,
+          "reason": "표본마다 화면을 갱신하지 않습니다."
+        }
+      },
+      "longTasks": {
+        "status": "collected",
+        "value": {
+          "count": 0,
+          "totalDurationMs": 0,
+          "maxDurationMs": 0
+        },
+        "reason": null
+      },
+      "contaminationReasons": [],
+      "status": "completed",
+      "resultMatches": true,
+      "error": null
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "sync",
+      "workerMode": null,
+      "validSampleCount": 10,
+      "excludedSampleCount": 0,
+      "computeMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 19.75,
+          "min": 19.399999976158142,
+          "max": 20.399999976158142
+        },
+        "reason": null
+      },
+      "completionMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 19.75,
+          "min": 19.5,
+          "max": 20.399999976158142
+        },
+        "reason": null
+      },
+      "renderMs": {
+        "status": "not-collected",
+        "value": null,
+        "reason": "유효하게 수집된 표본이 없습니다."
+      }
+    },
+    {
+      "strategy": "microtask",
+      "workerMode": null,
+      "validSampleCount": 10,
+      "excludedSampleCount": 0,
+      "computeMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 19.600000023841858,
+          "min": 19.5,
+          "max": 20.399999976158142
+        },
+        "reason": null
+      },
+      "completionMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 19.600000023841858,
+          "min": 19.5,
+          "max": 20.5
+        },
+        "reason": null
+      },
+      "renderMs": {
+        "status": "not-collected",
+        "value": null,
+        "reason": "유효하게 수집된 표본이 없습니다."
+      }
+    },
+    {
+      "strategy": "worker",
+      "workerMode": "cold",
+      "validSampleCount": 10,
+      "excludedSampleCount": 0,
+      "computeMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 23.25,
+          "min": 22.800000071525574,
+          "max": 24.899999976158142
+        },
+        "reason": null
+      },
+      "completionMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 90.80000001192093,
+          "min": 88.89999997615814,
+          "max": 95
+        },
+        "reason": null
+      },
+      "renderMs": {
+        "status": "not-collected",
+        "value": null,
+        "reason": "유효하게 수집된 표본이 없습니다."
+      }
+    },
+    {
+      "strategy": "worker",
+      "workerMode": "warm",
+      "validSampleCount": 10,
+      "excludedSampleCount": 0,
+      "computeMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 21.150000035762787,
+          "min": 20.700000047683716,
+          "max": 22.299999952316284
+        },
+        "reason": null
+      },
+      "completionMs": {
+        "status": "collected",
+        "value": {
+          "count": 10,
+          "median": 83.29999995231628,
+          "min": 79.19999992847443,
+          "max": 86.10000002384186
+        },
+        "reason": null
+      },
+      "renderMs": {
+        "status": "not-collected",
+        "value": null,
+        "reason": "유효하게 수집된 표본이 없습니다."
+      }
+    }
+  ],
+  "status": "completed",
+  "warnings": [
+    "응답 체험이 있는 화면의 측정입니다. 시작 시 reduced-motion: false"
+  ],
+  "createdAt": "2026-11-09T04:48:46.557Z"
+}
