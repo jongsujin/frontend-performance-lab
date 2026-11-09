@@ -405,3 +405,4 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 - 기존 baseline 원본·trace·측정 구간·실험 버전은 변경하지 않는다. 새 UI 실행은 새 빌드 커밋으로 식별되므로 기존 공개 기준 결과와 동일 조건으로 합치지 않는다.
 - 기준 수집 CLI는 접힌 측정 환경 패널을 열고 기존 수동 환경을 기록하도록 갱신했다. 새 기준 성능 데이터나 발행 글은 이 작업에 포함하지 않는다.
 - 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(62건), `npm run build`, `npm run test:e2e`(22건), `git diff --check` 통과. PC 1440×1000에서 실행 버튼 y≈588px, 모바일 390px에서 가로 넘침 없음. 차트 지표 전환값을 원본 통계와 대조하고 화면 전환 후 runId 보존을 확인했다. 이 위치값은 UI 배치 확인이며 성능 측정값이 아니다.
+- 배포: 새 UI의 owner-only production 갱신 성공. 실제 URL에서 24개 표본의 결과 일치·차트 지표 전환·화면 전환 후 결과 보존·모바일·저장/새로고침·JSON/CSV를 확인했다. 최신 source/version/deployment와 근거는 `docs/HOSTING.md`에 기록한다.
