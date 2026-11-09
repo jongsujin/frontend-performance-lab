@@ -2,7 +2,7 @@
 
 작성일: 2026-11-09 · 기준: [PRD v1.1](PRD.md)
 
-이 문서는 구현 순서와 작업 배정을 위한 실행 백로그다. T01~T07은 앱·검증 기반·공유 타입·데이터·대시보드·URL 복원으로 구현했다. 아래 완료 표시는 해당 범위만 뜻하며, 전략 실행·측정·배포는 아직 미완료다. 개별 기능 착수 시 아래 범위를 작은 구현 단계로 풀고, 의미 있는 정확성 테스트부터 실행한다.
+이 문서는 구현 순서와 작업 배정을 위한 실행 백로그다. T01~T11은 앱·데이터·탐색·URL·전략 실행·계측·반복 실행 핵심으로 구현했다. 통계 비교·응답 체험·영구 저장·배포·공개 기준 측정은 아직 미완료다. 개별 기능 착수 시 아래 범위를 작은 구현 단계로 풀고, 의미 있는 정확성 테스트부터 실행한다.
 
 ## 목표와 운영 방식
 
@@ -135,10 +135,10 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T03, T04. 파일: `src/experiments/main-thread/{sync,microtask}.ts`, 전략 테스트.
 
-- [ ] 같은 공통 정렬 함수와 동일 미정렬 입력 사용
-- [ ] Promise 콜백에서 실제 계산을 실행하는 microtask 전략 구현
-- [ ] 입력 복원·계산·결과 검증·화면 갱신 측정 구간 분리
-- [ ] 두 전략 결과의 항목·순서 일치 검증
+- [x] 같은 공통 정렬 함수와 동일 미정렬 입력 사용
+- [x] Promise 콜백에서 실제 계산을 실행하는 microtask 전략 구현
+- [x] 입력 복원·계산·결과 검증·화면 갱신 측정 구간 분리
+- [x] 두 전략 결과의 항목·순서 일치 검증
 
 완료 기준: 전략 차이가 데이터나 알고리즘 차이에서 나오지 않음. 검증: 전략 정확성 단위 테스트.
 
@@ -146,11 +146,11 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T03, T04, T08. 파일: `src/workers/sort.worker.ts`, `src/experiments/main-thread/worker.ts` 및 테스트.
 
-- [ ] 객체 배열 structured clone 전송과 결과 반환 구현
-- [ ] cold 생성 직전→수신, warm postMessage 직전→수신을 각각 측정
-- [ ] Worker 내부 계산 duration을 별도 반환하고 절대 시각을 스레드 간 차감하지 않음
-- [ ] 요청 ID·오래된 응답·Worker 오류·30초 타임아웃·중단·종료 처리
-- [ ] Worker 결과가 sync 결과와 동일한지 실제 브라우저에서 검증
+- [x] 객체 배열 structured clone 전송과 결과 반환 구현
+- [x] cold 생성 직전→수신, warm postMessage 직전→수신을 각각 측정
+- [x] Worker 내부 계산 duration을 별도 반환하고 절대 시각을 스레드 간 차감하지 않음
+- [x] 요청 ID·오래된 응답·Worker 오류·30초 타임아웃·중단·종료 처리
+- [x] Worker 결과가 sync 결과와 동일한지 실제 브라우저에서 검증
 
 완료 기준: cold/warm 표본 구분 및 실패·중단 표본 제외. 검증: 어댑터 테스트와 `tests/e2e/worker.spec.ts`.
 
@@ -158,11 +158,11 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T02, T03, T08, T09. 파일: `src/lib/measurement/{timing,long-tasks,environment}.ts` 및 테스트.
 
-- [ ] 실행 ID별 고유 mark·measure와 종료 후 정리
-- [ ] Long Tasks 지원 확인 및 관측 구간과 겹치는 항목의 수집 규칙 명시
-- [ ] 관측 전달 완료 뒤 결과 확정; 준비·다른 실행 항목이 섞이지 않게 필터
-- [ ] 탭 가시성 전환을 오염 사유로 기록
-- [ ] 브라우저 정보·커밋 자동 기록, 기기·throttling·DevTools 조건 수동 입력
+- [x] 실행 ID별 고유 mark·measure와 종료 후 정리
+- [x] Long Tasks 지원 확인 및 관측 구간과 겹치는 항목의 수집 규칙 명시
+- [x] 관측 전달 완료 뒤 결과 확정; 준비·다른 실행 항목이 섞이지 않게 필터
+- [x] 탭 가시성 전환을 오염 사유로 기록
+- [x] 브라우저 정보·커밋 자동 기록, 기기·throttling·DevTools 조건 수동 입력
 
 완료 기준: 미지원은 0으로 기록하지 않고 메인 스레드 관측을 Worker 계산으로 해석하지 않음. 검증: 구간·미지원·정리 테스트와 Chrome trace 대조.
 
@@ -170,11 +170,11 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T08~T10. 파일: `src/features/experiment-runner/{machine,runner}.ts` 및 테스트.
 
-- [ ] idle→preparing→warming→running→collecting→completed와 failed/cancelled 전이 구현
-- [ ] 전략별 워밍업 1회·기본 측정 5회, 보고서용 10회 이상 설정
-- [ ] 전략 실행 순서를 반복마다 순환·교차하고 실제 순서 기록
-- [ ] 각 반복 입력 복원과 이전 상태 정리를 계측 밖에서 수행
-- [ ] 중복 실행·실행 중 옵션 변경 방지, 실패·오염·중단 표본 기본 집계 제외
+- [x] idle→preparing→warming→running→collecting→completed와 failed/cancelled 전이 구현
+- [x] 전략별 워밍업 1회·기본 측정 5회, 보고서용 10회 이상 설정
+- [x] 전략 실행 순서를 반복마다 순환·교차하고 실제 순서 기록
+- [x] 각 반복 입력 복원과 이전 상태 정리를 계측 밖에서 수행
+- [x] 중복 실행·실행 중 옵션 변경 방지, 실패·오염·중단 표본 기본 집계 제외
 
 완료 기준: 모든 종료 경로에서 자원 정리 및 다음 실행 가능. 검증: 상태 전이·반복 횟수·오염 제외·중단 테스트.
 
@@ -367,3 +367,12 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 ## 운영 변경 — 원격 CI 일시 제거 (2026-11-09)
 
 사용자 요청으로 `.github/workflows/ci.yml`을 제거했다. T02의 기존 CI 구성/실행 기록은 과거 증거이며 현재 원격 CI는 운영하지 않는다. 타입·lint·단위·production build·브라우저 검증은 로컬에서 유지하고 PR에 실행 결과를 기록한다. 재도입은 별도 작업이다.
+
+## 구현 증거 — T08~T11 (2026-11-09)
+
+- T08: 같은 `sortEvents`와 동일 복원 입력을 사용하는 sync·Promise 반응 콜백 계산 구현. 전체 결과의 모든 필드를 검증한다. 복원·계산·완료·검증·선택적 render 콜백 구간을 분리하고, 현재 UI의 표본별 render는 null·미수집 사유로 남긴다.
+- T09: 실제 모듈 정렬 Worker·structured clone 요청/반환·ready handshake·cold/warm·두 ID 검사·오류·합산 30초 cold 제한·중단·종료 구현. warm Worker는 한 실행 안에서 재사용하고 실행 종료 시 종료한다.
+- T10: 실행/표본 고유 User Timing, 구간별 정리, 지원 여부·지연 관측 전달·구간 겹침·visibilitychange 오염 기록 구현. 브라우저·커밋/dirty·빌드 모드 자동 기록과 기기·OS·throttling·DevTools·캐시 수동 기록 제공. 실제 production Chromium 100만 건 실행의 User Timing duration 및 Long Task를 Chrome trace의 메인 스레드 task와 대조했다. 구간·한계는 `docs/MEASUREMENT_BOUNDARIES.md`에 명시했다.
+- T11: 상태 전이·전략별 워밍업 1회·기본 5회/보고서용 10회·순환 실행 순서·조건 스냅샷·중복/옵션 변경 방지·실패/중단/오염 표본 제외·모든 종료 경로 정리 구현. 같은 화면에서 중단 후 재실행 가능.
+- 로컬 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(51건), `npm run build`, `npm run test:e2e`(16건), `git diff --check`. 최종 결과는 PR에 함께 기록한다. 원격 CI는 PR #4에서 제거했다.
+- 현재 UI는 원본 JSON 확인까지 제공한다. 통계/비교 화면(T12)·응답 체험/완성 UI(T13)·저장/내보내기·공개 baseline은 다음 작업이며, 자동화 trace를 공개 성능 결과로 제시하지 않는다.
