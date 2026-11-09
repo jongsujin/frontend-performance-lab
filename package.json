@@ -1,0 +1,40 @@
+{
+  "name": "frontend-performance-lab",
+  "version": "0.1.0",
+  "description": "대용량 데이터 대시보드에서 브라우저와 React의 성능 문제를 재현하고, 구현 전략을 비교하며, 측정 근거를 공개하는 프론트엔드 실험실입니다.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jongsujin/frontend-performance-lab.git"
+  },
+  "type": "module",
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  },
+  "private": true,
+  "packageManager": "npm@11.9.0",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  }
+}

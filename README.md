@@ -2,7 +2,7 @@
 
 대용량 데이터 대시보드에서 브라우저와 React의 성능 문제를 재현하고, 구현 전략을 비교하며, 측정 근거를 공개하는 프론트엔드 실험실입니다.
 
-현재 단계는 **제품 설계**이며 애플리케이션은 아직 구현되지 않았습니다.
+현재 단계는 **앱·검증 기반 구현(T01~T03)**입니다. 홈과 오류 화면을 실행할 수 있으며, 대시보드·실행 전략·측정·기록 기능은 후속 작업입니다.
 
 - [제품 요구사항 문서(PRD)](docs/PRD.md)
 - [구체적인 구현 투두와 담당 배정](docs/IMPLEMENTATION_TODOS.md)
@@ -28,7 +28,34 @@
 5. React 목록 렌더링 실험
 6. Next.js 렌더링 전략 실험
 
-세부 완료 기준과 제외 범위는 PRD를 따릅니다. 실행 명령은 애플리케이션 구현 시 추가합니다.
+세부 완료 기준과 제외 범위는 PRD를 따릅니다.
+
+## 실행과 검증
+
+Node **24.14.0**(`.nvmrc`), npm **11.9.0**을 사용합니다. 직접 의존성 버전과 `package-lock.json`을 고정합니다. Next.js 16.4.5·React 19.3.1·TypeScript 6.0.3을 사용하며, 설치 요구사항은 [Next.js 공식 문서](https://nextjs.org/docs/app/getting-started/installation)를 참고하세요.
+
+```sh
+npm ci
+npm run dev
+```
+
+개발 홈: `http://localhost:3000`. production 실행과 CI 동일 검증:
+
+```sh
+npm run typecheck
+npm run lint
+npm run test -- --run
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run start
+```
+
+`typecheck`는 Next.js 경로 타입을 먼저 생성하므로 깨끗한 checkout에서도 실행할 수 있습니다. E2E는 build 이후 포트 3100의 별도 production 서버를 자동 시작·종료합니다. Linux CI는 `npx playwright install --with-deps chromium`을 사용합니다. 단위 검증은 현재 공유 타입 계약 3건이며, 데이터·측정 정확성 검증은 해당 기능 구현 시 추가합니다. E2E는 홈·키보드 진입·모바일 너비·404 복귀를 검증합니다. 실패 trace와 스크린샷은 CI artifact에 보존하며 성능 절대 시간을 통과 기준으로 사용하지 않습니다.
+
+공유 계약은 `src/lib/dataset/types.ts`, `src/lib/runs/types.ts`, `src/workers/protocol.ts`에 있습니다. 미지원 측정값은 `null`과 사유로 표현하고, Worker cold/warm과 메인 스레드 전략을 타입으로 구분합니다. Worker 실제 구현과 런타임 메시지 검증은 후속 작업입니다.
+
+설치 시 `npm audit`에서 개발 도구의 minimatch 전이 의존성 관련 moderate 8건이 보고됩니다. `npm audit --omit=dev`는 0건이며, lint 도구의 major 강제 변경은 적용하지 않았습니다. 배포·실제 성능 측정·블로그 글 발행은 아직 수행하지 않았습니다.
 
 ## 블로그 연계
 
