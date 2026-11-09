@@ -5,17 +5,32 @@
 - URL: https://frontend-performance-lab-jongsujin.bubblytoad21.chatgpt.site
 - 상태: **owner-only 비공개 production 배포**. 공개 데모가 아니며 공유 범위를 임의 변경하지 않았다.
 - Sites project: `appgprj_6af14ddf84f081918caaae5641af32bf`
-- 저장 버전: `appgprj_6af14ddf84f081918caaae5641af32bf~appgver_1bf5cf4d910c819197c8993cff3fbbfb`
-- 배포 ID: `appgdep_6af162ff9da881918af144e1e421d991`
-- 배포 원본 커밋: `cc68b16525c227c8d5fb42ede932aabcdea63787` (Sites 별도 저장소)
-- 대응하는 canonical 코드: `651990a4be2c44d28cc35089eb4f070f4998a885` (이 GitHub 저장소)
+- 저장 버전: `appgprj_6af14ddf84f081918caaae5641af32bf~appgver_ab48967841188191afafeb1ac865acde`
+- 배포 ID: `appgdep_6af168055f68819199e9930fc4476b19`
+- 배포 원본 커밋: `6ac85b1862c6af5ac974f3bfed6f06ce83cd209a` (Sites 별도 저장소)
+- 대응하는 canonical 코드: `6bcbd9361a4244f0a2102bea3cf6f93a46d7fa97` (이 GitHub 저장소)
 - 작성자/커미터: 두 저장소 모두 `jongsujin`의 개인 noreply identity 확인
 
-기존 GitHub 소스를 바꾸어 호스팅에 종속시키지 않았다. 별도 배포 소스의 수정은 `output: "export"`, static `out` hosting manifest, output ignore와 provenance 문서다. 실행 코드는 같은 실험 버전을 유지한다. 별도 배포에서 만든 RunRecord는 Sites 원본 커밋을 기록하며, GitHub 로컬 기준 실행의 커밋과 구분한다.
+기존 GitHub 소스를 바꾸어 호스팅에 종속시키지 않았다. 별도 배포 소스의 수정은 `output: "export"`, static `out` hosting manifest, output ignore, 생성된 out의 TypeScript 검사 제외와 provenance 문서다. 학습 흐름 개정 후 새 실행 버전은 1.2.0이며 GitHub와 Sites의 src 파일은 동일하다. 별도 배포에서 만든 RunRecord는 Sites 원본 커밋을 기록하며, GitHub 로컬 기준 실행의 커밋과 구분한다. 기존 1.1.0 기준 결과는 원본 버전과 커밋 그대로 보존한다.
 
 로컬 배포용 checkout은 gitignore된 `.sites-preview`이며 `.openai/hosting.json`의 project_id를 재사용해야 한다. 새 사이트를 중복 생성하지 않는다. 자격증명이나 접근용 토큰은 파일·Git에 보관하지 않는다. 이 문서의 project/version/deployment ID는 자격증명이 아니다.
 
-## 새 대시보드 production 확인
+## CS 주제별 학습 production 확인
+
+2026-11-09T06:29:49.571Z, 소유자 접근으로 실제 production headless Chromium 검증:
+
+- 홈 카테고리 → JavaScript 소주제 → Microtask 예상·실행·개념 해석
+- Microtask 두 대상 12개 표본과 Worker 전달 세 대상 18개 표본의 실제 정렬 결과 일치
+- 원본 계산 중앙값과 해석의 관측값 일치, 차트 지표 전환
+- JSON·CSV의 소주제·해설 버전·예상 메타데이터 보존
+- 같은 소주제의 10만 건 조건 링크와 데이터 준비 완료, 자동 실행 없음
+- 새로고침 후 IndexedDB 이력에서 원래 예상과 해석 복원
+- 모바일 390px 가로 넘침 없음, 준비 중 카테고리에는 실행 링크 없음
+- GitHub와 배포 source의 src 파일 바이트 일치, 작성자·커미터 개인 identity 확인
+
+이 30개 표본은 배포 smoke이며 공개 baseline에 포함하지 않는다. 이전 버전 기준 데이터와 trace는 그대로 보존한다.
+
+## 이전 대시보드 production 확인
 
 2026-11-09T06:07:25.721Z, 소유자 접근으로 headless Chromium 검증:
 

@@ -421,3 +421,4 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 
 새 기준 성능 측정·React/Next.js 응용 실험·블로그 발행(T20)·공개 범위 전환(T21)은 포함하지 않는다.
 - 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(70건), `npm run build`, `npm run test:e2e`(27건), `git diff --check` 통과. 새 학습 경로 4개와 카테고리 5개를 정적으로 생성했다. 실제 Worker 정렬 일치·예상/해석·조건 링크·저장/다운로드·이력 복원·미지원/오염 처리·100만 건 trace 대조와 390px 화면을 확인했다.
+- 마지막 화면·안내 수정 후 `npm run test:e2e -- tests/e2e/learning.spec.ts tests/e2e/runs.spec.ts`(9건) 재검증 통과. owner-only production 갱신 후 실제 URL에서 Microtask 12개/Worker 18개 표본의 정렬 일치, 전체 학습 여정·기록·내보내기·모바일을 확인했다. 배포 ID와 source는 `docs/HOSTING.md`에 기록한다.
