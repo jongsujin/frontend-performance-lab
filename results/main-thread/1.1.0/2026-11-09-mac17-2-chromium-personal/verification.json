@@ -1,0 +1,499 @@
+{
+  "baselineId": "2026-11-09-mac17-2-chromium-personal",
+  "sourceCommit": "779dcc48e4b2c77378940ac6970e49b6a2e66433",
+  "runs": [
+    {
+      "name": "10000",
+      "count": 10000,
+      "traced": false,
+      "summaries": [
+        {
+          "strategy": "sync",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 1.550000011920929,
+            "min": 1.399999976158142,
+            "max": 1.7000000476837158
+          },
+          "completion": {
+            "count": 10,
+            "median": 1.550000011920929,
+            "min": 1.399999976158142,
+            "max": 1.7000000476837158
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "strategy": "microtask",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 1.5,
+            "min": 1.2999999523162842,
+            "max": 1.6999999284744263
+          },
+          "completion": {
+            "count": 10,
+            "median": 1.5,
+            "min": 1.2999999523162842,
+            "max": 1.6999999284744263
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "cold",
+          "compute": {
+            "count": 10,
+            "median": 1.7999999523162842,
+            "min": 1.600000023841858,
+            "max": 2
+          },
+          "completion": {
+            "count": 10,
+            "median": 11.199999988079071,
+            "min": 10.399999976158142,
+            "max": 12.5
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "warm",
+          "compute": {
+            "count": 10,
+            "median": 1.649999976158142,
+            "min": 1.399999976158142,
+            "max": 2.3000000715255737
+          },
+          "completion": {
+            "count": 10,
+            "median": 7.149999976158142,
+            "min": 6.600000023841858,
+            "max": 8.5
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "100000",
+      "count": 100000,
+      "traced": false,
+      "summaries": [
+        {
+          "strategy": "sync",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 19.75,
+            "min": 19.399999976158142,
+            "max": 20.399999976158142
+          },
+          "completion": {
+            "count": 10,
+            "median": 19.75,
+            "min": 19.5,
+            "max": 20.399999976158142
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "strategy": "microtask",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 19.600000023841858,
+            "min": 19.5,
+            "max": 20.399999976158142
+          },
+          "completion": {
+            "count": 10,
+            "median": 19.600000023841858,
+            "min": 19.5,
+            "max": 20.5
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "cold",
+          "compute": {
+            "count": 10,
+            "median": 23.25,
+            "min": 22.800000071525574,
+            "max": 24.899999976158142
+          },
+          "completion": {
+            "count": 10,
+            "median": 90.80000001192093,
+            "min": 88.89999997615814,
+            "max": 95
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "warm",
+          "compute": {
+            "count": 10,
+            "median": 21.150000035762787,
+            "min": 20.700000047683716,
+            "max": 22.299999952316284
+          },
+          "completion": {
+            "count": 10,
+            "median": 83.29999995231628,
+            "min": 79.19999992847443,
+            "max": 86.10000002384186
+          },
+          "render": null,
+          "longTaskCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1000000",
+      "count": 1000000,
+      "traced": false,
+      "summaries": [
+        {
+          "strategy": "sync",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 305.5999999642372,
+            "min": 301.1999999284744,
+            "max": 338.7000000476837
+          },
+          "completion": {
+            "count": 10,
+            "median": 305.69999998807907,
+            "min": 301.2999999523163,
+            "max": 338.7000000476837
+          },
+          "render": null,
+          "longTaskCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "strategy": "microtask",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 302.25,
+            "min": 297.2000000476837,
+            "max": 337.2000000476837
+          },
+          "completion": {
+            "count": 10,
+            "median": 302.25,
+            "min": 297.2000000476837,
+            "max": 337.2000000476837
+          },
+          "render": null,
+          "longTaskCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "cold",
+          "compute": {
+            "count": 10,
+            "median": 368.69999998807907,
+            "min": 353.60000002384186,
+            "max": 402.2000000476837
+          },
+          "completion": {
+            "count": 10,
+            "median": 1294.050000011921,
+            "min": 1258.6999999284744,
+            "max": 1604.2000000476837
+          },
+          "render": null,
+          "longTaskCounts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "warm",
+          "compute": {
+            "count": 10,
+            "median": 370.69999998807907,
+            "min": 345.39999997615814,
+            "max": 406.7000000476837
+          },
+          "completion": {
+            "count": 10,
+            "median": 1261.949999988079,
+            "min": 1152.5,
+            "max": 1393.6000000238419
+          },
+          "render": null,
+          "longTaskCounts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "trace-1000000",
+      "count": 1000000,
+      "traced": true,
+      "summaries": [
+        {
+          "strategy": "sync",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 310.5999999642372,
+            "min": 300.2999999523163,
+            "max": 465.6999999284744
+          },
+          "completion": {
+            "count": 10,
+            "median": 310.75,
+            "min": 300.39999997615814,
+            "max": 465.89999997615814
+          },
+          "render": null,
+          "longTaskCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "strategy": "microtask",
+          "workerMode": null,
+          "compute": {
+            "count": 10,
+            "median": 326.8499999642372,
+            "min": 299.1999999284744,
+            "max": 416
+          },
+          "completion": {
+            "count": 10,
+            "median": 326.8999999165535,
+            "min": 299.2999999523163,
+            "max": 416.09999990463257
+          },
+          "render": null,
+          "longTaskCounts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "cold",
+          "compute": {
+            "count": 10,
+            "median": 388.7999999523163,
+            "min": 352.39999997615814,
+            "max": 643.7999999523163
+          },
+          "completion": {
+            "count": 10,
+            "median": 1336.5,
+            "min": 1213.2999999523163,
+            "max": 2805.9000000953674
+          },
+          "render": null,
+          "longTaskCounts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "strategy": "worker",
+          "workerMode": "warm",
+          "compute": {
+            "count": 10,
+            "median": 402.8499999642372,
+            "min": 353.7999999523163,
+            "max": 634.6999999284744
+          },
+          "completion": {
+            "count": 10,
+            "median": 1299.0,
+            "min": 1180.7000000476837,
+            "max": 2153.899999976158
+          },
+          "render": null,
+          "longTaskCounts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "traceVerified": true
+}
