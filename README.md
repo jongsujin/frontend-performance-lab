@@ -2,7 +2,7 @@
 
 대용량 데이터 대시보드에서 브라우저와 React의 성능 문제를 재현하고, 구현 전략을 비교하며, 측정 근거를 공개하는 프론트엔드 실험실입니다.
 
-현재 단계는 **통계·응답 체험·실행 기록 구현(T01~T16)**입니다. 데이터 탐색·반복 비교·통계·로컬 실행 이력·JSON/CSV 내보내기를 사용할 수 있습니다. 공개 기준 측정·블로그 분석·배포는 후속 작업입니다.
+현재 단계는 **메타데이터·재현 절차·기준 실행 확보(T01~T19)**입니다. 데이터 탐색·반복 비교·통계·실행 기록·내보내기와 원본 기준 실행을 제공합니다. 비공개 production 배포는 검증했으며, 공개 전환·블로그 발행은 아직 완료하지 않았습니다.
 
 - [제품 요구사항 문서(PRD)](docs/PRD.md)
 - [구체적인 구현 투두와 담당 배정](docs/IMPLEMENTATION_TODOS.md)
@@ -55,7 +55,7 @@ npm run start
 
 공유 계약은 `src/lib/dataset/types.ts`, `src/lib/runs/types.ts`, `src/workers/protocol.ts`에 있습니다. 미지원 측정값은 `null`과 사유로 표현하고, Worker cold/warm과 메인 스레드 전략을 타입으로 구분합니다. 준비 Worker와 응답 검증을 구현했으며, 정렬 Worker와 sync·microtask·Worker cold/warm 반복 실행도 같은 계약을 사용합니다.
 
-설치 시 `npm audit`에서 개발 도구의 minimatch 전이 의존성 관련 moderate 8건이 보고됩니다. `npm audit --omit=dev`는 0건이며, lint 도구의 major 강제 변경은 적용하지 않았습니다. 공개 기준 측정·배포·블로그 글 발행은 아직 수행하지 않았습니다. 자동화 계측 검증을 공개 benchmark로 해석하지 않습니다.
+설치 시 `npm audit`에서 개발 도구의 minimatch 전이 의존성 관련 moderate 8건이 보고됩니다. `npm audit --omit=dev`는 0건이며, lint 도구의 major 강제 변경은 적용하지 않았습니다. 규모별 10회 기준 실행을 확보했고 headless·자동화·단일 기기 한계를 원본과 함께 기록했습니다. 비공개 production 배포는 검증했지만 공개 전환·블로그 발행은 아직 완료하지 않았습니다. 자동화 수치를 일반 기기의 성능 순위나 입력 지연 개선율로 해석하지 않습니다.
 
 ## 데이터 탐색
 
@@ -87,6 +87,13 @@ Long Task는 메인 스레드 관측이며 Worker 내부 시간이나 TBT·INP�
 - 저장소는 같은 origin의 현재 브라우저에만 있습니다. 브라우저 데이터 삭제나 저장소 정리로 사라질 수 있으므로 필요한 결과는 다운로드하세요. 자동 서버 업로드나 기기 동기화는 없습니다.
 
 응답 체험을 추가한 현재 실험 버전은 `main-thread@1.1.0`입니다. 이전 `1.0.0` 기록은 보존하되 서로 같은 버전의 기준 결과로 합치지 않습니다. 저장소 의미와 CSV 처리는 [IndexedDB 명세](https://www.w3.org/TR/IndexedDB/)와 [OWASP CSV Injection](https://community.owasp.org/attacks/CSV_Injection)을 참고했습니다.
+
+## 기준 실행과 배포 상태
+
+- [실제 원본 기준 실행](https://github.com/jongsujin/frontend-performance-lab/tree/9f070b14918461f21e412f86f1ff814eb1e970da/results/main-thread/1.1.0/2026-11-09-mac17-2-chromium-personal): `main-thread@1.1.0`, 1만·10만·100만 건, 네 조건별 10회. 일반 유효 표본 120개와 별도 trace 표본 40개를 구분합니다. 실패/오염 없음, Python 독립 검산과 CSV 왕복·trace 대조 통과.
+- [재현 절차](docs/EXPERIMENT_PROTOCOL.md), [글 발행 체크리스트](docs/BLOG_ARTICLE_CHECKLIST.md), [배포 기록](docs/HOSTING.md)을 제공합니다. 홈 메타데이터는 발행된 글만 `articles`에 넣으며 현재 글은 준비 중입니다.
+- [Lab 비공개 production 배포](https://frontend-performance-lab-jongsujin.bubblytoad21.chatgpt.site)는 현재 본인만 접근합니다. 공개 데모로 안내하지 않습니다. 실제 배포에서 Worker·기록·새로고침·내보내기를 확인했으며 원격 CI는 재도입하지 않았습니다.
+- 첫 공개 완료에는 배포 접근 범위 확정, 실제 Obsidian 원문 경로와 기존 블로그 발행 흐름, 공개 글과 Lab의 양방향 링크 확인이 남아 있습니다.
 
 ## 블로그 연계
 
