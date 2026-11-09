@@ -1,0 +1,74 @@
+{
+  "baselineId": "2026-11-09-mac17-2-chromium-personal",
+  "experimentId": "main-thread",
+  "experimentVersion": "1.1.0",
+  "sourceCommit": "779dcc48e4b2c77378940ac6970e49b6a2e66433",
+  "startedAt": "2026-11-09T04:48:44.405Z",
+  "browserVersion": "158.0.8127.18",
+  "mode": "headless Chromium via Playwright",
+  "powerSource": "Now drawing from 'AC Power'",
+  "device": {
+    "model": "Mac17,2",
+    "architecture": "arm64",
+    "memoryBytes": 17179869184,
+    "logicalCpus": 10,
+    "os": "macOS 26.5.1"
+  },
+  "conditions": {
+    "seed": 42,
+    "counts": [
+      10000,
+      100000,
+      1000000
+    ],
+    "warmupsPerTarget": 1,
+    "measurementsPerTarget": 10,
+    "cpuThrottlingRate": 1,
+    "reducedMotion": false,
+    "devToolsUI": "closed"
+  },
+  "limitations": [
+    "Automation is attached. This is one local device, not a browser/device ranking.",
+    "Other desktop apps and OS background load are not controlled.",
+    "Main-thread frame probe is enabled; no input latency number is measured.",
+    "Worker cold means new Worker creation, not an empty browser HTTP cache.",
+    "Diagnostic trace is a separate run and excluded from primary summaries."
+  ],
+  "runs": [
+    {
+      "name": "10000",
+      "runId": "bc62ddc3-019d-4e54-9e20-b67b4cac77fd",
+      "count": 10000,
+      "traced": false,
+      "status": "completed"
+    },
+    {
+      "name": "100000",
+      "runId": "9212ce99-0403-4e6a-abe0-b0842be4014e",
+      "count": 100000,
+      "traced": false,
+      "status": "completed"
+    },
+    {
+      "name": "1000000",
+      "runId": "ec3bc3a5-1c9e-4970-be4e-b37820d9a2ef",
+      "count": 1000000,
+      "traced": false,
+      "status": "completed"
+    },
+    {
+      "name": "trace-1000000",
+      "runId": "c7c492d7-7826-4127-8d90-9c2ad37d901e",
+      "count": 1000000,
+      "traced": true,
+      "status": "completed"
+    }
+  ],
+  "completedAt": "2026-11-09T04:50:19.894Z",
+  "traceAsset": {
+    "url": "https://github.com/jongsujin/frontend-performance-lab/releases/download/baseline-main-thread-1.1.0-2026-11-09/trace-1000000.chrome.json.gz",
+    "sha256": "adf93b0b65ac0b0be0353888d483c02d2715a3417384b95f6ded75437edc74f1",
+    "bytes": 3965274,
+    "separateDiagnosticRun": true
+  }
+}
