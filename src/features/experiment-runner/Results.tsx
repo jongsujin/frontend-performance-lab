@@ -10,18 +10,19 @@ function Statistic({ value }: { value: Observation<NumericSummary> }) {
   return value.status === "collected" ? <><strong>{value.value.median.toFixed(2)}</strong><br /><small>{value.value.min.toFixed(2)}–{value.value.max.toFixed(2)} · n={value.value.count}</small></> : <span title={value.reason}>미수집</span>;
 }
 function milliseconds(value: Observation<number>) { return value.status === "collected" ? value.value.toFixed(2) : `${value.status === "unsupported" ? "미지원" : "미수집"}: ${value.reason}`; }
-export function Results({ record }: { record: RunRecord }) {
+export function Results({ record, showInterpretation = true, compact = false }: { record: RunRecord; showInterpretation?: boolean; compact?: boolean }) {
   const [metric, setMetric] = useState<"computeMs" | "completionMs">("completionMs");
   const summary = summarizeSamples(record.samples, record.conditions.targets);
   const maximum = Math.max(0, ...summary.map((item) => item[metric].status === "collected" ? item[metric].value.median : 0));
   return <section className="results" aria-label="실행 결과 통계">
-    <div className="results-heading"><div><p className="eyebrow">RESULTS · ms</p><h3>전략별 측정 결과</h3></div><label className="metric-selector">비교 지표<select aria-label="비교 지표" value={metric} onChange={(event) => setMetric(event.target.value as "computeMs" | "completionMs")}><option value="completionMs">전체 완료 시간</option><option value="computeMs">계산 시간</option></select></label></div>
+    <div className="results-heading"><div><p className="eyebrow">{compact ? "02 · 결과" : "RESULTS · ms"}</p><h3>전략별 측정 결과</h3></div><label className="metric-selector">비교 지표<select aria-label="비교 지표" value={metric} onChange={(event) => setMetric(event.target.value as "computeMs" | "completionMs")}><option value="completionMs">전체 완료 시간</option><option value="computeMs">계산 시간</option></select></label></div>
     <p className="muted">중앙값 · 짧을수록 해당 구간이 빠릅니다. 워밍업·실패·중단·오염 표본은 제외합니다.</p>
     <div className="strategy-chart" aria-label={`${metric === "computeMs" ? "계산" : "전체 완료"} 시간 중앙값 비교`}>
       {summary.map((item) => { const value = item[metric]; const color = item.strategy === "sync" ? 0 : item.strategy === "microtask" ? 1 : item.workerMode === "cold" ? 2 : 3; return <div className="chart-row" key={`${item.strategy}/${item.workerMode}`}><span className="chart-label">{targetLabel(item.strategy, item.workerMode)}</span><div className="chart-track" aria-hidden="true">{value.status === "collected" && <span className={`chart-bar strategy-${color}`} style={{ width: `${maximum > 0 ? value.value.median / maximum * 100 : 0}%` }} />}</div><span className="chart-value">{value.status === "collected" ? <><strong>{value.value.median.toFixed(2)}</strong> ms<small>n={value.value.count}</small></> : <span title={value.reason}>— · 미수집</span>}</span></div>; })}
     </div>
     <p className="chart-footnote">현재 브라우저의 실행 결과입니다. 기기 간 성능 순위나 입력 응답성 점수가 아닙니다.</p>
-    <LearningInterpretation record={record} />
+    {showInterpretation && <LearningInterpretation record={record} />}
+    <details className="measurement-details" open={compact ? undefined : true}><summary>상세 수치와 원본 표본</summary>
     <h4>상세 수치 <span>중앙값 / 최소–최대 · 표본 수 n</span></h4>
     <div className="table-scroll" role="region" aria-label="전략별 통계 (가로 스크롤 가능)" tabIndex={0}><table data-testid="statistics-table">
       <caption>유효 측정 표본에서 재계산한 통계 · 표시 소수점 2자리, 내보내기는 원본 정밀도 유지</caption>
@@ -33,5 +34,6 @@ export function Results({ record }: { record: RunRecord }) {
       <thead><tr><th scope="col">순서 / 반복</th><th scope="col">단계 / 조건</th><th scope="col">계산 ms</th><th scope="col">완료 ms</th><th scope="col">화면 ms</th><th scope="col">Long Task 수 / 합계 ms</th><th scope="col">상태 / 집계</th><th scope="col">제외·실패 사유</th></tr></thead>
       <tbody>{record.samples.map((sample) => <tr key={sample.sampleId}><td>{sample.sequence + 1} / {sample.iteration + 1}</td><td>{sample.phase} / {targetLabel(sample.strategy, sample.workerMode)}</td><td>{milliseconds(sample.timings.compute)}</td><td>{milliseconds(sample.timings.completion)}</td><td>{milliseconds(sample.timings.render)}</td><td>{sample.longTasks.status === "collected" ? `${sample.longTasks.value.count} / ${sample.longTasks.value.totalDurationMs.toFixed(2)}` : sample.longTasks.reason}</td><td>{sample.status} / {isValidSample(sample) ? "포함" : "제외"}</td><td>{[sample.phase === "warmup" ? "워밍업" : null, ...sample.contaminationReasons, sample.error].filter(Boolean).join(" · ") || "—"}</td></tr>)}</tbody>
     </table></div></details>
+    </details>
   </section>;
 }
