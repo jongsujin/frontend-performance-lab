@@ -1,0 +1,53 @@
+import copy
+from contextlib import closing
+import importlib.util
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+
+spec = importlib.util.spec_from_file_location("cs_database", Path(__file__).with_name("build-cs-database.py"))
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class KnowledgeDatabaseTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.content = module.load_content()
+
+    def test_snapshot_matches_questions_and_has_no_dangling_relations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "knowledge.sqlite"
+            module.build_snapshot(self.content, path)
+            module.check_snapshot(self.content, path)
+            with closing(sqlite3.connect(path)) as database:
+                self.assertEqual(database.execute("SELECT count(*) FROM questions").fetchone()[0], 197)
+                self.assertEqual(database.execute("PRAGMA foreign_key_check").fetchall(), [])
+                last = next(q for q in self.content["questions"] if q["id"] == "q-197")
+                self.assertEqual(database.execute("SELECT answer FROM questions WHERE id=?", (last["id"],)).fetchone()[0], last["answer"])
+
+    def test_missing_source_question_is_rejected(self):
+        data = copy.deepcopy(self.content)
+        data["questions"].pop()
+        with self.assertRaisesRegex(ValueError, "source question"):
+            module.validate_content(data)
+
+    def test_unknown_concept_is_rejected(self):
+        data = copy.deepcopy(self.content)
+        data["questions"][0]["conceptIds"] = ["missing-concept"]
+        with self.assertRaisesRegex(ValueError, "question concept"):
+            module.validate_content(data)
+
+    def test_changed_content_invalidates_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "knowledge.sqlite"
+            module.build_snapshot(self.content, path)
+            changed = copy.deepcopy(self.content)
+            changed["questions"][0]["answer"] += " 추가 설명"
+            with self.assertRaisesRegex(ValueError, "stale"):
+                module.check_snapshot(changed, path)
+
+
+if __name__ == "__main__":
+    unittest.main()

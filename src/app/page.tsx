@@ -2,10 +2,12 @@ import Link from "next/link";
 import { learningCategories, lessons, lessonPath } from "../content/learning/catalog";
 import { LearningHeader } from "../features/learning/LearningHeader";
 import { mainThreadExperiment } from "../content/experiments/main-thread";
+import { concepts, questions, scenarios } from "../content/knowledge/catalog";
 
 export default function Home() {
   return <main id="main"><LearningHeader />
-    <section className="catalog-intro home-learning-intro" aria-labelledby="title"><p className="eyebrow">FRONTEND PERFORMANCE LAB</p><h1 id="title">브라우저를 이해하는<br />작은 실험들.</h1><p className="lead">JavaScript의 실행부터 브라우저 렌더링까지. 직접 실행하고, 비교하고, 결과를 읽습니다.</p></section>
+    <section className="catalog-intro home-learning-intro" aria-labelledby="title"><p className="eyebrow">FRONTEND PERFORMANCE LAB</p><h1 id="title">개념을 읽고, 상황을 풀고,<br />실험으로 확인합니다.</h1><p className="lead">CS 질문을 원리와 예제로 정리했습니다. 티켓팅부터 큰 데이터 화면까지, 선택의 이유를 생각하고 직접 확인해 보세요.</p></section>
+    <section className="knowledge-entry" aria-label="학습 시작점"><div><p className="eyebrow">01 · 이해하기</p><h2><Link href="/notes">개념 노트 →</Link></h2><p>질문 {questions.length}개와 개념 {concepts.length}개를 카테고리별로 읽습니다.</p></div><div><p className="eyebrow">02 · 판단하기</p><h2><Link href="/scenarios">상황 풀기 →</Link></h2><p>{scenarios.length}개 프론트엔드 상황에서 선택의 결과와 비용을 살펴봅니다.</p></div><div><p className="eyebrow">03 · 확인하기</p><h2><Link href="#categories-title">기존 실험실 →</Link></h2><p>퀴즈·대용량 정렬·Worker를 실제 코드로 실행합니다.</p></div></section>
     <ol className="learning-journey" aria-label="학습 흐름"><li><span>01</span> 주제와 소주제</li><li><span>02</span> 예상과 조건</li><li><span>03</span> 실험과 관찰</li><li><span>04</span> 결과와 해석</li></ol>
     <section aria-labelledby="categories-title"><div className="section-heading"><h2 id="categories-title">주제별 실험</h2><span className="muted">{lessons.length}개 학습 실험</span></div><div className="category-grid">{learningCategories.map((category, index) => {
       const count = lessons.filter((lesson) => lesson.categoryId === category.id).length;

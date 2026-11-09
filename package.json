@@ -9,7 +9,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "content:build": "python3 scripts/build-cs-database.py",
+    "content:check": "python3 scripts/build-cs-database.py --check",
+    "test:content": "python3 -m unittest discover -s scripts -p test_cs_database.py"
   },
   "repository": {
     "type": "git",

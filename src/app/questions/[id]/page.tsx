@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { categoryTitle, getConcept, getQuestion, questions, source } from "../../../content/knowledge/catalog";
+import { LearningHeader } from "../../../features/learning/LearningHeader";
+import { StudyReferences } from "../../../features/knowledge/StudyReferences";
+
+export const dynamicParams = false;
+export function generateStaticParams() { return questions.map(({ id }) => ({ id })); }
+type Props = { params: Promise<{ id: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> { return { title: `${getQuestion((await params).id)?.title ?? "학습 질문"} | Frontend Performance Lab` }; }
+export default async function QuestionPage({ params }: Props) {
+  const question = getQuestion((await params).id); if (!question) notFound();
+  return <main id="main"><LearningHeader /><article className="study-article"><nav className="breadcrumbs" aria-label="현재 위치"><Link href="/notes">개념과 질문</Link><span>/</span><span>{categoryTitle(question.categoryId)}</span></nav><section className="study-intro"><p className="eyebrow">질문 {question.sourceNumber} · {question.kind === "experience" ? "경험 답변 가이드" : question.kind === "exercise" ? "구현 연습" : "개념 정리"}</p><h1>{question.title}</h1></section>
+    {question.duplicateOf && <p className="muted">같은 개념을 묻는 <Link href={`/questions/${question.duplicateOf}`}>질문 {getQuestion(question.duplicateOf)!.sourceNumber}</Link>과 함께 정리했습니다. 원본 번호는 보존합니다.</p>}
+    <section className="study-section"><h2>{question.kind === "experience" ? "실제 경험으로 답변 구성하기" : "핵심 답변"}</h2><p>{question.answer}</p></section>
+    <section className="study-section"><h2>이유와 판단 기준</h2><ol>{question.reasoning.map((text) => <li key={text}>{text}</li>)}</ol></section>
+    <section className="study-section"><h2>이렇게 오해하지 않기</h2><p>{question.pitfall}</p></section>
+    <section className="study-section study-connections"><h2>원리와 예제까지 읽기</h2>{question.conceptIds.map((id) => { const note = getConcept(id)!; return <div key={id}><Link href={`/notes/${id}`}>{note.title} →</Link><p className="muted">{note.summary}</p></div>; })}</section>
+    <StudyReferences references={question.sourceRefs.map((url) => ({ title: new URL(url).hostname + new URL(url).pathname, url }))} /><p className="muted"><a href={source.sourceUrl} target="_blank" rel="noreferrer">질문 목록 출처 ↗</a> · 원본 {question.sourceNumber}번을 바탕으로 질문과 답변을 새로 정리했습니다.</p><p className="study-return"><Link href="/notes">← 개념과 질문 목록</Link></p>
+  </article></main>;
+}
