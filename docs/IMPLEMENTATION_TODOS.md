@@ -1,0 +1,346 @@
+# Frontend Performance Lab — 구현 투두
+
+작성일: 2026-11-09 · 기준: [PRD v1.1](PRD.md)
+
+이 문서는 구현 순서와 작업 배정을 위한 실행 백로그다. 현재 저장소에는 제품 문서만 있으며, 아래 구현 항목은 모두 미완료다. 개별 기능 착수 시 아래 범위를 작은 구현 단계로 풀고, 의미 있는 정확성 테스트부터 실행한다.
+
+## 목표와 운영 방식
+
+첫 공개 목표는 이벤트 대시보드에서 동기·Promise·Worker 정렬을 비교하고, 원본 측정값을 내보내며, fantajin-blog의 분석 글로 이어지는 흐름을 완성하는 것이다. React·Next.js·Graphics 확장은 첫 공개 뒤에 진행한다.
+
+Sol이 설계·구현·통합의 주 담당이다. Terra와 옆 agy 세션은 명확한 입력·출력과 좁은 파일 범위가 있는 보조 작업에 사용한다. 토큰을 줄이려면 작업 요약·관련 파일·실행 명령만 전달하고, 역할이 겹치는 반복 리뷰나 모든 모델의 동시 실행을 피한다. 예상보다 설계 판단이 커지면 Sol에 반환한다.
+
+각 작업은 다음 순서로 진행한다.
+
+1. 선행 작업과 현재 브랜치·파일 변경 확인
+2. 담당자 한 명과 소유 파일 지정
+3. 계산·상태 전이 등 정확성 계약에 필요한 실패 테스트 실행
+4. 작업 범위 구현 후 해당 검증 실행
+5. Sol이 요구사항·통합 영향 검토
+6. 체크박스 완료 및 증거 기록 후 커밋·PR
+
+## 역할 배정표
+
+| 담당 | 맡길 작업 | 맡기지 않을 작업 |
+| --- | --- | --- |
+| Sol | 기반 설정, 데이터 계약, Worker, 측정, 실행 상태, 통합·검증 | 모든 정적 문서 작업까지 직접 수행할 필요 없음 |
+| Terra | 고정 계약의 통계·내보내기·URL 유틸, 작은 UI·접근성 수정 | 실험 의미·측정 구간·공유 계약의 독자 변경 |
+| agy | 실험 안내, 보고서 초안 구조, UI 상태 확인, 재현 체크리스트 | 측정 전 결과 작성, 승인 화면 우회, 동시 공유 파일 수정 |
+
+Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델을 바꾸기 위해 임의의 CLI 명령을 입력하지 않는다. 기존 agy 세션의 신뢰 승인 대기는 사용자가 해제해야 한다. 다른 프로젝트의 agy 세션을 대체 대상으로 사용하지 않는다.
+
+## 예정 파일 경계
+
+| 경로 | 책임 |
+| --- | --- |
+| `src/app/` | 홈·실험·기록 경로, 전역 레이아웃 |
+| `src/features/event-dashboard/` | 검색·필터·페이지네이션·집계 UI |
+| `src/features/experiment-runner/` | 실행 상태·전략·결과 표시 |
+| `src/lib/dataset/` | 이벤트 타입·생성·정렬·필터 공통 함수 |
+| `src/lib/measurement/` | 구간 측정·Long Task·통계 |
+| `src/lib/storage/` | IndexedDB·마이그레이션 |
+| `src/lib/runs/` | RunRecord 계약·내보내기 |
+| `src/lib/url-state/` | URL 직렬화·검증 |
+| `src/workers/` | 준비·정렬 Worker와 메시지 계약 |
+| `src/experiments/` | 실험 정의·전략 어댑터 |
+| `src/content/experiments/` | 요약·공개된 분석 글 링크 |
+| `tests/e2e/` | 핵심 브라우저 흐름 |
+| `results/` | 공개 기준 실행·원본 데이터·재현 설명 |
+
+## Phase 0 — 개발 기반
+
+### T01. 앱·도구 초기화 — Sol
+
+선행: 없음. 파일: `package.json`, 단일 lockfile, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `.gitignore`.
+
+- [ ] 설치된 Node·패키지 관리자를 확인하고 호환되는 안정 버전의 Next.js·React·TypeScript 선택
+- [ ] 버전과 패키지 관리자를 고정하고 `src/app` 기반 앱 초기화
+- [ ] `dev`, `build`, `start`, `typecheck`, `lint`, `test`, `test:e2e` 명령 정의. lint는 선택한 Next.js 버전에서 지원하는 ESLint 실행 방식 사용
+- [ ] 전역 스타일·기본 메타데이터·오류 경계를 준비하고 README에 실제 실행 명령 기록
+
+완료 기준: 깨끗한 설치 후 홈 실행 및 production build 성공. 검증: `npm run typecheck`, `npm run lint`, `npm run build`를 기본으로 사용하며 다른 관리자를 선택하면 이 문서의 모든 명령을 함께 변경한다.
+
+### T02. 정확성·브라우저 검증 기반 — Sol
+
+선행: T01. 파일: `vitest.config.ts`, `playwright.config.ts`, `.github/workflows/ci.yml`, `tests/e2e/home.spec.ts`.
+
+- [ ] Vitest와 Playwright를 설치하고 Node 계산 테스트와 실제 브라우저 흐름 분리
+- [ ] 홈 진입 smoke 검증을 실제 앱에서 실행
+- [ ] CI에 설치·타입·lint·단위 검증·build·핵심 E2E 추가
+- [ ] 실패 시 trace·스크린샷을 CI artifact로 보존하고 성능 절대 시간은 통과 기준에서 제외
+
+완료 기준: 로컬과 CI의 검증 명령 일치. 검증: `npm run test -- --run`, `npm run test:e2e`.
+
+## Phase 1 — 결정적 데이터와 대시보드
+
+### T03. 이벤트·실행 결과 계약 — Sol
+
+선행: T01. 파일: `src/lib/dataset/types.ts`, `src/lib/runs/types.ts`, `src/workers/protocol.ts`.
+
+- [ ] AnalyticsEvent의 id·userId·type·epoch ms·duration ms와 정렬 기준 정의
+- [ ] RunRecord의 스키마·실험 버전·빌드 커밋·환경·표본·지원 상태·오염 사유 정의
+- [ ] 전략 sync/microtask/worker, Worker cold/warm, 실행 상태와 구간별 ms 정의
+- [ ] Worker 요청·응답에 requestId, runId, 성공·실패 판별 필드 정의
+
+완료 기준: 후속 작업이 동일 타입을 참조하고 미지원 수치는 null 및 사유로 표현. 검증: `npm run typecheck`.
+
+### T04. seed 기반 생성기·공통 계산 — Sol
+
+선행: T02, T03. 파일: `src/lib/dataset/generate.ts`, `operations.ts`, 각각의 `.test.ts`.
+
+- [ ] 고정 기준 시각·버전 있는 의사난수 생성기로 1만·10만·100만 건 생성
+- [ ] 동일 seed·count의 결정성, 고유 ID, 허용 범위 검증
+- [ ] 검색·유형 필터·집계·안정적인 동률 정렬 규칙 구현
+- [ ] 빈 입력과 원본 배열 보존 검증
+
+완료 기준: 같은 조건은 같은 값·순서이며 전략에서 공통 정렬 함수를 사용할 수 있음. 검증: `npm run test -- --run src/lib/dataset`.
+
+### T05. 데이터 준비 Worker — Sol
+
+선행: T03, T04. 파일: `src/workers/prepare.worker.ts`, `src/features/event-dashboard/useDataset.ts` 및 수명주기 테스트.
+
+- [ ] 큰 데이터 생성과 준비 완료 메시지 처리
+- [ ] 규모·seed 변경 시 이전 Worker 종료 및 오래된 응답 무시
+- [ ] 준비·완료·실패 상태, 재시도와 언마운트 정리 구현
+- [ ] 기본 1만 건과 명시적인 100만 건 선택 제공
+
+완료 기준: 데이터 준비가 핵심 측정 구간에 포함되지 않고 경로 이탈 시 Worker가 남지 않음. 검증: 수명주기 단위 검증과 production 앱에서 데이터 준비 확인.
+
+### T06. 대시보드 — Sol, 고정 UI는 Terra 가능
+
+선행: T04, T05. 파일: `src/features/event-dashboard/{Dashboard,Filters,EventTable,Pagination,Summary}.tsx`.
+
+- [ ] 검색·이벤트 유형 필터·시간 및 duration 정렬 연결
+- [ ] 페이지당 100행으로 제한하고 조건 변경 시 첫 페이지 이동
+- [ ] 전체 필터 결과 건수·유형별 집계와 현재 페이지 구분
+- [ ] 로딩·빈 결과·실패·재시도·큰 규모 안내 제공
+- [ ] 고유 id를 행 key로 사용하고 입력 label·초점·키보드 이동 확인
+
+완료 기준: 표시 DOM이 전체 데이터 크기에 비례해 늘지 않고 요약이 필터 결과와 일치. 검증: 공통 계산 단위 검증 및 `tests/e2e/dashboard.spec.ts`.
+
+### T07. URL 조건 복원 — Terra 가능, Sol 계약 검토
+
+선행: T03, T06. 파일: `src/lib/url-state/{parse,serialize}.ts`, `.test.ts`, 대시보드 연결부.
+
+- [ ] 실험·규모·seed·전략·검색·필터·정렬 직렬화
+- [ ] 누락·알 수 없는 옵션·잘못된 수치에 안전한 기본값 적용
+- [ ] 새로고침·공유 링크·뒤로/앞으로 탐색 동작 검증
+- [ ] 원본 이벤트와 실행 결과는 URL에서 제외
+
+완료 기준: 동일 링크가 동일 실험 조건을 복원. 검증: URL 왕복 단위 테스트와 `tests/e2e/url-state.spec.ts`.
+
+## Phase 2 — 실행·측정 핵심
+
+### T08. sync·microtask 전략 — Sol
+
+선행: T03, T04. 파일: `src/experiments/main-thread/{sync,microtask}.ts`, 전략 테스트.
+
+- [ ] 같은 공통 정렬 함수와 동일 미정렬 입력 사용
+- [ ] Promise 콜백에서 실제 계산을 실행하는 microtask 전략 구현
+- [ ] 입력 복원·계산·결과 검증·화면 갱신 측정 구간 분리
+- [ ] 두 전략 결과의 항목·순서 일치 검증
+
+완료 기준: 전략 차이가 데이터나 알고리즘 차이에서 나오지 않음. 검증: 전략 정확성 단위 테스트.
+
+### T09. Worker 정렬·cold/warm — Sol
+
+선행: T03, T04, T08. 파일: `src/workers/sort.worker.ts`, `src/experiments/main-thread/worker.ts` 및 테스트.
+
+- [ ] 객체 배열 structured clone 전송과 결과 반환 구현
+- [ ] cold 생성 직전→수신, warm postMessage 직전→수신을 각각 측정
+- [ ] Worker 내부 계산 duration을 별도 반환하고 절대 시각을 스레드 간 차감하지 않음
+- [ ] 요청 ID·오래된 응답·Worker 오류·30초 타임아웃·중단·종료 처리
+- [ ] Worker 결과가 sync 결과와 동일한지 실제 브라우저에서 검증
+
+완료 기준: cold/warm 표본 구분 및 실패·중단 표본 제외. 검증: 어댑터 테스트와 `tests/e2e/worker.spec.ts`.
+
+### T10. 계측·Long Task 관측 — Sol
+
+선행: T02, T03, T08, T09. 파일: `src/lib/measurement/{timing,long-tasks,environment}.ts` 및 테스트.
+
+- [ ] 실행 ID별 고유 mark·measure와 종료 후 정리
+- [ ] Long Tasks 지원 확인 및 관측 구간과 겹치는 항목의 수집 규칙 명시
+- [ ] 관측 전달 완료 뒤 결과 확정; 준비·다른 실행 항목이 섞이지 않게 필터
+- [ ] 탭 가시성 전환을 오염 사유로 기록
+- [ ] 브라우저 정보·커밋 자동 기록, 기기·throttling·DevTools 조건 수동 입력
+
+완료 기준: 미지원은 0으로 기록하지 않고 메인 스레드 관측을 Worker 계산으로 해석하지 않음. 검증: 구간·미지원·정리 테스트와 Chrome trace 대조.
+
+### T11. 반복 실행 상태 머신 — Sol
+
+선행: T08~T10. 파일: `src/features/experiment-runner/{machine,runner}.ts` 및 테스트.
+
+- [ ] idle→preparing→warming→running→collecting→completed와 failed/cancelled 전이 구현
+- [ ] 전략별 워밍업 1회·기본 측정 5회, 보고서용 10회 이상 설정
+- [ ] 전략 실행 순서를 반복마다 순환·교차하고 실제 순서 기록
+- [ ] 각 반복 입력 복원과 이전 상태 정리를 계측 밖에서 수행
+- [ ] 중복 실행·실행 중 옵션 변경 방지, 실패·오염·중단 표본 기본 집계 제외
+
+완료 기준: 모든 종료 경로에서 자원 정리 및 다음 실행 가능. 검증: 상태 전이·반복 횟수·오염 제외·중단 테스트.
+
+### T12. 통계·비교 — Terra 가능
+
+선행: T03, T11. 파일: `src/lib/measurement/statistics.ts`, `.test.ts`, `src/features/experiment-runner/Results.tsx`.
+
+- [ ] 유효 표본의 중앙값·최소·최대·개수와 원본값 표시
+- [ ] 빈 표본·짝수 개수·null·실패·오염 표본 처리 검증
+- [ ] 계산·cold/warm 완료 시간·결과 반영을 다른 지표로 표시
+- [ ] 전송 부가 비용을 순수 복사 시간으로 표기하지 않고 종합 점수·p95 생성 제외
+
+완료 기준: UI 수치가 원본값에서 재계산 가능. 검증: `npm run test -- --run src/lib/measurement/statistics.test.ts`.
+
+### T13. 실험 화면 통합 — Sol
+
+선행: T06, T07, T11, T12. 파일: `src/app/experiments/main-thread/page.tsx`, `src/features/experiment-runner/ExperimentPanel.tsx`, `ResponsivenessProbe.tsx`.
+
+- [ ] 문제·가설→조건→준비→실행→결과→해설 흐름 연결
+- [ ] 독립 입력창과 움직이는 표시로 응답 체험 제공
+- [ ] 실행 중 고빈도 React 갱신·차트 렌더링을 피하고 완료 후 결과 표시
+- [ ] Worker 취소와 메인 스레드 작업의 즉시 취소 불가를 정확히 안내
+- [ ] reduced motion, 작은 화면, 키보드 조작 확인
+
+완료 기준: 세 전략을 같은 조건으로 실행·비교 가능. 검증: `tests/e2e/experiment.spec.ts`, production에서 입력·trace 관찰.
+
+## Phase 3 — 기록·콘텐츠·첫 공개
+
+### T14. IndexedDB 실행 이력 — Sol
+
+선행: T03, T11. 파일: `src/lib/storage/{database,runs}.ts` 및 테스트.
+
+- [ ] 스키마 버전·저장·조회·개별/전체 삭제 구현
+- [ ] 저장에는 RunRecord만 포함하고 원본 이벤트 제외
+- [ ] 저장 실패·용량 부족 시 메모리 결과를 보존하고 다운로드 제공
+- [ ] 알 수 없는 미래 버전은 원본 보존·안내 후 집계에서 제외; 파괴적 초기화 금지
+
+완료 기준: 새로고침 후 이력 유지 및 실패 시 결과 손실 방지. 검증: 저장 단위·통합 검증과 실제 브라우저 새로고침.
+
+### T15. JSON·CSV 내보내기 — Terra 가능
+
+선행: T03, T12. 파일: `src/lib/runs/{export-json,export-csv}.ts`, 각각의 테스트.
+
+- [ ] JSON에 메타데이터·표본·단위·미지원 사유 보존
+- [ ] CSV는 반복 실행별 행, 커밋·조건·단위 포함
+- [ ] 쉼표·따옴표·개행 이스케이프 및 사용자 입력의 수식 해석 방지
+- [ ] 다운로드 후 Object URL 정리, 원본 이벤트 제외
+
+완료 기준: JSON 재파싱과 CSV 특수문자 사례 통과. 검증: 내보내기 단위 검증과 브라우저 다운로드 내용 확인.
+
+### T16. 기록 페이지 — Terra 가능, 통합은 Sol
+
+선행: T12, T14, T15. 파일: `src/app/runs/page.tsx`, `src/features/experiment-runner/RunHistory.tsx`.
+
+- [ ] 이력 목록·상세·동일 조건 비교·삭제·다운로드 연결
+- [ ] 다른 환경·버전·cold/warm 결과의 차이를 명시
+- [ ] 빈 상태·저장 실패·미지원 값 처리
+
+완료 기준: 결과를 기록→새로고침→비교→내보내기 가능. 검증: `tests/e2e/runs.spec.ts`.
+
+### T17. 홈·블로그 링크 메타데이터 — Terra 또는 agy 가능
+
+선행: T03, T13. 파일: `src/app/page.tsx`, `src/content/experiments/main-thread.ts`.
+
+- [ ] 고정 experimentId·버전·제목·주제·실험 경로·articles 배열 정의
+- [ ] 홈에서 대표 실험과 공개된 분석 글로 이동
+- [ ] 미발행 articles는 준비 중 표시하고 URL을 추정하지 않음
+- [ ] 런타임 블로그 API 호출 없이 실험 동작
+
+완료 기준: 블로그 미접속 상태에서도 실험 실행 가능. 검증: 홈→실험 탐색과 발행 전/후 표시 수동 확인.
+
+### T18. 재현 안내·글 초안 틀 — agy 가능
+
+선행: T10, T13, T15. 파일: `docs/EXPERIMENT_PROTOCOL.md`, `docs/BLOG_ARTICLE_CHECKLIST.md`.
+
+- [ ] production 실행, 브라우저·기기·DevTools·throttling·가시성 기록 절차 작성
+- [ ] 1만·10만·100만 건과 cold/warm의 반복 측정표 준비
+- [ ] 문제·가설·환경·원본·해석·한계·다음 질문의 글 구조 작성
+- [ ] 실제 데이터가 필요한 부분은 공개 전 완료 항목으로 두고 결과를 지어내지 않음
+
+완료 기준: 다른 사람이 절차를 따라 같은 조건의 측정을 실행 가능. 검증: Sol이 문서대로 한 번 실행해 누락 확인.
+
+### T19. 기준 실행·원본 증거 확보 — Sol
+
+선행: T13, T15, T18. 파일: `results/main-thread/<실제 실험 버전>/<실제 baselineId>/`의 JSON·CSV·재현 README.
+
+- [ ] 고정 환경 production에서 전략별 10회 이상 실행
+- [ ] warm/cold·규모·순서·오염·실패·개별 원본값 기록
+- [ ] DevTools trace와 계측 구간을 대조하고 관측 한계 작성
+- [ ] 결과 파일 커밋과 영구 링크 확보. 큰 trace는 Release 첨부 후 정확한 URL 기록
+
+완료 기준: 보고서 수치의 출처를 원본에서 추적 가능. 검증: 별도 재계산으로 중앙값과 표본 수 일치. 실제 버전·baselineId는 실행 시 확정하며 꺾쇠 경로를 그대로 생성하지 않는다.
+
+### T20. fantajin-blog 분석 글·상호 링크 — Sol, 초안 정리는 agy 가능
+
+선행: T17~T19. 대상: Obsidian의 기존 `Blog/Posts` 원문과 fantajin-blog의 기존 동기화 흐름. Lab 파일: `src/content/experiments/main-thread.ts`.
+
+- [ ] 첫 글에서 Promise·Worker 결과와 처리 시간/응답성 차이 해석
+- [ ] `Performance Lab`·Browser 주제 태그, 실험 조건 URL·코드 커밋·원본 데이터 링크 포함
+- [ ] Obsidian 원문에서 작성하고 `sync:obsidian`으로 생성; 사용자 미완료 원문을 덮어쓰지 않음
+- [ ] 블로그 build 검증, 실제 글 발행 후 확인한 URL을 articles에 등록
+- [ ] 양쪽 링크와 원본 다운로드 확인
+
+완료 기준: 발행된 글↔실행 가능한 실험이 연결됨. 블로그 변경은 별도 저장소·브랜치·PR로 분리하고, 발행 전 상태를 완료로 표시하지 않는다. DNS·배포 승인 같은 실제 외부 설정이 필요하면 해당 의존성을 명시한다.
+
+### T21. 첫 공개 검증·배포 PR — Sol
+
+선행: T01~T20. 파일: `README.md`, 필요한 배포 설정, 핵심 `tests/e2e/`.
+
+- [ ] typecheck·lint·단위 검증·production build·핵심 E2E 실행
+- [ ] Worker 오류·취소·탭 전환·스토리지 실패·미지원 시나리오 확인
+- [ ] 실제 배포 URL에서 Worker asset·새로고침·기록·내보내기·블로그 링크 확인
+- [ ] Lab 서브도메인은 설정된 경우에만 사용하고 미설정이면 실제 배포 URL 사용
+- [ ] 변경 이유·사용 흐름·검증·증거·알려진 한계·남은 작업이 포함된 한국어 PR 작성
+
+완료 기준: PRD 첫 공개 조건 충족. PR 생성과 병합·실제 공개 완료는 별도 상태로 기록한다.
+
+## 후속 백로그 — MVP 완료 후 별도 설계
+
+- [ ] E01 — Sol: 동일 데이터의 전체 목록·페이지네이션·가상화 비교. DOM 수·React·Layout 측정 분리
+- [ ] E02 — Sol: memo·useMemo·Transition 비교. 단일 동기 계산과 업데이트 우선순위 차이 검증
+- [ ] E03 — Sol: CSR·서버 렌더링·Streaming. 동일 지연·캐시·초회/재방문 조건 확보
+- [ ] E04 — Terra/agy 가능: 글이 쌓인 후 블로그 Lab 메뉴·시리즈 목록·실험 카드. Post 타입·파서·Obsidian 전달 검증
+- [ ] E05 — Sol: Layout Thrashing·메모리 누수와 Heap Snapshot 실험
+- [ ] E06 — Sol: Three.js Mesh·Instancing 및 GPU 자원 정리 비교
+
+## 의존관계와 분할 PR
+
+```text
+T01 → T02, T03 → T04 → T05 → T06 → T07
+T03, T04 → T08 → T09 → T10 → T11 → T12 → T13
+T03, T11 → T14; T03, T12 → T15; T14, T15 → T16
+T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
+```
+
+각 작업의 선행 목록이 축약 그래프보다 우선한다. 준비가 끝난 독립 작업만 병렬로 진행한다.
+
+| PR | 범위 | 리뷰 초점 |
+| --- | --- | --- |
+| 1 | T01~T03 | 실행 기반·공유 계약 |
+| 2 | T04~T07 | 결정성·준비 비용·대시보드 |
+| 3 | T08~T11 | 동일 입력·측정 경계·Worker 정리 |
+| 4 | T12~T16 | 통계·실험 체험·저장·내보내기 |
+| 5 | T17~T19 | 탐색·재현 문서·실제 기준 결과 |
+| 별도 블로그 PR | T20 블로그 원문·발행 변경 | 근거·내용·발행 링크 |
+| 6 | T20 Lab 링크, T21 | 상호 연결·출시 검증 |
+
+## 위임할 때 전달할 내용
+
+```text
+작업: T15 JSON·CSV 내보내기
+담당: Terra
+선행: T03·T12의 확정 타입과 테스트 통과
+소유: src/lib/runs/export-json.ts, export-csv.ts 및 해당 테스트
+제외: 공유 타입·package.json·lockfile·Worker·측정 코드
+완료: 원본 메타데이터 보존, CSV 이스케이프/수식 방지, 이벤트 전체 제외
+검증: npm run test -- --run src/lib/runs
+보고: 변경 파일·실행 명령/결과·미해결 사항만 요약
+```
+
+## PR 제출 체크리스트
+
+- [ ] 해당 작업 ID·완료 기준과 변경 파일이 일치
+- [ ] 실제 실행한 검증 명령·결과를 기재
+- [ ] 미구현·미배포·미측정 항목을 완료로 표현하지 않음
+- [ ] 성능 주장에 환경·표본·코드 버전·원본 링크 포함
+- [ ] 담당 모델·세션의 실제 작업만 기록
+- [ ] 무관한 변경·민감 정보가 없는지 diff 확인
+- [ ] 원격 브랜치에 커밋이 올라갔고 PR URL 확인

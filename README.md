@@ -5,6 +5,8 @@
 현재 단계는 **제품 설계**이며 애플리케이션은 아직 구현되지 않았습니다.
 
 - [제품 요구사항 문서(PRD)](docs/PRD.md)
+- [구체적인 구현 투두와 담당 배정](docs/IMPLEMENTATION_TODOS.md)
+- [에이전트 작업 규칙](AGENTS.md)
 - 목표: 동작 원리 이해 → 병목 분석 → 설계 선택을 재현 가능한 실험으로 증명
 - 첫 공개 범위: 이벤트 대시보드, 동기·Promise·Worker 비교, 실행 기록, 블로그 분석 글 연계
 - 예정 기술: Next.js, React, TypeScript, Web Worker, IndexedDB
