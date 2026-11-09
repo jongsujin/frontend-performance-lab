@@ -43,7 +43,7 @@ function PreparedDataset({ conditions, onBusy, view, lesson, prediction }: { con
   </section>;
 }
 
-export function Dashboard({ lesson, children }: { lesson?: Lesson; children?: ReactNode }) {
+export function Dashboard({ lesson, children, embedded = false }: { lesson?: Lesson; children?: ReactNode; embedded?: boolean }) {
   const query = useSearchParams();
   const conditions = parseConditions(query);
   const canonical = serializeConditions(conditions);
@@ -69,8 +69,8 @@ export function Dashboard({ lesson, children }: { lesson?: Lesson; children?: Re
     }
   }
   return <div className={lesson ? "lesson-dashboard" : undefined}>
-    <LearningHeader />
-    {lesson ? <LessonIntroduction lesson={lesson} /> : <>
+    {!embedded && <LearningHeader />}
+    {lesson ? !embedded && <LessonIntroduction lesson={lesson} /> : <>
     <section className="dashboard-intro">
       <p className="eyebrow">EXPERIMENT 01 · BROWSER</p>
       <h1>메인 스레드 실험</h1>
