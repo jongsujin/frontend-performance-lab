@@ -3,6 +3,28 @@ import { readFile } from "node:fs/promises";
 import { getLesson } from "../../src/content/learning/catalog";
 import type { RunRecord } from "../../src/lib/runs/types";
 
+test("표시한 코드는 실제 소스와 일치하고 원문 복사와 실패 안내를 제공한다", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/learn/microtasks");
+  await page.getByText("실제로 실행하는 코드 보기", { exact: true }).click();
+  const sources = page.locator(".source-file");
+  await expect(sources).toHaveCount(3);
+  await expect(page.locator(".experiment-source")).not.toContainText("Worker 내부 계산");
+  await sources.filter({ hasText: "동기 처리" }).locator("summary").click();
+  const code = page.getByRole("region", { name: "sync.ts 코드", exact: true });
+  const original = await readFile("src/experiments/main-thread/sync.ts", "utf8");
+  expect(await code.locator("code").textContent()).toBe(original);
+  await code.getByRole("button", { name: "sync.ts 복사" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(original);
+  await expect(code.getByRole("status")).toHaveText("복사했습니다.");
+  await page.evaluate(() => Object.defineProperty(navigator.clipboard, "writeText", { value: () => Promise.reject(new Error("denied")) }));
+  await code.getByRole("button", { name: "sync.ts 복사" }).click();
+  await expect(code.getByRole("status")).toContainText("직접 선택해 복사");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "test-results/source-code-mobile.png", fullPage: true });
+});
+
 async function ready(page: Page) { await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible(); }
 async function run(page: Page): Promise<RunRecord> {
   await ready(page);
