@@ -1,0 +1,27 @@
+export default function Home() {
+  return (
+    <main id="main">
+      <header><span className="wordmark">F / P / L</span><span className="edition">BROWSER EXPERIMENTS · 001</span></header>
+      <section className="intro" aria-labelledby="title">
+        <p className="eyebrow">Frontend Performance Lab</p>
+        <h1 id="title">빠르다는 말 대신,<br /><em>측정의 근거.</em></h1>
+        <p className="lead">같은 데이터에 다른 실행 전략을 적용합니다. 브라우저가 멈추는 이유와 다시 반응하는 순간을 직접 확인하는 프론트엔드 실험실입니다.</p>
+      </section>
+      <section className="experiment" aria-labelledby="experiment-title">
+        <div className="index">01 / MAIN THREAD</div>
+        <div>
+          <p className="status">구현 준비 중</p>
+          <h2 id="experiment-title">Promise로 감싸면<br />화면이 멈추지 않을까?</h2>
+          <p>동기 처리 · Promise Microtask · Web Worker</p>
+          <p className="muted">동일한 이벤트 데이터의 정렬 결과와 처리 시간, 입력 반응을 비교할 예정입니다. 실험과 측정값은 아직 제공되지 않습니다.</p>
+        </div>
+      </section>
+      <section className="principles" aria-label="실험 원칙">
+        <article><span>01</span><h3>재현 가능한 입력</h3><p>같은 seed와 규모로 같은 데이터를 만듭니다.</p></article>
+        <article><span>02</span><h3>분리된 측정 구간</h3><p>준비 비용과 계산, 화면 반영을 나눠 봅니다.</p></article>
+        <article><span>03</span><h3>원본과 한계 공개</h3><p>결론에 앞서 실행 조건과 원본값을 남깁니다.</p></article>
+      </section>
+      <footer><span>실험 코드와 분석을 함께.</span><nav aria-label="관련 링크"><a href="https://github.com/jongsujin/frontend-performance-lab">GitHub ↗</a><a href="https://www.fantajin.com">Fanta Jin 블로그 ↗</a></nav></footer>
+    </main>
+  );
+}
