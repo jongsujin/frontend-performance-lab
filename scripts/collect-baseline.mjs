@@ -42,6 +42,7 @@ try {
     await page.goto(`${baseURL}/experiments/main-thread?count=${size}&seed=42&sort=timestamp&direction=desc`);
     if (size === 1000000) await page.getByRole('button', { name: '100만 건 준비 시작' }).click();
     await page.getByRole('status').filter({ hasText: '데이터 준비 완료' }).waitFor({ timeout: 60000 });
+    await page.getByText('측정 환경 설정', { exact: false }).click();
     await page.getByLabel('전략별 측정 횟수', { exact: true }).selectOption('10');
     await page.getByLabel('기기 설명', { exact: true }).fill(`${model}; ${process.arch}; ${memory / 1024 ** 3} GiB; ${cpu} logical CPUs; desktop background load not controlled`);
     await page.getByLabel('운영체제', { exact: true }).fill(`macOS ${os}`);
