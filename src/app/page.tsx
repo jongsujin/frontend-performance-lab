@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main id="main">
@@ -10,10 +12,11 @@ export default function Home() {
       <section className="experiment" aria-labelledby="experiment-title">
         <div className="index">01 / MAIN THREAD</div>
         <div>
-          <p className="status">구현 준비 중</p>
+          <p className="status">데이터 탐색 가능</p>
           <h2 id="experiment-title">Promise로 감싸면<br />화면이 멈추지 않을까?</h2>
           <p>동기 처리 · Promise Microtask · Web Worker</p>
-          <p className="muted">동일한 이벤트 데이터의 정렬 결과와 처리 시간, 입력 반응을 비교할 예정입니다. 실험과 측정값은 아직 제공되지 않습니다.</p>
+          <Link className="home-cta" href="/experiments/main-thread">데이터 탐색 시작 →</Link>
+          <p className="muted">동일한 이벤트 데이터의 정렬 결과와 처리 시간, 입력 반응을 비교할 예정입니다. 데이터 탐색을 먼저 사용할 수 있으며 실행 비교와 측정값은 준비 중입니다.</p>
         </div>
       </section>
       <section className="principles" aria-label="실험 원칙">
