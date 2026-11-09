@@ -7,6 +7,7 @@
 - [제품 요구사항 문서(PRD)](docs/PRD.md)
 - [구체적인 구현 투두와 담당 배정](docs/IMPLEMENTATION_TODOS.md)
 - [에이전트 작업 규칙](AGENTS.md)
+- [Microtask 퀴즈와 단계별 해설 설계](docs/MICROTASK_QUIZ.md)
 - 목표: 동작 원리 이해 → 병목 분석 → 설계 선택을 재현 가능한 실험으로 증명
 - 첫 공개 범위: 이벤트 대시보드, 동기·Promise·Worker 비교, 실행 기록, 블로그 분석 글 연계
 - 예정 기술: Next.js, React, TypeScript, Web Worker, IndexedDB
@@ -51,7 +52,7 @@ npm run test:e2e
 npm run start
 ```
 
-`typecheck`는 Next.js 경로 타입을 먼저 생성하므로 깨끗한 checkout에서도 실행할 수 있습니다. E2E는 build 이후 포트 3100의 별도 production 서버를 자동 시작·종료합니다. Linux에서는 `npx playwright install --with-deps chromium`을 사용합니다. 단위 검증은 공유 타입·데이터 결정성/범위·공통 계산·준비 Worker 수명주기·URL 계약 62건입니다. E2E 22건은 홈·키보드 진입·모바일 너비·404 복귀·데이터 준비/탐색·실패 후 재시도·URL 복원·전략 결과 일치·실행 중단/재실행·Long Tasks 미지원·Chrome trace를 검증합니다. 실패 trace와 스크린샷은 로컬 `test-results/`에 보존하며 성능 절대 시간을 통과 기준으로 사용하지 않습니다.
+`typecheck`는 Next.js 경로 타입을 먼저 생성하므로 깨끗한 checkout에서도 실행할 수 있습니다. E2E는 build 이후 포트 3100의 별도 production 서버를 자동 시작·종료합니다. Linux에서는 `npx playwright install --with-deps chromium`을 사용합니다. 단위 검증은 공유 타입·데이터 결정성/범위·공통 계산·준비 Worker 수명주기·URL 계약·퀴즈 예제 등 72건입니다. E2E 31건은 홈·키보드 진입·모바일 너비·404 복귀·데이터 준비/탐색·실패 후 재시도·URL 복원·전략 결과 일치·실행 중단/재실행·Long Tasks 미지원·Chrome trace를 검증합니다. 실패 trace와 스크린샷은 로컬 `test-results/`에 보존하며 성능 절대 시간을 통과 기준으로 사용하지 않습니다.
 
 공유 계약은 `src/lib/dataset/types.ts`, `src/lib/runs/types.ts`, `src/workers/protocol.ts`에 있습니다. 미지원 측정값은 `null`과 사유로 표현하고, Worker cold/warm과 메인 스레드 전략을 타입으로 구분합니다. 준비 Worker와 응답 검증을 구현했으며, 정렬 Worker와 sync·microtask·Worker cold/warm 반복 실행도 같은 계약을 사용합니다.
 
