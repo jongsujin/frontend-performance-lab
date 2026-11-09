@@ -10,6 +10,7 @@ async function ready(page: import("@playwright/test").Page) {
 
 test("실제 준비 Worker와 100행 페이지·전체 집계·조건 적용", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("전체 실행 비교와 분석 자료", { exact: true }).click();
   await page.getByRole("link", { name: "데이터 탐색 시작" }).click();
   await ready(page);
   await expect(page.locator("tbody tr")).toHaveCount(100);

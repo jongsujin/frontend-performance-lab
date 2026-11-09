@@ -5,6 +5,18 @@ import { RunRepository } from "./runs";
 import { openDatabase, RUN_STORE } from "./database";
 
 describe("IndexedDB run persistence", () => {
+  it("round-trips versioned learning context while keeping old records readable", async () => {
+    const repo = new RunRepository(new IDBFactory());
+    await repo.save(runFixture());
+    const learningContext = { lessonId: "microtasks", lessonVersion: "1.0.0", prediction: 1, events: ["must not persist"] };
+    await repo.save({ ...runFixture(), runId: "lesson-run", learningContext });
+    const entries = await repo.list();
+    const entry = entries.find((e) => e.key === "lesson-run");
+    expect(entry).toMatchObject({ kind: "known", record: { learningContext: { lessonId: "microtasks", lessonVersion: "1.0.0", prediction: 1 } } });
+    expect(JSON.stringify(entry)).not.toContain("must not persist");
+    expect(entries.find((e) => e.key === "test-run")).toMatchObject({ kind: "known" });
+    await expect(repo.save({ ...runFixture(), learningContext: { ...learningContext, prediction: -1 } })).rejects.toThrow("형식");
+  });
   it("commits projected records, lists in newest-first order and deletes individually/all", async () => {
     const factory = new IDBFactory(); const repo = new RunRepository(factory);
     const record = runFixture();

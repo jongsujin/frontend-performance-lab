@@ -12,8 +12,11 @@ import type { ExperimentConditions } from "../../lib/url-state/parse";
 import { DEFAULT_MANUAL_ENVIRONMENT, type ManualEnvironment } from "../../lib/measurement/environment";
 import { DEFAULT_TARGETS, isValidSample } from "./machine";
 import { ExperimentRunner } from "./runner";
+import type { Lesson } from "../../content/learning/catalog";
+import { targetLabel } from "./Results";
 
-export function ExecutionControls({ events, conditions, onBusy }: { events: readonly AnalyticsEvent[]; conditions: ExperimentConditions; onBusy: (busy: boolean) => void }) {
+export function ExecutionControls({ events, conditions, onBusy, lesson, prediction = null }: { events: readonly AnalyticsEvent[]; conditions: ExperimentConditions; onBusy: (busy: boolean) => void; lesson?: Lesson; prediction?: number | null }) {
+  const targets = lesson?.targets ?? DEFAULT_TARGETS;
   const [runner] = useState(() => new ExperimentRunner());
   const [saving, setSaving] = useState(false);
   const [state, setState] = useState<RunState>("idle");
@@ -23,6 +26,7 @@ export function ExecutionControls({ events, conditions, onBusy }: { events: read
   const [repetitions, setRepetitions] = useState(5);
   const [manual, setManual] = useState<ManualEnvironment>(DEFAULT_MANUAL_ENVIRONMENT);
   const mounted = useRef(true);
+  const currentTarget = useRef<HTMLSpanElement>(null);
   const busy = saving || ["preparing", "warming", "running", "collecting"].includes(state);
   useEffect(() => {
     mounted.current = true;
@@ -34,10 +38,14 @@ export function ExecutionControls({ events, conditions, onBusy }: { events: read
     try {
       const value = await runner.run({
         events,
-        conditions: { dataset: conditions.dataset, dashboard: conditions.dashboard, targets: DEFAULT_TARGETS, warmupsPerTarget: 1, repetitionsPerTarget: repetitions, workerTimeoutMs: 30_000 },
+        conditions: { dataset: conditions.dataset, dashboard: conditions.dashboard, targets, warmupsPerTarget: 1, repetitionsPerTarget: repetitions, workerTimeoutMs: 30_000 },
+        learningContext: lesson ? { lessonId: lesson.id, lessonVersion: lesson.version, prediction } : undefined,
         manual,
         warnings: [`응답 체험이 있는 화면의 측정입니다. 시작 시 reduced-motion: ${matchMedia("(prefers-reduced-motion: reduce)").matches}`],
         onState: (next) => { if (mounted.current) setState(next); },
+        onSampleStart: (target, phase, iteration) => {
+          if (currentTarget.current) currentTarget.current.textContent = `${targetLabel(target.strategy, target.workerMode)} · ${phase === "warmup" ? "워밍업" : `측정 ${iteration + 1}/${repetitions}`} · ${target.strategy === "worker" ? "Worker 스레드" : "메인 스레드"}`;
+        },
       });
       if (mounted.current) {
         setRecord(value); setSaving(true);
@@ -52,12 +60,13 @@ export function ExecutionControls({ events, conditions, onBusy }: { events: read
   function manualField(field: keyof ManualEnvironment, value: string) { setManual((previous) => ({ ...previous, [field]: value.trim() || null })); }
   const stateLabels: Record<RunState, string> = { idle: "실행 준비 완료", preparing: "입력 준비 중", warming: "워밍업 중", running: "측정 중", collecting: "결과 수집 중", completed: "측정 완료", failed: "실행 실패", cancelled: "실행 중단" };
   return <section className="execution-controls" aria-label="실행과 측정">
-    <div className="execution-heading"><div><p className="eyebrow">LIVE EXPERIMENT</p><h2>실행 방식 비교</h2></div><span className="status">{events.length.toLocaleString("ko-KR")}건 · 4개 조건</span></div>
+    <div className="execution-heading"><div><p className="eyebrow">{lesson ? "03 · 실행과 관찰" : "LIVE EXPERIMENT"}</p><h2>{lesson ? "직접 실행하고 관찰하세요" : "실행 방식 비교"}</h2></div><span className="status">{events.length.toLocaleString("ko-KR")}건 · {targets.length}개 조건</span></div>
     <div className="execution-toolbar">
       <div className="field"><label htmlFor="repetitions">전략별 측정 횟수</label><select id="repetitions" disabled={busy} value={repetitions} onChange={(event) => setRepetitions(Number(event.target.value))}><option value="5">5회 (기본)</option><option value="10">10회 (보고서용)</option></select></div>
-      <div className="execution-actions"><button className="primary-button" disabled={busy} onClick={start}>네 조건 비교 실행</button>{busy && <button onClick={() => runner.cancel()}>실행 중단</button>}<span role="status" data-testid="run-state" data-state={state}>{stateLabels[state]}</span></div>
+      <div className="execution-actions"><button className="primary-button" disabled={busy} onClick={start}>{lesson ? "실험 실행" : "네 조건 비교 실행"}</button>{busy && <button onClick={() => runner.cancel()}>실행 중단</button>}<span role="status" data-testid="run-state" data-state={state}>{stateLabels[state]}</span></div>
     </div>
     <p className="execution-hint">전체 데이터 · {conditions.dashboard.sort.field === "timestamp" ? "이벤트 시각" : "Duration"} {conditions.dashboard.sort.direction === "asc" ? "오름차순" : "내림차순"} · 전략별 워밍업 1회 · {repetitions}회 측정 · 실행 중에는 아래 입력창을 사용해 보세요.</p>
+    <p className="sample-progress" hidden={!busy}>현재 실행 조건: <span ref={currentTarget} data-testid="current-target">준비 중</span></p>
     <details className="environment-settings"><summary>측정 환경 설정 <span>기기 · OS · 캐시</span></summary>
     <fieldset disabled={busy}>
       <legend>측정 환경</legend>
@@ -70,8 +79,9 @@ export function ExecutionControls({ events, conditions, onBusy }: { events: read
         <div className="field"><label htmlFor="cache">캐시 조건</label><input id="cache" maxLength={200} onChange={(event) => manualField("cacheConditions", event.target.value)} placeholder="미입력 시 미기록" /></div>
       </div>
     </fieldset></details>
+    {lesson && <aside className="observation-prompt"><strong>관찰할 것</strong><p>{lesson.observe}</p></aside>}
     <div className="experiment-grid"><div className="comparison-workspace">
-    {!record && <div className="comparison-empty"><span className="empty-chart" aria-hidden="true"><i /><i /><i /><i /></span><h3>{busy ? "동일한 입력으로 측정하고 있습니다" : "어떤 실행 방식이 다를까요?"}</h3><p>{busy ? "완료되면 네 조건의 결과를 한 번에 표시합니다." : "비교를 실행하면 이곳에 처리 시간과 전체 완료 시간이 표시됩니다."}</p><div className="strategy-tags"><span>동기</span><span>Promise</span><span>Worker cold</span><span>Worker warm</span></div></div>}
+    {!record && <div className="comparison-empty"><span className="empty-chart" aria-hidden="true"><i /><i /><i /><i /></span><h3>{busy ? "동일한 입력으로 측정하고 있습니다" : "실행한 뒤 예상과 비교해 보세요"}</h3><p>{busy ? `완료되면 ${targets.length}개 조건의 결과와 해석을 표시합니다.` : "처리 시간과 전체 완료 시간을 비교할 수 있습니다."}</p><div className="strategy-tags">{targets.map((target) => <span key={`${target.strategy}/${target.workerMode}`}>{targetLabel(target.strategy, target.workerMode)}</span>)}</div></div>}
     {error && <p role="alert">{error}</p>}
     {record && <div data-testid="run-result">
       <Results record={record} />
@@ -83,6 +93,6 @@ export function ExecutionControls({ events, conditions, onBusy }: { events: read
       <details><summary>원본 실행 기록 (ms)</summary><pre data-testid="run-record">{JSON.stringify(record, null, 2)}</pre></details>
     </div>}
     </div><ResponsivenessProbe /></div>
-    <p className="execution-hint">Worker는 중단할 수 있습니다. 동기·Promise 계산 중에는 중단 버튼도 즉시 반응하지 못할 수 있습니다.</p>
+    <p className="execution-hint">{targets.some((target) => target.strategy === "worker") && "Worker는 중단할 수 있습니다. "}동기·Promise 계산 중에는 중단 버튼도 즉시 반응하지 못할 수 있습니다.</p>
   </section>;
 }
