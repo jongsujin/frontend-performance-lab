@@ -7,6 +7,7 @@ import { checkAbort, collected, missing, SampleTiming, yieldTask } from "../../l
 import { executeSync } from "../../experiments/main-thread/sync";
 import { executeMicrotask } from "../../experiments/main-thread/microtask";
 import { SortWorkerClient, type SortWorkerFactory } from "../../experiments/main-thread/worker";
+import { summarizeSamples } from "../../lib/measurement/statistics";
 import { executionOrder, transition } from "./machine";
 
 export function sameResult(actual: readonly AnalyticsEvent[], expected: readonly AnalyticsEvent[]): boolean {
@@ -19,6 +20,7 @@ export interface RunnerOptions {
   readonly events: readonly AnalyticsEvent[];
   readonly conditions: RunConditions;
   readonly manual?: ManualEnvironment;
+  readonly warnings?: readonly string[];
   readonly onState?: (state: RunState) => void;
   /** Optional future UI commit/paint boundary. No per-sample render is claimed without it. */
   readonly renderResult?: (events: readonly AnalyticsEvent[], signal: AbortSignal) => Promise<void>;
@@ -67,7 +69,7 @@ export class ExperimentRunner {
     let status: RunRecord["status"] = "completed";
     let environment: RunEnvironment | undefined;
     let buildCommit: RunRecord["buildCommit"] | undefined;
-    const warnings: string[] = [];
+    const warnings: string[] = [...(options.warnings ?? [])];
     const setState = (next: RunState) => { this.state = transition(this.state, next); options.onState?.(next); };
     try {
       setState("preparing");
@@ -149,8 +151,8 @@ export class ExperimentRunner {
     }
     if (!environment || !buildCommit) throw new Error("실행 환경을 수집하지 못했습니다.");
     return {
-      schemaVersion: 1, runId, experimentId: "main-thread", experimentVersion: "1.0.0",
-      buildCommit, conditions, environment, samples, summary: [], status, warnings, createdAt,
+      schemaVersion: 1, runId, experimentId: "main-thread", experimentVersion: "1.1.0",
+      buildCommit, conditions, environment, samples, summary: summarizeSamples(samples, conditions.targets), status, warnings, createdAt,
     };
   }
 }

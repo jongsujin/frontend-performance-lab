@@ -69,3 +69,22 @@ th:last-child, td:last-child { text-align: right; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .dashboard-settings { padding: 0; }
 @media (max-width: 640px) { .execution-controls { padding: 16px; } }
+.results { margin-top: 24px; }
+.results h3 { font-size: 21px; }
+.results details { margin: 18px 0; }
+.results th[scope="row"] { position: static; background: transparent; }
+.downloads { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+.responsiveness-probe { border-top: 1px solid var(--line); padding: 18px 0; max-width: 540px; }
+.responsiveness-probe label { display: block; font-size: 13px; margin: 12px 0 6px; }
+.probe-motion { margin-top: 12px; width: 44px; height: 44px; border: 1px solid var(--ink); display: grid; place-items: center; background: var(--accent); }
+.probe-motion span { display: inline-block; font-size: 25px; }
+.hypothesis { border-top: 1px solid var(--line); padding: 20px 0; max-width: 780px; }
+.hypothesis h2 { font-size: 26px; }
+.history-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.history-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px; }
+.history-card { border: 1px solid var(--line); padding: 20px; overflow-wrap: anywhere; }
+.history-card h2 { font-size: 20px; margin: 14px 0; }
+.history-card label { font-size: 13px; }
+.history-card input[type="checkbox"] { width: auto; margin-right: 6px; }
+.history-detail, .history-comparison { border-top: 2px solid var(--ink); margin-top: 32px; padding: 24px 0; }
+.history-detail pre { overflow: auto; max-height: 500px; font-size: 11px; background: #e9ece2; padding: 16px; }
