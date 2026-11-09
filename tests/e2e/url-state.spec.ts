@@ -5,7 +5,7 @@ test("링크·새로고침·뒤로/앞으로 이동이 동일 조건과 결과�
   await page.goto(`${base}?experiment=main-thread&count=10000&seed=7&strategy=worker&search=user-00001&type=click&sort=duration&direction=asc`);
   await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
   await expect(page.getByLabel("Seed", { exact: true })).toHaveValue("7");
-  await expect(page.getByLabel("실행 전략", { exact: false })).toHaveValue("worker");
+  await expect(page.getByLabel("공유할 전략", { exact: false })).toHaveValue("worker");
   await expect(page.getByLabel("사용자 검색")).toHaveValue("user-00001");
   await expect(page.getByLabel("정렬 기준", { exact: true })).toHaveValue("duration");
   await expect(page.getByLabel("이벤트 유형", { exact: true })).toHaveValue("click");
@@ -38,7 +38,7 @@ test("잘못된 URL 조건은 안전한 기본값으로 복원한다", async ({ 
   await page.goto(`${base}?count=999&seed=-1&strategy=unknown&type=bad&sort=bad&direction=bad`);
   await expect(page.getByLabel("Seed", { exact: true })).toHaveValue("42");
   await expect(page.getByLabel("데이터 규모")).toHaveValue("10000");
-  await expect(page.getByLabel("실행 전략", { exact: false })).toHaveValue("sync");
+  await expect(page.getByLabel("공유할 전략", { exact: false })).toHaveValue("sync");
   await expect(page.getByLabel("이벤트 유형", { exact: true })).toHaveValue("all");
   await expect(page.getByLabel("정렬 기준", { exact: true })).toHaveValue("timestamp");
   await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
