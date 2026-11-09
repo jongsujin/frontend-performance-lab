@@ -348,7 +348,7 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 ## 구현 증거 — T01~T03 (2026-11-09)
 
 - T01: Node 24.14.0·npm 11.9.0 확인, Next.js 16.4.5·React 19.3.1·TypeScript 6.0.3 고정. 홈·오류 경계·404·반응형 스타일과 7개 실행 명령 추가.
-- T02: Vitest 공유 타입 계약 3건, production Chromium E2E 3건(홈·키보드·모바일·404), GitHub Actions 동일 검증 및 실패 artifact 설정. 원격 CI 실행 결과는 PR에서 별도 확인한다.
+- T02: Vitest 공유 타입 계약 3건, production Chromium E2E 3건(홈·키보드·모바일·404), GitHub Actions 동일 검증 및 실패 artifact 설정. 원격 CI는 계정 billing lock으로 job 시작 전 차단되었다([실행 기록](https://github.com/jongsujin/frontend-performance-lab/actions/runs/42548341742)). CI 통과를 주장하지 않으며, 계정 문제 해결 후 재실행이 필요하다.
 - T03: 이벤트 단위·동률 정렬 기준, RunRecord v1·지원 상태·오염·구간별 ms, Worker 요청/실행 ID·성공/실패 계약 추가. 실제 계산과 Worker 실행은 후속 작업이다.
 - 검증: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run test -- --run`, `npm run build`, `npm run test:e2e`, `git diff --check`. desktop 1280px·mobile 390px 스크린샷도 확인.
 - agy: 기존 옆 세션에 읽기 전용 T01~T03 누락 검토를 배정했고, 미지원·오염 모델링, Worker 식별자, 구간 분리, CI artifact, 오류 경계 요구사항을 확인했다. 코드 작성은 Sol이 담당했다.
