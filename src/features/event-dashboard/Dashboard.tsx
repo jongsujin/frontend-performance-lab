@@ -12,7 +12,7 @@ import { Filters } from "./Filters";
 import { PAGE_SIZE, Pagination } from "./Pagination";
 import { Summary } from "./Summary";
 import { useDataset } from "./useDataset";
-import { ExecutionControls } from "../experiment-runner/ExecutionControls";
+import { ExperimentPanel } from "../experiment-runner/ExperimentPanel";
 
 function PagedResults({ events }: { events: readonly AnalyticsEvent[] }) {
   const [page, setPage] = useState(1);
@@ -33,7 +33,7 @@ function PreparedDataset({ conditions, onBusy }: { conditions: ExperimentConditi
   if (dataset.status === "failed") return <div className="empty-state"><p role="alert">{dataset.error}</p><button type="button" onClick={dataset.retry}>데이터 준비 재시도</button></div>;
   return <section aria-label="데이터 탐색 결과">
     <p className="dataset-status" role="status">데이터 준비 완료 · seed {conditions.dataset.seed} · {conditions.dataset.count.toLocaleString("ko-KR")}건</p>
-    <ExecutionControls key={serializeConditions(conditions)} events={dataset.events} conditions={conditions} onBusy={onBusy} />
+    <ExperimentPanel key={serializeConditions(conditions)} events={dataset.events} conditions={conditions} onBusy={onBusy} />
     <Summary summary={summary} totalCount={dataset.events.length} />
     <PagedResults key={serializeConditions(conditions)} events={sorted} />
   </section>;

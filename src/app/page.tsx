@@ -16,7 +16,7 @@ export default function Home() {
           <h2 id="experiment-title">Promise로 감싸면<br />화면이 멈추지 않을까?</h2>
           <p>동기 처리 · Promise Microtask · Web Worker</p>
           <Link className="home-cta" href="/experiments/main-thread">데이터 탐색 시작 →</Link>
-          <p className="muted">동일한 이벤트 데이터로 네 실행 조건의 원본값을 확인할 수 있습니다. 통계 비교와 입력 반응 체험은 준비 중입니다.</p>
+          <p className="muted">동일한 이벤트 데이터로 네 실행 조건의 원본값을 확인할 수 있습니다. 통계·입력 반응을 확인하고 실행 기록과 원본값을 내려받으세요.</p>
         </div>
       </section>
       <section className="principles" aria-label="실험 원칙">
@@ -24,7 +24,7 @@ export default function Home() {
         <article><span>02</span><h3>분리된 측정 구간</h3><p>준비 비용과 계산, 화면 반영을 나눠 봅니다.</p></article>
         <article><span>03</span><h3>원본과 한계 공개</h3><p>결론에 앞서 실행 조건과 원본값을 남깁니다.</p></article>
       </section>
-      <footer><span>실험 코드와 분석을 함께.</span><nav aria-label="관련 링크"><a href="https://github.com/jongsujin/frontend-performance-lab">GitHub ↗</a><a href="https://www.fantajin.com">Fanta Jin 블로그 ↗</a></nav></footer>
+      <footer><span>실험 코드와 분석을 함께.</span><nav aria-label="관련 링크"><Link href="/runs">실행 기록</Link><a href="https://github.com/jongsujin/frontend-performance-lab">GitHub ↗</a><a href="https://www.fantajin.com">Fanta Jin 블로그 ↗</a></nav></footer>
     </main>
   );
 }
