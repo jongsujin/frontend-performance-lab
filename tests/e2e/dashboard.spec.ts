@@ -4,6 +4,7 @@ import { filterEvents, sortEvents, summarizeEvents } from "../../src/lib/dataset
 
 const base = "/experiments/main-thread";
 async function ready(page: import("@playwright/test").Page) {
+  await page.getByRole("button", { name: "데이터 탐색", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
 }
 
@@ -54,6 +55,7 @@ test("규모·seed 변경은 이전 Worker를 종료하고 페이지 이탈 시 
   await page.goto(base);
   await ready(page);
   await page.getByLabel("데이터 규모").selectOption("100000");
+  await page.getByText("재현 설정", { exact: true }).click();
   await page.getByLabel("Seed", { exact: true }).fill("43");
   await page.getByRole("button", { name: "조건 적용", exact: true }).click();
   await ready(page);
