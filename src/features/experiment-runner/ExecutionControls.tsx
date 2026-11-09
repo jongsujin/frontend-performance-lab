@@ -4,6 +4,7 @@ import { CodeWindow } from "../code/CodeWindow";
 import Link from "next/link";
 import { RunRepository } from "../../lib/storage/runs";
 import { Results } from "./Results";
+import { LearningInterpretation } from "../learning/LearningInterpretation";
 import { Downloads } from "./Downloads";
 import { ResponsivenessProbe } from "./ResponsivenessProbe";
 import { useEffect, useRef, useState } from "react";
@@ -59,11 +60,12 @@ export function ExecutionControls({ events, conditions, onBusy, lesson, predicti
     } finally { if (mounted.current) { setSaving(false); onBusy(false); } }
   }
   function manualField(field: keyof ManualEnvironment, value: string) { setManual((previous) => ({ ...previous, [field]: value.trim() || null })); }
+  const repetitionField = <div className="field"><label htmlFor="repetitions">전략별 측정 횟수</label><select id="repetitions" disabled={busy} value={repetitions} onChange={(event) => setRepetitions(Number(event.target.value))}><option value="5">5회 (기본)</option><option value="10">10회 (보고서용)</option></select></div>;
   const stateLabels: Record<RunState, string> = { idle: "실행 준비 완료", preparing: "입력 준비 중", warming: "워밍업 중", running: "측정 중", collecting: "결과 수집 중", completed: "측정 완료", failed: "실행 실패", cancelled: "실행 중단" };
   return <section className="execution-controls" aria-label="실행과 측정">
-    <div className="execution-heading"><div><p className="eyebrow">{lesson ? "03 · 실행과 관찰" : "LIVE EXPERIMENT"}</p><h2>{lesson ? "직접 실행하고 관찰하세요" : "실행 방식 비교"}</h2></div><span className="status">{events.length.toLocaleString("ko-KR")}건 · {targets.length}개 조건</span></div>
+    <div className="execution-heading"><div><p className="eyebrow">{lesson ? "01 · 실험" : "LIVE EXPERIMENT"}</p><h2>{lesson ? "실험하기" : "실행 방식 비교"}</h2></div><span className="status">{events.length.toLocaleString("ko-KR")}건 · {targets.length}개 조건</span></div>
     <div className="execution-toolbar">
-      <div className="field"><label htmlFor="repetitions">전략별 측정 횟수</label><select id="repetitions" disabled={busy} value={repetitions} onChange={(event) => setRepetitions(Number(event.target.value))}><option value="5">5회 (기본)</option><option value="10">10회 (보고서용)</option></select></div>
+      {!lesson && repetitionField}
       <div className="execution-actions"><button className="primary-button" disabled={busy} onClick={start}>{lesson ? "실험 실행" : "네 조건 비교 실행"}</button>{busy && <button onClick={() => runner.cancel()}>실행 중단</button>}<span role="status" data-testid="run-state" data-state={state}>{stateLabels[state]}</span></div>
     </div>
     <p className="execution-hint">전체 데이터 · {conditions.dashboard.sort.field === "timestamp" ? "이벤트 시각" : "Duration"} {conditions.dashboard.sort.direction === "asc" ? "오름차순" : "내림차순"} · 전략별 워밍업 1회 · {repetitions}회 측정 · 실행 중에는 아래 입력창을 사용해 보세요.</p>
@@ -71,6 +73,7 @@ export function ExecutionControls({ events, conditions, onBusy, lesson, predicti
     <details className="environment-settings"><summary>측정 환경 설정 <span>기기 · OS · 캐시</span></summary>
     <fieldset disabled={busy}>
       <legend>측정 환경</legend>
+      {lesson && repetitionField}
       <div className="field-grid">
 
         <div className="field"><label htmlFor="device">기기 설명</label><input id="device" maxLength={200} onChange={(event) => manualField("deviceDescription", event.target.value)} placeholder="미입력 시 미기록" /></div>
@@ -82,10 +85,10 @@ export function ExecutionControls({ events, conditions, onBusy, lesson, predicti
     </fieldset></details>
     {lesson && <aside className="observation-prompt"><strong>관찰할 것</strong><p>{lesson.observe}</p></aside>}
     <div className="experiment-grid"><div className="comparison-workspace">
-    {!record && <div className="comparison-empty"><span className="empty-chart" aria-hidden="true"><i /><i /><i /><i /></span><h3>{busy ? "동일한 입력으로 측정하고 있습니다" : "실행한 뒤 예상과 비교해 보세요"}</h3><p>{busy ? `완료되면 ${targets.length}개 조건의 결과와 해석을 표시합니다.` : "처리 시간과 전체 완료 시간을 비교할 수 있습니다."}</p><div className="strategy-tags">{targets.map((target) => <span key={`${target.strategy}/${target.workerMode}`}>{targetLabel(target.strategy, target.workerMode)}</span>)}</div></div>}
+    {!record && !lesson && <div className="comparison-empty"><span className="empty-chart" aria-hidden="true"><i /><i /><i /><i /></span><h3>{busy ? "동일한 입력으로 측정하고 있습니다" : "실행한 뒤 예상과 비교해 보세요"}</h3><p>{busy ? `완료되면 ${targets.length}개 조건의 결과와 해석을 표시합니다.` : "처리 시간과 전체 완료 시간을 비교할 수 있습니다."}</p><div className="strategy-tags">{targets.map((target) => <span key={`${target.strategy}/${target.workerMode}`}>{targetLabel(target.strategy, target.workerMode)}</span>)}</div></div>}
     {error && <p role="alert">{error}</p>}
     {record && <div data-testid="run-result">
-      <Results record={record} />
+      <Results record={record} showInterpretation={!lesson} compact={!!lesson} />
       <p>기록 상태: {record.status} · 유효 측정 표본 {record.samples.filter(isValidSample).length}개 / 전체 {record.samples.length}개 (워밍업 포함)</p>
       {record.warnings.map((warning, index) => <p role="alert" key={index}>{warning}</p>)}
       {saveState?.runId === record.runId && <p role={saveState.failed ? "alert" : "status"} data-testid="save-state">{saveState.message}</p>}
@@ -93,7 +96,8 @@ export function ExecutionControls({ events, conditions, onBusy, lesson, predicti
       <details className="result-method"><summary>측정값의 의미와 한계</summary><p className="muted">Long Task는 핵심 완료 구간과 겹치는 메인 스레드 작업 전체의 관측값입니다. Worker 계산 시간이나 TBT가 아닙니다. 화면 반영은 표본마다 수행하지 않아 미수집이며, 통계는 원본 유효 표본에서 재계산합니다. 기록은 현재 브라우저에만 저장됩니다.</p></details>
       <details><summary>원본 실행 기록 (ms)</summary><CodeWindow filename="run-record.json" language="JSON" source={JSON.stringify(record, null, 2)} testId="run-record" /></details>
     </div>}
-    </div><ResponsivenessProbe /></div>
+    </div>{!lesson ? <ResponsivenessProbe /> : !record && <details className="probe-disclosure" open={busy || undefined}><summary>계산 중 입력 반응 살펴보기</summary><ResponsivenessProbe /></details>}</div>
+    {lesson && record && <LearningInterpretation record={record} />}
     <p className="execution-hint">{targets.some((target) => target.strategy === "worker") && "Worker는 중단할 수 있습니다. "}동기·Promise 계산 중에는 중단 버튼도 즉시 반응하지 못할 수 있습니다.</p>
   </section>;
 }

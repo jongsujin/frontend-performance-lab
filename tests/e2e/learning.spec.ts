@@ -34,11 +34,32 @@ async function run(page: Page): Promise<RunRecord> {
   return JSON.parse(await page.getByTestId("run-record").textContent() || "null");
 }
 
+test("학습은 질문·실험·결과·해설로 나뉘고 선택 사항은 접혀 있다", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "이벤트 루프와 Microtask ↗", exact: true }).click();
+  await expect(page).toHaveURL("/learn/microtasks");
+  await ready(page);
+  await expect(page.getByRole("radio").first()).not.toBeVisible();
+  await expect(page.getByRole("heading", { name: "실험하기", exact: true })).toBeVisible();
+  await expect(page.getByTestId("learning-interpretation")).toHaveCount(0);
+  await run(page);
+  const interpretation = page.getByTestId("learning-interpretation");
+  await expect(interpretation).toBeVisible();
+  await expect(interpretation.getByRole("heading", { name: "왜 이런 결과가 나왔을까요?" })).toBeVisible();
+  await expect(page.getByTestId("statistics-table")).not.toBeVisible();
+  await page.getByText("상세 수치와 원본 표본", { exact: true }).click();
+  await expect(page.getByTestId("statistics-table")).toBeVisible();
+  await expect(interpretation.locator(".prediction-review")).not.toBeVisible();
+  await interpretation.getByText("내 예상 확인", { exact: true }).click();
+  await expect(interpretation.locator(".prediction-review")).toBeVisible();
+});
+
 test("카테고리에서 예상·실험·해석·조건 변경까지 학습한다", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /JavaScript 실행 모델.*소주제 보기/ }).click();
   await page.getByRole("link", { name: /Promise로 감싸면 화면 멈춤이 해결될까요/ }).click();
   await expect(page).toHaveURL(/\/learn\/microtasks$/);
+  await page.getByText("실행 전 예상해 보기", { exact: true }).click();
   await page.getByRole("radio", { name: "별도 스레드에서 실행된다", exact: true }).check();
   const record = await run(page);
   expect(record.conditions.targets).toEqual(getLesson("microtasks")!.targets);
