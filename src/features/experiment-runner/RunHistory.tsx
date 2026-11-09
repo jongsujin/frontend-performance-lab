@@ -7,6 +7,8 @@ import { comparisonDifferences, hasUnknownEnvironment } from "../../lib/runs/com
 import { downloadText } from "../../lib/runs/download";
 import { Results } from "./Results";
 import { Downloads } from "./Downloads";
+import { getLesson, lessonPath } from "../../content/learning/catalog";
+import { LearningHeader } from "../learning/LearningHeader";
 
 export function RunHistory() {
   const [entries, setEntries] = useState<StoredRun[]>([]);
@@ -42,7 +44,7 @@ export function RunHistory() {
     catch { setError("원본 다운로드를 시작하지 못했습니다."); }
   }
   return <>
-    <header><Link href="/" className="wordmark"><span className="brand-icon">F</span> Performance Lab</Link><Link href="/experiments/main-thread">실험으로 돌아가기</Link></header>
+    <LearningHeader />
     <section className="dashboard-intro"><p className="eyebrow">LOCAL RUNS</p><h1>실행 기록</h1><p className="lead">기록은 이 브라우저에만 저장됩니다. 다른 기기·브라우저로 옮기려면 JSON·CSV를 다운로드하세요.</p></section>
     <div className="history-actions"><button onClick={refresh} disabled={loading || working}>기록 다시 불러오기</button><button onClick={() => remove()} disabled={!entries.length || loading || working}>모든 기록 삭제</button></div>
     {loading && <p role="status">실행 기록을 불러오는 중…</p>}
@@ -52,6 +54,7 @@ export function RunHistory() {
     <div className="history-list">{entries.map((entry) => entry.kind === "known" ? <article className="history-card" data-testid="history-entry" key={JSON.stringify(entry.key)}>
       <label><input type="checkbox" aria-label={`기록 선택 ${entry.record.runId}`} checked={selected.includes(entry.record.runId)} disabled={working || (!selected.includes(entry.record.runId) && selected.length >= 2)} onChange={() => toggle(entry.record.runId)} /> 비교 선택</label>
       <h2>{new Date(entry.record.createdAt).toISOString().replace("T", " ").replace("Z", " UTC")}</h2>
+      {entry.record.learningContext && <p className="history-lesson">소주제: {getLesson(entry.record.learningContext.lessonId) ? <Link href={lessonPath(entry.record.learningContext.lessonId)}>{getLesson(entry.record.learningContext.lessonId)!.title}</Link> : entry.record.learningContext.lessonId} · 해설 {entry.record.learningContext.lessonVersion}</p>}
       <p>{entry.record.conditions.dataset.count.toLocaleString("ko-KR")}건 · seed {entry.record.conditions.dataset.seed} · {entry.record.status} · 실험 {entry.record.experimentVersion}</p>
       <p className="muted">{entry.record.runId} · {entry.record.environment.buildMode} · DevTools {entry.record.environment.devtools}</p>
       <div className="history-actions"><button onClick={() => setDetailId(entry.record.runId)}>상세 보기</button><button disabled={working} onClick={() => remove(entry.key)}>이 기록 삭제</button></div>

@@ -23,6 +23,10 @@ function sample(value: unknown): boolean {
   return value.status === "completed" ? value.resultMatches === true && value.error === null : value.status === "failed" ? choice(value.resultMatches, [false, null]) && text(value.error) : value.status === "cancelled" && value.resultMatches === null && value.error === null;
 }
 export function isRunRecord(value: unknown): value is RunRecord {
+  if (object(value) && value.learningContext !== undefined) {
+    const l = value.learningContext;
+    if (!object(l) || !text(l.lessonId) || !/^[a-z0-9-]{1,80}$/.test(l.lessonId) || !text(l.lessonVersion) || l.lessonVersion.length > 40 || !l.lessonVersion.length || !(l.prediction === null || integer(l.prediction) && l.prediction <= 20)) return false;
+  }
   if (!object(value) || value.schemaVersion !== 1 || !text(value.runId) || !value.runId || value.experimentId !== "main-thread" || !text(value.experimentVersion) || !text(value.createdAt) || !Number.isFinite(Date.parse(value.createdAt)) || !choice(value.status, ["completed", "failed", "cancelled"]) || !strings(value.warnings) || !observation(value.buildCommit, text) || !Array.isArray(value.summary) || !Array.isArray(value.samples) || !value.samples.every(sample)) return false;
   const c = value.conditions, e = value.environment;
   if (!object(c) || !object(c.dataset) || !object(c.dashboard) || !object(c.dashboard.sort) || !Array.isArray(c.targets) || !c.targets.length || !c.targets.every(target) || !integer(c.warmupsPerTarget) || !integer(c.repetitionsPerTarget) || !number(c.workerTimeoutMs)) return false;

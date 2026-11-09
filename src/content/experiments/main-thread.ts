@@ -7,7 +7,7 @@ export interface ExperimentArticle {
 }
 export const mainThreadExperiment = {
   experimentId: "main-thread",
-  experimentVersion: "1.1.0",
+  experimentVersion: "1.2.0",
   title: "Promise로 감싸면 화면이 멈추지 않을까?",
   topics: ["Browser", "JavaScript", "Web Worker"],
   path: "/experiments/main-thread",

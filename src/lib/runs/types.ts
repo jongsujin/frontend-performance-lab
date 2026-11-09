@@ -80,6 +80,12 @@ export type TargetSummary = ExecutionTarget & {
   readonly completionMs: Observation<NumericSummary>;
   readonly renderMs: Observation<NumericSummary>;
 };
+export interface LearningContext {
+  readonly lessonId: string;
+  readonly lessonVersion: string;
+  /** Index into the versioned lesson's predictions; null means skipped. */
+  readonly prediction: number | null;
+}
 /** Persist this metadata only, never the source event array. Future schema
  * versions must be preserved as unknown data and excluded from aggregation.
  */
@@ -88,6 +94,8 @@ export interface RunRecord {
   readonly runId: string;
   readonly experimentId: "main-thread";
   readonly experimentVersion: string;
+  /** Optional, backward-compatible learning metadata; never a measurement. */
+  readonly learningContext?: LearningContext;
   readonly buildCommit: Observation<string>;
   readonly conditions: RunConditions;
   readonly environment: RunEnvironment;

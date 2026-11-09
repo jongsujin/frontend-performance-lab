@@ -7,6 +7,14 @@ import { comparisonDifferences } from "./compare";
 
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 describe("run exports", () => {
+  it("preserves learning metadata in exports and separates different lesson contexts", () => {
+    const record = { ...runFixture(), learningContext: { lessonId: "microtasks", lessonVersion: "1.0.0", prediction: 1 } };
+    expect(JSON.parse(exportJson(record)).learningContext).toEqual(record.learningContext);
+    expect(exportCsv(record)).toContain('"lesson_id","lesson_version","prediction_index"');
+    expect(exportCsv(record)).toContain('"microtasks","1.0.0","1"');
+    expect(comparisonDifferences(record, { ...record, learningContext: { ...record.learningContext, lessonId: "main-thread" } })).toContain("학습 소주제·버전");
+    expect(comparisonDifferences(record, { ...record, learningContext: { ...record.learningContext, prediction: 0 } })).toEqual([]);
+  });
   it("preserves metadata/null reasons and recomputes summaries without event arrays", () => {
     const record = runFixture();
     const source = { ...record, events: [{ private: true }], conditions: { ...record.conditions, events: [1] }, environment: { ...record.environment, events: [2] } };
