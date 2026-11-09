@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`deterministic dataset > reproduces the same seed and distinguishes other seeds 1`] = `
+[
+  {
+    "duration": 40184,
+    "id": "event-0000001",
+    "timestamp": 1733480008664,
+    "type": "click",
+    "userId": "user-06012",
+  },
+  {
+    "duration": 37485,
+    "id": "event-0000002",
+    "timestamp": 1734981393039,
+    "type": "click",
+    "userId": "user-01749",
+  },
+]
+`;
