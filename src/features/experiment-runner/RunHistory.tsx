@@ -42,8 +42,8 @@ export function RunHistory() {
     catch { setError("원본 다운로드를 시작하지 못했습니다."); }
   }
   return <>
-    <header><Link href="/" className="wordmark">F / P / L</Link><Link href="/experiments/main-thread">실험으로 돌아가기</Link></header>
-    <section className="dashboard-intro"><p className="eyebrow">LOCAL RUNS</p><h1>측정의 원본을,<br /><em>다시 확인합니다.</em></h1><p className="lead">기록은 이 브라우저에만 저장됩니다. 다른 기기·브라우저로 옮기려면 JSON·CSV를 다운로드하세요.</p></section>
+    <header><Link href="/" className="wordmark"><span className="brand-icon">F</span> Performance Lab</Link><Link href="/experiments/main-thread">실험으로 돌아가기</Link></header>
+    <section className="dashboard-intro"><p className="eyebrow">LOCAL RUNS</p><h1>실행 기록</h1><p className="lead">기록은 이 브라우저에만 저장됩니다. 다른 기기·브라우저로 옮기려면 JSON·CSV를 다운로드하세요.</p></section>
     <div className="history-actions"><button onClick={refresh} disabled={loading || working}>기록 다시 불러오기</button><button onClick={() => remove()} disabled={!entries.length || loading || working}>모든 기록 삭제</button></div>
     {loading && <p role="status">실행 기록을 불러오는 중…</p>}
     {error && <p role="alert">{error}</p>}

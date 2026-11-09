@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import type { Observation, NumericSummary, RunRecord } from "../../lib/runs/types";
 import { summarizeSamples } from "../../lib/measurement/statistics";
 import { isValidSample } from "./machine";
@@ -8,16 +10,23 @@ function Statistic({ value }: { value: Observation<NumericSummary> }) {
 }
 function milliseconds(value: Observation<number>) { return value.status === "collected" ? value.value.toFixed(2) : `${value.status === "unsupported" ? "미지원" : "미수집"}: ${value.reason}`; }
 export function Results({ record }: { record: RunRecord }) {
+  const [metric, setMetric] = useState<"computeMs" | "completionMs">("completionMs");
   const summary = summarizeSamples(record.samples, record.conditions.targets);
+  const maximum = Math.max(0, ...summary.map((item) => item[metric].status === "collected" ? item[metric].value.median : 0));
   return <section className="results" aria-label="실행 결과 통계">
-    <h3>처리 시간과 완료 시간을 나눠 봅니다.</h3>
-    <p className="muted">단위 ms · 중앙값 / 최소–최대 · 지표별 표본 수 n. 워밍업·실패·중단·오염 표본을 제외합니다. 화면 반영은 표본마다 수행하지 않아 미수집입니다.</p>
+    <div className="results-heading"><div><p className="eyebrow">RESULTS · ms</p><h3>전략별 측정 결과</h3></div><label className="metric-selector">비교 지표<select aria-label="비교 지표" value={metric} onChange={(event) => setMetric(event.target.value as "computeMs" | "completionMs")}><option value="completionMs">전체 완료 시간</option><option value="computeMs">계산 시간</option></select></label></div>
+    <p className="muted">중앙값 · 짧을수록 해당 구간이 빠릅니다. 워밍업·실패·중단·오염 표본은 제외합니다.</p>
+    <div className="strategy-chart" aria-label={`${metric === "computeMs" ? "계산" : "전체 완료"} 시간 중앙값 비교`}>
+      {summary.map((item, index) => { const value = item[metric]; return <div className="chart-row" key={`${item.strategy}/${item.workerMode}`}><span className="chart-label">{targetLabel(item.strategy, item.workerMode)}</span><div className="chart-track" aria-hidden="true">{value.status === "collected" && <span className={`chart-bar strategy-${index}`} style={{ width: `${maximum > 0 ? value.value.median / maximum * 100 : 0}%` }} />}</div><span className="chart-value">{value.status === "collected" ? <><strong>{value.value.median.toFixed(2)}</strong> ms<small>n={value.value.count}</small></> : <span title={value.reason}>— · 미수집</span>}</span></div>; })}
+    </div>
+    <p className="chart-footnote">현재 브라우저의 실행 결과입니다. 기기 간 성능 순위나 입력 응답성 점수가 아닙니다.</p>
+    <h4>상세 수치 <span>중앙값 / 최소–최대 · 표본 수 n</span></h4>
     <div className="table-scroll" role="region" aria-label="전략별 통계 (가로 스크롤 가능)" tabIndex={0}><table data-testid="statistics-table">
       <caption>유효 측정 표본에서 재계산한 통계 · 표시 소수점 2자리, 내보내기는 원본 정밀도 유지</caption>
       <thead><tr><th scope="col">실행 조건</th><th scope="col">유효 / 제외</th><th scope="col">계산 (ms)</th><th scope="col">완료 (ms)</th><th scope="col">화면 반영 (ms)</th></tr></thead>
       <tbody>{summary.map((item) => <tr key={`${item.strategy}/${item.workerMode}`}><th scope="row">{targetLabel(item.strategy, item.workerMode)}</th><td>{item.validSampleCount} / {item.excludedSampleCount}</td><td><Statistic value={item.computeMs} /></td><td><Statistic value={item.completionMs} /></td><td><Statistic value={item.renderMs} /></td></tr>)}</tbody>
     </table></div>
-    <p className="muted">Worker cold 완료는 생성부터 수신까지, warm 완료는 준비된 Worker에 전송하기 직전부터 수신까지입니다. 내부 계산과 왕복 시간의 차이에는 전달·직렬화·큐 대기·콜백 등이 섞이며 순수 복사 시간이 아닙니다. 종합 점수나 p95를 만들지 않습니다.</p>
+    <details><summary>계산·완료·화면 반영의 차이</summary><p className="muted">화면 반영은 표본마다 수행하지 않아 미수집입니다. Worker cold 완료는 생성부터 수신까지, warm 완료는 준비된 Worker에 전송하기 직전부터 수신까지입니다. 내부 계산과 왕복 시간의 차이에는 전달·직렬화·큐 대기·콜백 등이 섞이며 순수 복사 시간이 아닙니다. 종합 점수나 p95를 만들지 않습니다.</p></details>
     <details><summary>원본 표본 {record.samples.length}개 확인</summary><div className="table-scroll" role="region" aria-label="원본 표본 (가로 스크롤 가능)" tabIndex={0}><table>
       <thead><tr><th scope="col">순서 / 반복</th><th scope="col">단계 / 조건</th><th scope="col">계산 ms</th><th scope="col">완료 ms</th><th scope="col">화면 ms</th><th scope="col">Long Task 수 / 합계 ms</th><th scope="col">상태 / 집계</th><th scope="col">제외·실패 사유</th></tr></thead>
       <tbody>{record.samples.map((sample) => <tr key={sample.sampleId}><td>{sample.sequence + 1} / {sample.iteration + 1}</td><td>{sample.phase} / {targetLabel(sample.strategy, sample.workerMode)}</td><td>{milliseconds(sample.timings.compute)}</td><td>{milliseconds(sample.timings.completion)}</td><td>{milliseconds(sample.timings.render)}</td><td>{sample.longTasks.status === "collected" ? `${sample.longTasks.value.count} / ${sample.longTasks.value.totalDurationMs.toFixed(2)}` : sample.longTasks.reason}</td><td>{sample.status} / {isValidSample(sample) ? "포함" : "제외"}</td><td>{[sample.phase === "warmup" ? "워밍업" : null, ...sample.contaminationReasons, sample.error].filter(Boolean).join(" · ") || "—"}</td></tr>)}</tbody>

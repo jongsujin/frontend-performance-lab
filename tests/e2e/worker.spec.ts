@@ -7,12 +7,13 @@ async function prepare(page: Page, query = "") {
   await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
 }
 async function record(page: Page, timeout = 15_000): Promise<RunRecord> {
-  await expect(page.getByTestId("run-state")).toHaveText("실행 상태: completed", { timeout });
+  await expect(page.getByTestId("run-state")).toHaveText("측정 완료", { timeout });
   return JSON.parse(await page.getByTestId("run-record").textContent() || "null");
 }
 
 test("production Worker cold/warm과 두 메인 스레드 전략은 같은 결과로 완료한다", async ({ page }) => {
   await prepare(page);
+  await page.getByText("측정 환경 설정", { exact: false }).click();
   await page.getByLabel("기기 설명", { exact: true }).fill("browser test device");
   await page.getByLabel("DevTools 상태", { exact: true }).selectOption("closed");
   await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
@@ -51,7 +52,7 @@ test("진행 중 중복 실행을 막고 중단 뒤 다시 실행할 수 있다"
   await prepare(page);
   await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
   await page.getByRole("button", { name: "실행 중단", exact: true }).click();
-  await expect(page.getByTestId("run-state")).toHaveText("실행 상태: cancelled");
+  await expect(page.getByTestId("run-state")).toHaveText("실행 중단");
   expect(JSON.parse(await page.getByTestId("run-record").textContent() || "null").status).toBe("cancelled");
   await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
   expect((await record(page)).status).toBe("completed");
@@ -85,7 +86,7 @@ test("정렬 Worker 시작 실패를 기록하고 새 실행에서 복구한다"
   });
   await prepare(page);
   await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
-  await expect(page.getByTestId("run-state")).toHaveText("실행 상태: failed");
+  await expect(page.getByTestId("run-state")).toHaveText("실행 실패");
   const failed = JSON.parse(await page.getByTestId("run-record").textContent() || "null") as RunRecord;
   expect(failed.samples.at(-1)?.status).toBe("failed");
   expect(failed.samples.at(-1)?.timings.compute.value).toBeNull();
