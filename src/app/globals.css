@@ -88,3 +88,7 @@ th:last-child, td:last-child { text-align: right; }
 .history-card input[type="checkbox"] { width: auto; margin-right: 6px; }
 .history-detail, .history-comparison { border-top: 2px solid var(--ink); margin-top: 32px; padding: 24px 0; }
 .history-detail pre { overflow: auto; max-height: 500px; font-size: 11px; background: #e9ece2; padding: 16px; }
+
+.article-links { padding: 32px 0; border-bottom: 1px solid var(--line); }
+.article-links h2 { font-size: 26px; }
+.article-links li { margin: 12px 0; }

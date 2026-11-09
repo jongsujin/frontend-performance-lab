@@ -25,3 +25,10 @@
 - PR descriptions must explain the problem, resulting behavior, scope, verification and remaining work in Korean. Link the relevant checklist IDs and report commands actually run.
 - A documentation PR must clearly state that application code, deployment and performance measurements are not included.
 - Keep completed checkboxes backed by evidence. If a tool or session is unavailable, record that state rather than claiming work was delegated or completed.
+
+## GitHub identity for this personal repository
+
+- Use only `jongsujin` for GitHub actions in this repository. Never switch to or restore a different account for this work.
+- Before committing or pushing, verify the active GitHub login and repository-local Git identity. Set local `user.name` to `jongsujin` and local `user.email` to `78890707+jongsujin@users.noreply.github.com`; do not inherit the corporate global identity.
+- This checkout uses a repository-local credential helper through `gh auth git-credential`. Preserve the local override so the system Keychain helper cannot silently choose another account.
+- Apply the same personal identity to any separate preview/source checkout created for this project. Do not change unrelated company repositories' Git configuration.
