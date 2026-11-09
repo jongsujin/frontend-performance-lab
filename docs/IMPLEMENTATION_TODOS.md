@@ -2,7 +2,7 @@
 
 작성일: 2026-11-09 · 기준: [PRD v1.1](PRD.md)
 
-이 문서는 구현 순서와 작업 배정을 위한 실행 백로그다. T01~T16은 데이터·전략·계측·통계·응답 체험·로컬 실행 기록·내보내기로 구현했다. 블로그 연계·재현 절차·공개 기준 측정·배포는 아직 미완료다. 개별 기능 착수 시 아래 범위를 작은 구현 단계로 풀고, 의미 있는 정확성 테스트부터 실행한다.
+이 문서는 구현 순서와 작업 배정을 위한 실행 백로그다. T01~T19는 메타데이터·재현 절차·실제 기준 실행까지 확보했다. 비공개 production 배포는 검증했으나 공개 전환·블로그 발행·상호 링크·첫 공개 완료는 아직 미완료다. 개별 기능 착수 시 아래 범위를 작은 구현 단계로 풀고, 의미 있는 정확성 테스트부터 실행한다.
 
 ## 목표와 운영 방식
 
@@ -239,10 +239,10 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T03, T13. 파일: `src/app/page.tsx`, `src/content/experiments/main-thread.ts`.
 
-- [ ] 고정 experimentId·버전·제목·주제·실험 경로·articles 배열 정의
-- [ ] 홈에서 대표 실험과 공개된 분석 글로 이동
-- [ ] 미발행 articles는 준비 중 표시하고 URL을 추정하지 않음
-- [ ] 런타임 블로그 API 호출 없이 실험 동작
+- [x] 고정 experimentId·버전·제목·주제·실험 경로·articles 배열 정의
+- [x] 홈에서 대표 실험과 공개된 분석 글로 이동
+- [x] 미발행 articles는 준비 중 표시하고 URL을 추정하지 않음
+- [x] 런타임 블로그 API 호출 없이 실험 동작
 
 완료 기준: 블로그 미접속 상태에서도 실험 실행 가능. 검증: 홈→실험 탐색과 발행 전/후 표시 수동 확인.
 
@@ -250,10 +250,10 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T10, T13, T15. 파일: `docs/EXPERIMENT_PROTOCOL.md`, `docs/BLOG_ARTICLE_CHECKLIST.md`.
 
-- [ ] production 실행, 브라우저·기기·DevTools·throttling·가시성 기록 절차 작성
-- [ ] 1만·10만·100만 건과 cold/warm의 반복 측정표 준비
-- [ ] 문제·가설·환경·원본·해석·한계·다음 질문의 글 구조 작성
-- [ ] 실제 데이터가 필요한 부분은 공개 전 완료 항목으로 두고 결과를 지어내지 않음
+- [x] production 실행, 브라우저·기기·DevTools·throttling·가시성 기록 절차 작성
+- [x] 1만·10만·100만 건과 cold/warm의 반복 측정표 준비
+- [x] 문제·가설·환경·원본·해석·한계·다음 질문의 글 구조 작성
+- [x] 실제 데이터가 필요한 부분은 공개 전 완료 항목으로 두고 결과를 지어내지 않음
 
 완료 기준: 다른 사람이 절차를 따라 같은 조건의 측정을 실행 가능. 검증: Sol이 문서대로 한 번 실행해 누락 확인.
 
@@ -261,10 +261,10 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T13, T15, T18. 파일: `results/main-thread/<실제 실험 버전>/<실제 baselineId>/`의 JSON·CSV·재현 README.
 
-- [ ] 고정 환경 production에서 전략별 10회 이상 실행
-- [ ] warm/cold·규모·순서·오염·실패·개별 원본값 기록
-- [ ] DevTools trace와 계측 구간을 대조하고 관측 한계 작성
-- [ ] 결과 파일 커밋과 영구 링크 확보. 큰 trace는 Release 첨부 후 정확한 URL 기록
+- [x] 고정 환경 production에서 전략별 10회 이상 실행
+- [x] warm/cold·규모·순서·오염·실패·개별 원본값 기록
+- [x] DevTools trace와 계측 구간을 대조하고 관측 한계 작성
+- [x] 결과 파일 커밋과 영구 링크 확보. 큰 trace는 Release 첨부 후 정확한 URL 기록
 
 완료 기준: 보고서 수치의 출처를 원본에서 추적 가능. 검증: 별도 재계산으로 중앙값과 표본 수 일치. 실제 버전·baselineId는 실행 시 확정하며 꺾쇠 경로를 그대로 생성하지 않는다.
 
@@ -386,3 +386,12 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 - T16: `/runs` 목록·상세·동일 조건 두 기록 비교·개별/전체 삭제·다운로드 제공. 버전/커밋/조건/환경/주의 조건이 다르면 비교 제한하고, 미기록/빈 상태/오류 안내.
 - 검증: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run test -- --run`(62건), `npm run build`, `npm run test:e2e`(22건), `git diff --check`. production Chromium에서 저장→새로고침→비교→JSON/CSV→삭제, 저장소 실패 복구, 미래 기록 보존, 응답 체험·동작 축소·모바일·키보드 및 기존 100만 건 Chrome trace 회귀 확인. 실제 실행 완료 결과를 PR에 기록.
 - `fake-indexeddb`는 저장소 transaction 정확성 테스트용 devDependency로만 추가. 원격 CI는 재도입하지 않음. 공개 기준 측정·보고서·배포는 아직 수행하지 않음.
+
+## 구현 증거 — T17~T19 및 비공개 배포 (2026-11-09)
+
+- T17: `src/content/experiments/main-thread.ts`에 고정 실험 ID·버전·제목·주제·경로·articles 계약을 두고 runner와 홈에서 사용한다. articles는 실제 미발행 상태로 비어 있으며 준비 중으로 표시한다. 런타임 블로그 API 호출 없이 실험이 동작한다.
+- T18: `docs/EXPERIMENT_PROTOCOL.md`, `docs/BLOG_ARTICLE_CHECKLIST.md`, macOS 순차 수집 CLI와 독립 Python 검산을 추가했다. 문서대로 깨끗한 production 빌드에서 3개 규모와 별도 trace를 직접 실행했다.
+- T19: 개인 계정 소스 `779dcc48e4b2c77378940ac6970e49b6a2e66433`에서 일반 표본 120개와 별도 진단 표본 40개 확보, 실패/오염 없음. 규모별 JSON·RFC4180 CSV·manifest·독립 검산·SHA-256을 커밋했다. 3.8MB 압축 trace는 개인 계정 Release asset에 첨부했고 URL·크기·해시를 manifest에 기록했다. 원본과 source 커밋은 보존되며 이전 이력의 측정값을 새 SHA로 재표기하지 않았다.
+- 배포: 별도 개인 계정 작성자 소스에서 static export한 Sites owner-only production 배포가 성공했다. 실제 URL에서 홈·직접 경로·Worker 네 조건의 결과 일치·IndexedDB·새로고침·JSON/CSV 다운로드를 검증했다. 공개 접근과 발행 글은 아직 없으므로 T20~T21 전체 완료로 표시하지 않는다.
+- 계정: 이 저장소는 `jongsujin`의 local Git 작성자/인증을 고정한다. 승인된 main 이력 정리에서 코드 트리는 보존했으며, 이후 소스·Release·배포 원본 작성자도 개인 계정으로 확인했다.
+- 남은 의존성: Obsidian `Blog/Posts` 설정 경로가 현재 존재하지 않아 실제 원문 경로 확인 대기. 블로그 초안은 로컬 검토 상태이며 기존 MDX를 직접 변경하지 않았다. 배포는 공개 범위 선택 대기.

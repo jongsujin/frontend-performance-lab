@@ -14,7 +14,7 @@ export default function Home() {
         <div className="index">01 / MAIN THREAD</div>
         <div>
           <p className="status">실행 비교 가능</p>
-          <h2 id="experiment-title">Promise로 감싸면<br />화면이 멈추지 않을까?</h2>
+          <h2 id="experiment-title">{mainThreadExperiment.title}</h2>
           <p>동기 처리 · Promise Microtask · Web Worker</p>
           <Link className="home-cta" href={mainThreadExperiment.path}>데이터 탐색 시작 →</Link>
           <p className="muted">동일한 이벤트 데이터로 네 실행 조건의 원본값을 확인할 수 있습니다. 통계·입력 반응을 확인하고 실행 기록과 원본값을 내려받으세요.</p>
