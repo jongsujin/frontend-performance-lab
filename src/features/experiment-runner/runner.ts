@@ -1,3 +1,4 @@
+import { mainThreadExperiment } from "../../content/experiments/main-thread";
 import type { AnalyticsEvent } from "../../lib/dataset/types";
 import { sortEvents } from "../../lib/dataset/operations";
 import type { RunConditions, RunEnvironment, RunRecord, RunSample, RunState, TimingMeasurements } from "../../lib/runs/types";
@@ -151,7 +152,7 @@ export class ExperimentRunner {
     }
     if (!environment || !buildCommit) throw new Error("실행 환경을 수집하지 못했습니다.");
     return {
-      schemaVersion: 1, runId, experimentId: "main-thread", experimentVersion: "1.1.0",
+      schemaVersion: 1, runId, experimentId: mainThreadExperiment.experimentId, experimentVersion: mainThreadExperiment.experimentVersion,
       buildCommit, conditions, environment, samples, summary: summarizeSamples(samples, conditions.targets), status, warnings, createdAt,
     };
   }
