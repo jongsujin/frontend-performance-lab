@@ -419,3 +419,37 @@ input[type="radio"],input[type="checkbox"] { accent-color:var(--ink); }
  .quiz-submitted { align-items:flex-start; }
  .quiz-actions .muted { width:100%; }
 }
+
+/* Give the data benchmark a concrete situation and an unambiguous next action. */
+.experiment-scenario { border-block:1px solid var(--line); padding:24px 0; margin:24px 0; }
+.experiment-scenario .eyebrow { margin:0 0 10px; }
+.experiment-scenario h2 { font-size:21px; font-weight:500; margin:0 0 12px; }
+.experiment-scenario > p:not(.eyebrow) { max-width:740px; font-size:13px; line-height:1.9; color:var(--muted); margin:0; }
+.experiment-scenario ol { display:flex; flex-wrap:wrap; gap:12px 30px; list-style:none; margin:20px 0 14px; padding:0; font-size:12px; }
+.experiment-scenario li { display:flex; align-items:center; gap:10px; }
+.experiment-scenario li span { color:var(--muted); font-size:10px; }
+.experiment-scenario > .scenario-note { font-size:11px!important; }
+.pending-conditions { border-left:1px solid var(--ink); padding:12px 16px; background:#fafafa; font-size:12px; line-height:1.8; margin:16px 0 0; }
+.dataset-fields > .field-grid > .field { min-width:220px; }
+.strategy-explainer { margin-top:14px; font-size:12px; }
+.strategy-explainer > summary { font-size:12px; font-weight:400; }
+.strategy-explainer dl { margin:16px 0; }
+.strategy-explainer dl > div { display:grid; grid-template-columns:140px minmax(0,1fr); gap:16px; padding:8px 0; }
+.strategy-explainer dt { font-weight:500; }
+.strategy-explainer dd { color:var(--muted); margin:0; line-height:1.8; }
+.result-reading { border-top:1px solid var(--line); margin:20px 0; padding:16px 0 0; }
+.result-reading h4 { margin:0 0 10px; font-weight:500; }
+.result-reading ol { margin:0; padding-left:18px; font-size:12px; color:var(--muted); line-height:1.9; }
+.result-reading li { padding:3px 0; }
+.result-reading strong { font-weight:500; color:var(--ink); }
+.metric-selector { width:250px; }
+@media(max-width:760px) {
+ .experiment-scenario { padding:20px 0; }
+ .experiment-scenario h2 { font-size:19px; }
+ .experiment-scenario ol { flex-direction:column; gap:10px; }
+ .dataset-fields > .field-grid > .field { min-width:180px; }
+ .strategy-explainer dl > div { grid-template-columns:100px minmax(0,1fr); gap:12px; }
+ .metric-selector { width:100%; max-width:280px; }
+}
+.scenario-primary { border-top:0; margin-top:0; padding-top:36px; }
+.scenario-primary h1 { font-size:clamp(27px,3.4vw,38px); font-weight:500; margin:10px 0 18px; max-width:800px; line-height:1.4; }

@@ -33,7 +33,7 @@ async function openAdvanced(page: Page) {
 async function ready(page: Page) { await openAdvanced(page); await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible(); }
 async function run(page: Page): Promise<RunRecord> {
   await ready(page);
-  await page.getByRole("button", { name: "실험 실행", exact: true }).click();
+  await page.getByTestId("run-experiment").click();
   await expect(page.getByTestId("run-state")).toHaveText("측정 완료");
   await expect(page.getByTestId("save-state")).toContainText("저장했습니다");
   return JSON.parse(await page.getByTestId("run-record").textContent() || "null");
