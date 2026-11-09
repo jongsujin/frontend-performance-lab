@@ -363,3 +363,7 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 - 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(24건), `npm run build`, `npm run test:e2e`(production Chromium 10건), `git diff --check` 통과. 실제 브라우저에서 1만/10만/100만 건 준비와 최대 100행, 실패 후 재시도, 원본 계산과 결과/집계 일치 확인. desktop 1280px·mobile 390px 화면 확인.
 - 이 단계의 필터·정렬은 탐색 기능이며 성능 측정값을 수집하지 않는다. 전략 선택은 조건만 보존하며 실제 실행은 미구현이다. 다음 구현 단위는 T08~T11(전략·Worker 정렬·계측·반복 실행)이다.
 - 원격 CI [실행 #42549107415](https://github.com/jongsujin/frontend-performance-lab/actions/runs/42549107415)는 동일한 GitHub 계정 billing lock으로 job 시작 전 차단되었다. 로컬 통과와 원격 통과를 구분하며, 코드 검증 실패로 해석하지 않는다.
+
+## 운영 변경 — 원격 CI 일시 제거 (2026-11-09)
+
+사용자 요청으로 `.github/workflows/ci.yml`을 제거했다. T02의 기존 CI 구성/실행 기록은 과거 증거이며 현재 원격 CI는 운영하지 않는다. 타입·lint·단위·production build·브라우저 검증은 로컬에서 유지하고 PR에 실행 결과를 기록한다. 재도입은 별도 작업이다.
