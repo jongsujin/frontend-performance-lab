@@ -7,3 +7,9 @@ test-results/
 .env*
 !.env.example
 .DS_Store
+
+__pycache__/
+
+.sites-preview/
+.baseline-superseded/
+results/**/*.chrome.json.gz
