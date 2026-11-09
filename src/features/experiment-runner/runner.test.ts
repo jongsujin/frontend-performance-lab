@@ -35,9 +35,11 @@ function setup(mode: "normal" | "wrong" | "cancel" | "dirty" = "normal") {
 describe("repeated experiment runner", () => {
   it("uses one warmup and five measurements per target in rotated order", async () => {
     const { runner, workers, disposeObserver, disposeVisibility } = setup(); const states: string[] = [];
-    const record = await runner.run({ events, conditions, onState: (state) => states.push(state) });
+    const starts: string[] = [];
+    const record = await runner.run({ events, conditions, onState: (state) => states.push(state), onSampleStart: (target, phase, iteration) => starts.push(`${target.strategy}/${target.workerMode}/${phase}/${iteration}`) });
     expect(record.status, JSON.stringify(record.warnings)).toBe("completed");
     expect(record.samples).toHaveLength(24);
+    expect(starts).toEqual(record.samples.map((sample) => `${sample.strategy}/${sample.workerMode}/${sample.phase}/${sample.iteration}`));
     expect(record.samples.filter(isValidSample)).toHaveLength(20);
     for (const target of DEFAULT_TARGETS) expect(record.samples.filter((sample) => sample.strategy === target.strategy && sample.workerMode === target.workerMode && isValidSample(sample))).toHaveLength(5);
     expect(record.samples.slice(8, 12).map((sample) => [sample.strategy, sample.workerMode])).toEqual(executionOrder(DEFAULT_TARGETS, 1).map((target) => [target.strategy, target.workerMode]));
@@ -59,12 +61,15 @@ describe("repeated experiment runner", () => {
   });
   it("rejects duplicate runs, snapshots options, cancels and permits a new run", async () => {
     const { runner } = setup(); const editable = structuredClone(conditions);
-    const first = runner.run({ events, conditions: editable });
+    const learningContext = { lessonId: "microtasks", lessonVersion: "1.0.0", prediction: 0 };
+    const first = runner.run({ events, conditions: editable, learningContext });
     await expect(runner.run({ events, conditions })).rejects.toThrow("이미");
     Object.assign(editable, { repetitionsPerTarget: 99 });
+    learningContext.prediction = 1;
     runner.cancel();
     const cancelled = await first;
     expect(cancelled.status).toBe("cancelled"); expect(cancelled.conditions.repetitionsPerTarget).toBe(5);
+    expect(cancelled.learningContext?.prediction).toBe(0);
     const next = await runner.run({ events, conditions: { ...conditions, targets: [DEFAULT_TARGETS[0]], repetitionsPerTarget: 1 } });
     expect(next.status).toBe("completed");
   });

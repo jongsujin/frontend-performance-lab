@@ -1,0 +1,84 @@
+import { expect, test, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { getLesson } from "../../src/content/learning/catalog";
+import type { RunRecord } from "../../src/lib/runs/types";
+
+async function ready(page: Page) { await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible(); }
+async function run(page: Page): Promise<RunRecord> {
+  await ready(page);
+  await page.getByRole("button", { name: "실험 실행", exact: true }).click();
+  await expect(page.getByTestId("run-state")).toHaveText("측정 완료");
+  await expect(page.getByTestId("save-state")).toContainText("저장했습니다");
+  return JSON.parse(await page.getByTestId("run-record").textContent() || "null");
+}
+
+test("카테고리에서 예상·실험·해석·조건 변경까지 학습한다", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /JavaScript 실행 모델.*소주제 보기/ }).click();
+  await page.getByRole("link", { name: /Promise로 감싸면 화면 멈춤이 해결될까요/ }).click();
+  await expect(page).toHaveURL(/\/learn\/microtasks$/);
+  await page.getByRole("radio", { name: "별도 스레드에서 실행된다", exact: true }).check();
+  const record = await run(page);
+  expect(record.conditions.targets).toEqual(getLesson("microtasks")!.targets);
+  expect(record.samples).toHaveLength(12);
+  expect(record.learningContext).toEqual({ lessonId: "microtasks", lessonVersion: "1.0.0", prediction: 0 });
+  const interpretation = page.getByTestId("learning-interpretation");
+  await expect(interpretation).toBeVisible();
+  await expect(interpretation).toContainText(record.summary[0].computeMs.value!.median.toFixed(2));
+  await expect(interpretation).toContainText("실행 전 예상: 별도 스레드에서 실행된다");
+  await expect(interpretation).toContainText("개념상 답: 메인 스레드에서 실행된다");
+  await page.getByRole("button", { name: "데이터 탐색", exact: true }).click();
+  await page.getByRole("button", { name: "실행 비교", exact: true }).click();
+  expect(JSON.parse(await page.getByTestId("run-record").textContent() || "null").runId).toBe(record.runId);
+  await page.screenshot({ path: "test-results/learning-results-desktop.png", fullPage: true });
+  const downloadEvent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "JSON 다운로드", exact: true }).click();
+  const download = await downloadEvent;
+  expect(JSON.parse(await readFile((await download.path())!, "utf8")).learningContext).toEqual(record.learningContext);
+  await interpretation.getByRole("link", { name: "10만 건으로 조건 바꾸기" }).click();
+  await ready(page);
+  await expect(page).toHaveURL(/\/learn\/microtasks\?.*count=100000/);
+  await expect(page.getByTestId("run-result")).toHaveCount(0);
+  const href = await page.getByRole("link", { name: "조건 공유 링크", exact: true }).getAttribute("href");
+  await page.goto(`/learn/microtasks${href}`);
+  await ready(page);
+  await expect(page.getByLabel("데이터 규모")).toHaveValue("100000");
+  await page.goto("/runs");
+  await page.reload();
+  await page.getByTestId("history-entry").filter({ hasText: record.runId }).getByRole("button", { name: "상세 보기" }).click();
+  await expect(page.getByTestId("learning-interpretation")).toContainText("실행 전 예상: 별도 스레드에서 실행된다");
+});
+
+test("Worker의 조건과 해석을 작은 화면에서도 확인한다", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/learn/worker-transfer?seed=43&sort=duration&direction=asc");
+  const record = await run(page);
+  expect(record.conditions.targets).toEqual(getLesson("worker-transfer")!.targets);
+  expect(record.samples).toHaveLength(18);
+  expect(record.samples.every((sample) => sample.resultMatches)).toBe(true);
+  await expect(page.getByTestId("statistics-table").locator("tbody tr")).toHaveCount(3);
+  await expect(page.getByTestId("learning-interpretation")).toContainText("순수 복사 시간이 아닙니다");
+  await expect(page.getByTestId("learning-interpretation")).toContainText("실행 전 예상은 선택하지 않았습니다");
+  await page.getByLabel("비교 지표", { exact: true }).selectOption("computeMs");
+  await expect(page.getByLabel("계산 시간 중앙값 비교", { exact: true }).locator(".chart-row")).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "test-results/learning-results-mobile.png", fullPage: true });
+});
+
+for (const id of ["main-thread", "web-workers"]) test(`${id} 소주제는 설정된 대상만 실행한다`, async ({ page }) => {
+  await page.goto(`/learn/${id}`);
+  const record = await run(page);
+  expect(record.conditions.targets).toEqual(getLesson(id)!.targets);
+  expect(record.samples.every((sample) => sample.resultMatches)).toBe(true);
+  await expect(page.getByTestId("learning-interpretation")).toBeVisible();
+});
+
+test("준비 중인 주제에는 실행 링크가 없고 잘못된 소주제는 404다", async ({ page }) => {
+  await page.goto("/topics/rendering");
+  await expect(page.getByText("아직 실행할 수 없는 소주제입니다.").first()).toBeVisible();
+  expect(await page.locator('a[href^="/learn/"]').count()).toBe(0);
+  await page.getByRole("link", { name: "JavaScript 소주제 보기" }).click();
+  await expect(page).toHaveURL("/topics/javascript-runtime");
+  expect((await page.goto("/learn/missing-lesson"))?.status()).toBe(404);
+});

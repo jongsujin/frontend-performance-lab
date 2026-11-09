@@ -1,7 +1,7 @@
 import { mainThreadExperiment } from "../../content/experiments/main-thread";
 import type { AnalyticsEvent } from "../../lib/dataset/types";
 import { sortEvents } from "../../lib/dataset/operations";
-import type { RunConditions, RunEnvironment, RunRecord, RunSample, RunState, TimingMeasurements } from "../../lib/runs/types";
+import type { LearningContext, RunConditions, RunEnvironment, RunRecord, RunSample, RunState, TimingMeasurements } from "../../lib/runs/types";
 import { captureBuildCommit, captureEnvironment, type ManualEnvironment } from "../../lib/measurement/environment";
 import { observeLongTasks, trackVisibility } from "../../lib/measurement/long-tasks";
 import { checkAbort, collected, missing, SampleTiming, yieldTask } from "../../lib/measurement/timing";
@@ -22,7 +22,10 @@ export interface RunnerOptions {
   readonly conditions: RunConditions;
   readonly manual?: ManualEnvironment;
   readonly warnings?: readonly string[];
+  readonly learningContext?: LearningContext;
   readonly onState?: (state: RunState) => void;
+  /** Low-frequency UI cue before restoration/yield; outside the core window. */
+  readonly onSampleStart?: (target: RunConditions["targets"][number], phase: "warmup" | "measurement", iteration: number) => void;
   /** Optional future UI commit/paint boundary. No per-sample render is claimed without it. */
   readonly renderResult?: (events: readonly AnalyticsEvent[], signal: AbortSignal) => Promise<void>;
 }
@@ -54,6 +57,7 @@ export class ExperimentRunner {
   async run(options: RunnerOptions): Promise<RunRecord> {
     if (this.active) throw new Error("이미 실행 중입니다.");
     const conditions = structuredClone(options.conditions);
+    const learningContext = options.learningContext ? structuredClone(options.learningContext) : undefined;
     if (!conditions.targets.length || !Number.isInteger(conditions.warmupsPerTarget) || conditions.warmupsPerTarget < 1 ||
       !Number.isInteger(conditions.repetitionsPerTarget) || conditions.repetitionsPerTarget < 1 || conditions.repetitionsPerTarget > 100 ||
       !Number.isFinite(conditions.workerTimeoutMs) || conditions.workerTimeoutMs <= 0) throw new Error("올바르지 않은 반복 실행 조건입니다.");
@@ -90,6 +94,7 @@ export class ExperimentRunner {
           for (const target of executionOrder(conditions.targets, iteration)) {
             checkAbort(signal);
             setState(phase === "warmup" ? "warming" : "running");
+            options.onSampleStart?.(target, phase, iteration);
             const sampleId = crypto.randomUUID();
             const timing = new SampleTiming(`${runId}/${sampleId}`);
             const visibility = this.deps.visibility();
@@ -153,6 +158,7 @@ export class ExperimentRunner {
     if (!environment || !buildCommit) throw new Error("실행 환경을 수집하지 못했습니다.");
     return {
       schemaVersion: 1, runId, experimentId: mainThreadExperiment.experimentId, experimentVersion: mainThreadExperiment.experimentVersion,
+      ...(learningContext ? { learningContext } : {}),
       buildCommit, conditions, environment, samples, summary: summarizeSamples(samples, conditions.targets), status, warnings, createdAt,
     };
   }

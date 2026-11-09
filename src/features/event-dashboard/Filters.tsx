@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 import { MAX_SEED } from "../../lib/dataset/generate";
 import { parseConditions, type ExperimentConditions } from "../../lib/url-state/parse";
 
-export function Filters({ conditions, onApply, view }: { conditions: ExperimentConditions; onApply: (value: ExperimentConditions) => void; view: "compare" | "explore" }) {
+export function Filters({ conditions, onApply, view, targetCount = 4 }: { conditions: ExperimentConditions; onApply: (value: ExperimentConditions) => void; view: "compare" | "explore"; targetCount?: number }) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const values = new URLSearchParams();
@@ -21,7 +21,7 @@ export function Filters({ conditions, onApply, view }: { conditions: ExperimentC
           <div className="field"><label htmlFor="condition-strategy">공유할 전략</label><select id="condition-strategy" name="strategy" defaultValue={conditions.strategy}><option value="sync">동기 처리</option><option value="microtask">Promise Microtask</option><option value="worker">Web Worker</option></select></div></details>
           <button type="submit">조건 적용</button>
         </div>
-        <p className="muted" id="large-dataset-note">100만 건은 준비 전 확인이 필요합니다. 비교 실행은 항상 네 조건을 모두 실행합니다.</p>
+        <p className="muted" id="large-dataset-note">100만 건은 준비 전 확인이 필요합니다. 이 실험은 {targetCount}개 실행 조건을 비교합니다.</p>
       </fieldset>
       <fieldset hidden={view !== "explore"}>
         <legend>검색 및 정렬</legend>

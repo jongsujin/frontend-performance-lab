@@ -22,5 +22,7 @@ export function exportCsv(input: RunRecord): string {
     ...fields.flatMap((field) => [s.timings[field].value, s.timings[field].status, s.timings[field].reason]),
     s.longTasks.value?.count ?? null, s.longTasks.value?.totalDurationMs ?? null, s.longTasks.value?.maxDurationMs ?? null, s.longTasks.status, s.longTasks.reason,
   ]);
+  header.push("lesson_id", "lesson_version", "prediction_index");
+  for (const row of rows) row.push(r.learningContext?.lessonId ?? null, r.learningContext?.lessonVersion ?? null, r.learningContext?.prediction ?? null);
   return [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }

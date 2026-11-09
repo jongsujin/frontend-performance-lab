@@ -1,37 +1,18 @@
 import Link from "next/link";
+import { learningCategories, lessons, lessonPath } from "../content/learning/catalog";
+import { LearningHeader } from "../features/learning/LearningHeader";
 import { mainThreadExperiment } from "../content/experiments/main-thread";
 
 export default function Home() {
-  return (
-    <main id="main">
-      <header><span className="wordmark"><span className="brand-icon">F</span> Performance Lab</span><span className="edition">BROWSER EXPERIMENTS · 001</span></header>
-      <section className="intro" aria-labelledby="title">
-        <p className="eyebrow">Frontend Performance Lab</p>
-        <h1 id="title">브라우저 성능을<br /><em>직접 비교하세요.</em></h1>
-        <p className="lead">같은 데이터에 다른 실행 전략을 적용합니다. 브라우저가 멈추는 이유와 다시 반응하는 순간을 직접 확인하는 프론트엔드 실험실입니다.</p>
-      </section>
-      <section className="experiment" aria-labelledby="experiment-title">
-        <div className="index">01 / MAIN THREAD</div>
-        <div>
-          <p className="status">실행 비교 가능</p>
-          <h2 id="experiment-title">{mainThreadExperiment.title}</h2>
-          <p>동기 처리 · Promise Microtask · Web Worker</p>
-          <Link className="home-cta" href={mainThreadExperiment.path}>데이터 탐색 시작 →</Link>
-          <p className="muted">동일한 이벤트 데이터로 네 실행 조건의 원본값을 확인할 수 있습니다. 통계·입력 반응을 확인하고 실행 기록과 원본값을 내려받으세요.</p>
-        </div>
-      </section>
-      <section className="article-links" aria-label="분석 글">
-        <p className="eyebrow">ANALYSIS / {mainThreadExperiment.experimentVersion}</p>
-        <h2>분석과 측정 근거</h2>
-        {mainThreadExperiment.articles.length ? <ul>{mainThreadExperiment.articles.map((article) => <li key={article.url}><a href={article.url}>{article.title} ↗</a><span> · {article.publishedAt} · 실험 {article.experimentVersion}</span></li>)}</ul> : <p className="muted">분석 글 준비 중입니다. 발행된 글을 이곳에서 실험·원본 데이터와 연결합니다.</p>}
-        <p className="muted">주제: {mainThreadExperiment.topics.join(" · ")} · 블로그에 접속할 수 없어도 실험은 독립적으로 실행됩니다.</p>
-      </section>
-      <section className="principles" aria-label="실험 원칙">
-        <article><span>01</span><h3>재현 가능한 입력</h3><p>같은 seed와 규모로 같은 데이터를 만듭니다.</p></article>
-        <article><span>02</span><h3>분리된 측정 구간</h3><p>준비 비용과 계산, 화면 반영을 나눠 봅니다.</p></article>
-        <article><span>03</span><h3>원본과 한계 공개</h3><p>결론에 앞서 실행 조건과 원본값을 남깁니다.</p></article>
-      </section>
-      <footer><span>실험 코드와 분석을 함께.</span><nav aria-label="관련 링크"><Link href="/runs">실행 기록</Link><a href="https://github.com/jongsujin/frontend-performance-lab">GitHub ↗</a><a href="https://www.fantajin.com">Fanta Jin 블로그 ↗</a></nav></footer>
-    </main>
-  );
+  return <main id="main"><LearningHeader />
+    <section className="catalog-intro home-learning-intro" aria-labelledby="title"><p className="eyebrow">COMPUTER SCIENCE · LEARN BY EXPERIMENT</p><h1 id="title">궁금한 개념을 고르고,<br /><em>실험으로 이해하세요.</em></h1><p className="lead">CS 주제에서 소주제를 선택하세요. 조건을 바꿔 직접 실행하고, 결과가 나온 이유까지 알아봅니다.</p></section>
+    <ol className="learning-journey" aria-label="학습 흐름"><li><span>01</span> 주제와 소주제</li><li><span>02</span> 예상과 조건</li><li><span>03</span> 실험과 관찰</li><li><span>04</span> 결과와 해석</li></ol>
+    <section aria-labelledby="categories-title"><div className="section-heading"><h2 id="categories-title">어떤 CS 주제가 궁금한가요?</h2><span className="muted">{lessons.length}개 학습 실험</span></div><div className="category-grid">{learningCategories.map((category) => {
+      const count = lessons.filter((lesson) => lesson.categoryId === category.id).length;
+      return <Link className="category-card" href={`/topics/${category.id}`} key={category.id}><div className="category-card-top"><span className="category-symbol">{category.symbol}</span><span className={count ? "available-tag" : "planned-tag"}>{count ? `${count}개 실험` : "준비 중"}</span></div><h3>{category.title}</h3><p>{category.description}</p><span className="category-preview">{count ? lessons.filter((lesson) => lesson.categoryId === category.id).map((lesson) => lesson.title).join(" · ") : category.planned.join(" · ")}</span><span className="card-action">소주제 보기 →</span></Link>;
+    })}</div></section>
+    <section className="recommended-lesson" aria-labelledby="recommended-title"><div><p className="eyebrow">처음이라면 이 질문부터</p><h2 id="recommended-title">Promise로 감싸면 화면 멈춤이 해결될까요?</h2><p className="muted">JavaScript 실행 모델 / 이벤트 루프와 Microtask</p><span className="status">실행 비교 가능</span></div><Link className="home-cta" href={lessonPath("microtasks")}>첫 학습 실험 시작 →</Link></section>
+    <details className="catalog-resources"><summary>전체 실행 비교와 분석 자료</summary><p>모든 전략을 한 번에 비교하거나 데이터를 탐색하려면 전체 실험 화면을 사용하세요.</p><Link href={mainThreadExperiment.path}>데이터 탐색 시작 →</Link><p className="muted">분석 글은 준비 중입니다. 학습 화면의 개념 해설과 별도로 원본 측정값과 trace를 보존합니다.</p><a href="https://github.com/jongsujin/frontend-performance-lab/tree/main/results">원본 측정 자료 ↗</a></details>
+    <footer><span>개념에서 질문으로, 관찰에서 이해로.</span><nav aria-label="관련 링크"><a href="https://github.com/jongsujin/frontend-performance-lab">GitHub ↗</a><a href="https://www.fantajin.com">Fanta Jin 블로그 ↗</a></nav></footer>
+  </main>;
 }

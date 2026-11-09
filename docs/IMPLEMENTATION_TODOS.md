@@ -406,3 +406,19 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 - 기준 수집 CLI는 접힌 측정 환경 패널을 열고 기존 수동 환경을 기록하도록 갱신했다. 새 기준 성능 데이터나 발행 글은 이 작업에 포함하지 않는다.
 - 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(62건), `npm run build`, `npm run test:e2e`(22건), `git diff --check` 통과. PC 1440×1000에서 실행 버튼 y≈588px, 모바일 390px에서 가로 넘침 없음. 차트 지표 전환값을 원본 통계와 대조하고 화면 전환 후 runId 보존을 확인했다. 이 위치값은 UI 배치 확인이며 성능 측정값이 아니다.
 - 배포: 새 UI의 owner-only production 갱신 성공. 실제 URL에서 24개 표본의 결과 일치·차트 지표 전환·화면 전환 후 결과 보존·모바일·저장/새로고침·JSON/CSV를 확인했다. 최신 source/version/deployment와 근거는 `docs/HOSTING.md`에 기록한다.
+
+## T22. CS 카테고리와 소주제별 학습 흐름 (2026-11-09)
+
+사용자 요청으로 주 진입점을 CS 개념으로 개정했다. 관련 범위: T07·T12·T13·T14·T15·T16. 모델·경계·호환성은 `docs/LEARNING_MODEL.md`를 따른다.
+
+- [x] 5개 CS 카테고리와 소주제 목록. 실행 가능한 4개 소주제와 준비 중인 소주제를 구분
+- [x] 질문·학습 목표·선택적 예상 → 조건 → 실험·관찰 → 결과·원리 → 조건 변경·다음 소주제
+- [x] 소주제별 실제 targets 분리, 실행 중 현재 조건·워밍업/측정 회차 안내
+- [x] 유효 원본 관측과 개념 해석 구분. 실패/중단/미지원/오염·빈 표본에서 잘못된 결론 방지
+- [x] 소주제·해설 버전·예상 snapshot을 기록·저장·JSON/CSV·이력에서 보존. 기존 기록 호환
+- [x] 같은 소주제·seed·정렬·필터를 보존하는 규모 변경 링크. 기존 100만 건 확인 유지
+- [x] 기존 전체 네 전략 비교 경로와 1.1.0 기준 결과 보존. 새 실험 버전은 1.2.0으로 구분
+
+새 기준 성능 측정·React/Next.js 응용 실험·블로그 발행(T20)·공개 범위 전환(T21)은 포함하지 않는다.
+- 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(70건), `npm run build`, `npm run test:e2e`(27건), `git diff --check` 통과. 새 학습 경로 4개와 카테고리 5개를 정적으로 생성했다. 실제 Worker 정렬 일치·예상/해석·조건 링크·저장/다운로드·이력 복원·미지원/오염 처리·100만 건 trace 대조와 390px 화면을 확인했다.
+- 마지막 화면·안내 수정 후 `npm run test:e2e -- tests/e2e/learning.spec.ts tests/e2e/runs.spec.ts`(9건) 재검증 통과. owner-only production 갱신 후 실제 URL에서 Microtask 12개/Worker 18개 표본의 정렬 일치, 전체 학습 여정·기록·내보내기·모바일을 확인했다. 배포 ID와 source는 `docs/HOSTING.md`에 기록한다.

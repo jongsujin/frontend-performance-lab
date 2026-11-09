@@ -3,12 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
+import { mainThreadExperiment } from '../src/content/experiments/main-thread.ts';
 
 const args = process.argv.slice(2);
 const option = (key) => args[args.indexOf(key) + 1];
 const output = args.includes('--output') ? option('--output') : null;
 const baseURL = args.includes('--url') ? option('--url') : 'http://127.0.0.1:3100';
-if (!output) throw new Error('Usage: node scripts/collect-baseline.mjs --output results/main-thread/1.1.0/<baselineId> [--url http://127.0.0.1:3100]');
+if (!output) throw new Error(`Usage: node scripts/collect-baseline.mjs --output results/main-thread/${mainThreadExperiment.experimentVersion}/<baselineId> [--url http://127.0.0.1:3100]`);
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 if (execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim()) throw new Error('Commit source changes before collecting a baseline.');
 await mkdir(path.dirname(output), { recursive: true });
@@ -20,7 +21,7 @@ const memory = Number(execFileSync('sysctl', ['-n', 'hw.memsize'], { encoding: '
 const cpu = execFileSync('sysctl', ['-n', 'hw.ncpu'], { encoding: 'utf8' }).trim();
 const browser = await chromium.launch({ headless: true });
 const manifest = {
-  baselineId: path.basename(output), experimentId: 'main-thread', experimentVersion: '1.1.0', sourceCommit: commit,
+  baselineId: path.basename(output), experimentId: mainThreadExperiment.experimentId, experimentVersion: mainThreadExperiment.experimentVersion, sourceCommit: commit,
   startedAt, browserVersion: browser.version(), mode: 'headless Chromium via Playwright',
   powerSource: execFileSync('pmset', ['-g', 'batt'], { encoding: 'utf8' }).split('\n')[0],
   device: { model, architecture: process.arch, memoryBytes: memory, logicalCpus: Number(cpu), os: `macOS ${os}` },
@@ -55,6 +56,7 @@ try {
     const record = JSON.parse(await page.getByTestId('run-record').textContent());
     await save(`${count}.json`, record);
     if (record.buildCommit.value !== commit) throw new Error(`Build commit mismatch: expected ${commit}, got ${record.buildCommit.value}. Rebuild the clean source first.`);
+    if (record.experimentVersion !== manifest.experimentVersion) throw new Error('Experiment version mismatch. Rebuild the clean source first.');
     if (record.status !== 'completed' || record.samples.length !== 44 || record.samples.some((s) => s.status !== 'completed' || !s.resultMatches || s.contaminationReasons.length)) throw new Error(`Invalid ${count} run: preserve this attempt and start a separate baseline after investigating.`);
     for (const target of record.conditions.targets) {
       const valid = record.samples.filter((s) => s.phase === 'measurement' && s.strategy === target.strategy && s.workerMode === target.workerMode);
