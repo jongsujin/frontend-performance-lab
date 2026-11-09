@@ -1,4 +1,5 @@
 "use client";
+import { CodeWindow } from "../code/CodeWindow";
 
 import Link from "next/link";
 import { RunRepository } from "../../lib/storage/runs";
@@ -90,7 +91,7 @@ export function ExecutionControls({ events, conditions, onBusy, lesson, predicti
       {saveState?.runId === record.runId && <p role={saveState.failed ? "alert" : "status"} data-testid="save-state">{saveState.message}</p>}
       <Downloads record={record} /><p><Link href="/runs">실행 기록 보기 →</Link></p>
       <details className="result-method"><summary>측정값의 의미와 한계</summary><p className="muted">Long Task는 핵심 완료 구간과 겹치는 메인 스레드 작업 전체의 관측값입니다. Worker 계산 시간이나 TBT가 아닙니다. 화면 반영은 표본마다 수행하지 않아 미수집이며, 통계는 원본 유효 표본에서 재계산합니다. 기록은 현재 브라우저에만 저장됩니다.</p></details>
-      <details><summary>원본 실행 기록 (ms)</summary><pre data-testid="run-record">{JSON.stringify(record, null, 2)}</pre></details>
+      <details><summary>원본 실행 기록 (ms)</summary><CodeWindow filename="run-record.json" language="JSON" source={JSON.stringify(record, null, 2)} testId="run-record" /></details>
     </div>}
     </div><ResponsivenessProbe /></div>
     <p className="execution-hint">{targets.some((target) => target.strategy === "worker") && "Worker는 중단할 수 있습니다. "}동기·Promise 계산 중에는 중단 버튼도 즉시 반응하지 못할 수 있습니다.</p>
