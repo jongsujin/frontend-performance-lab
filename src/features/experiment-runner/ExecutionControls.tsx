@@ -1,5 +1,10 @@
 "use client";
 
+import Link from "next/link";
+import { RunRepository } from "../../lib/storage/runs";
+import { Results } from "./Results";
+import { Downloads } from "./Downloads";
+import { ResponsivenessProbe } from "./ResponsivenessProbe";
 import { useEffect, useRef, useState } from "react";
 import type { AnalyticsEvent } from "../../lib/dataset/types";
 import type { RunRecord, RunState } from "../../lib/runs/types";
@@ -10,31 +15,39 @@ import { ExperimentRunner } from "./runner";
 
 export function ExecutionControls({ events, conditions, onBusy }: { events: readonly AnalyticsEvent[]; conditions: ExperimentConditions; onBusy: (busy: boolean) => void }) {
   const [runner] = useState(() => new ExperimentRunner());
+  const [saving, setSaving] = useState(false);
   const [state, setState] = useState<RunState>("idle");
   const [record, setRecord] = useState<RunRecord | null>(null);
   const [error, setError] = useState("");
+  const [saveState, setSaveState] = useState<{ runId: string; message: string; failed: boolean } | null>(null);
   const [repetitions, setRepetitions] = useState(5);
   const [manual, setManual] = useState<ManualEnvironment>(DEFAULT_MANUAL_ENVIRONMENT);
   const mounted = useRef(true);
-  const busy = ["preparing", "warming", "running", "collecting"].includes(state);
+  const busy = saving || ["preparing", "warming", "running", "collecting"].includes(state);
   useEffect(() => {
     mounted.current = true;
     return () => { mounted.current = false; runner.cancel(); onBusy(false); };
   }, [runner, onBusy]);
   async function start() {
-    if (runner.busy) return;
+    if (runner.busy || saving) return;
     setError(""); setRecord(null); onBusy(true);
     try {
       const value = await runner.run({
         events,
         conditions: { dataset: conditions.dataset, dashboard: conditions.dashboard, targets: DEFAULT_TARGETS, warmupsPerTarget: 1, repetitionsPerTarget: repetitions, workerTimeoutMs: 30_000 },
         manual,
+        warnings: [`응답 체험이 있는 화면의 측정입니다. 시작 시 reduced-motion: ${matchMedia("(prefers-reduced-motion: reduce)").matches}`],
         onState: (next) => { if (mounted.current) setState(next); },
       });
-      if (mounted.current) setRecord(value);
+      if (mounted.current) {
+        setRecord(value); setSaving(true);
+        setSaveState({ runId: value.runId, message: "실행 기록 저장 중…", failed: false });
+        try { await new RunRepository().save(value); if (mounted.current) setSaveState({ runId: value.runId, message: "실행 기록을 이 브라우저에 저장했습니다.", failed: false }); }
+        catch (cause) { if (mounted.current) setSaveState({ runId: value.runId, message: `저장하지 못했습니다. 현재 결과는 유지됩니다. JSON으로 내려받아 보관해 주세요. ${cause instanceof Error ? cause.message : ""}`, failed: true }); }
+      }
     } catch (cause) {
       if (mounted.current) { setError(cause instanceof Error ? cause.message : String(cause)); setState("failed"); }
-    } finally { if (mounted.current) onBusy(false); }
+    } finally { if (mounted.current) { setSaving(false); onBusy(false); } }
   }
   function manualField(field: keyof ManualEnvironment, value: string) { setManual((previous) => ({ ...previous, [field]: value.trim() || null })); }
   return <section className="execution-controls" aria-label="실행과 측정">
@@ -53,12 +66,16 @@ export function ExecutionControls({ events, conditions, onBusy }: { events: read
         <div className="field"><label htmlFor="cache">캐시 조건</label><input id="cache" maxLength={200} onChange={(event) => manualField("cacheConditions", event.target.value)} placeholder="미입력 시 미기록" /></div>
       </div>
     </fieldset>
+    <ResponsivenessProbe />
     <div className="execution-actions"><button className="primary-button" disabled={busy} onClick={start}>네 조건 비교 실행</button><button disabled={!busy} onClick={() => runner.cancel()}>실행 중단</button><span role="status" data-testid="run-state">실행 상태: {state}</span></div>
     {error && <p role="alert">{error}</p>}
     {record && <div data-testid="run-result">
       <p>기록 상태: {record.status} · 유효 측정 표본 {record.samples.filter(isValidSample).length}개 / 전체 {record.samples.length}개 (워밍업 포함)</p>
       {record.warnings.map((warning, index) => <p role="alert" key={index}>{warning}</p>)}
-      <p className="muted">Long Task는 핵심 완료 구간과 겹치는 메인 스레드 작업 전체의 관측값입니다. Worker 계산 시간이나 TBT가 아닙니다. 화면 반영은 표본마다 수행하지 않아 미수집이며, 중앙값·비교 통계·영구 저장은 후속 작업입니다.</p>
+      {saveState?.runId === record.runId && <p role={saveState.failed ? "alert" : "status"} data-testid="save-state">{saveState.message}</p>}
+      <Downloads record={record} /><p><Link href="/runs">실행 기록 보기 →</Link></p>
+      <Results record={record} />
+      <p className="muted">Long Task는 핵심 완료 구간과 겹치는 메인 스레드 작업 전체의 관측값입니다. Worker 계산 시간이나 TBT가 아닙니다. 화면 반영은 표본마다 수행하지 않아 미수집이며, 통계는 원본 유효 표본에서 재계산합니다. 기록은 현재 브라우저에만 저장됩니다.</p>
       <details><summary>원본 실행 기록 (ms)</summary><pre data-testid="run-record">{JSON.stringify(record, null, 2)}</pre></details>
     </div>}
   </section>;
