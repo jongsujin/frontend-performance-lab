@@ -18,6 +18,7 @@ export function projectRunRecord(record: RunRecord): RunRecord {
   }));
   return {
     schemaVersion: 1, runId: record.runId, experimentId: record.experimentId, experimentVersion: record.experimentVersion,
+    ...(record.learningContext ? { learningContext: { lessonId: record.learningContext.lessonId, lessonVersion: record.learningContext.lessonVersion, prediction: record.learningContext.prediction } } : {}),
     buildCommit: observation(record.buildCommit, scalar),
     conditions: { dataset: { generatorVersion: c.dataset.generatorVersion, seed: c.dataset.seed, count: c.dataset.count }, dashboard: { search: c.dashboard.search, eventType: c.dashboard.eventType, sort: { field: c.dashboard.sort.field, direction: c.dashboard.sort.direction } }, targets: c.targets.map(target), warmupsPerTarget: c.warmupsPerTarget, repetitionsPerTarget: c.repetitionsPerTarget, workerTimeoutMs: c.workerTimeoutMs },
     environment: { userAgent: e.userAgent, language: e.language, hardwareConcurrency: observation(e.hardwareConcurrency, scalar), deviceDescription: e.deviceDescription, osDescription: e.osDescription, throttling: e.throttling, devtools: e.devtools, cacheConditions: e.cacheConditions, buildMode: e.buildMode, initialVisibility: e.initialVisibility },

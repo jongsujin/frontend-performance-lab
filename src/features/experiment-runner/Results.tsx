@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Observation, NumericSummary, RunRecord } from "../../lib/runs/types";
 import { summarizeSamples } from "../../lib/measurement/statistics";
 import { isValidSample } from "./machine";
+import { LearningInterpretation } from "../learning/LearningInterpretation";
 
 export function targetLabel(strategy: string, mode: string | null) { return strategy === "worker" ? `Worker ${mode}` : strategy === "microtask" ? "Promise Microtask" : "동기 처리"; }
 function Statistic({ value }: { value: Observation<NumericSummary> }) {
@@ -17,9 +18,10 @@ export function Results({ record }: { record: RunRecord }) {
     <div className="results-heading"><div><p className="eyebrow">RESULTS · ms</p><h3>전략별 측정 결과</h3></div><label className="metric-selector">비교 지표<select aria-label="비교 지표" value={metric} onChange={(event) => setMetric(event.target.value as "computeMs" | "completionMs")}><option value="completionMs">전체 완료 시간</option><option value="computeMs">계산 시간</option></select></label></div>
     <p className="muted">중앙값 · 짧을수록 해당 구간이 빠릅니다. 워밍업·실패·중단·오염 표본은 제외합니다.</p>
     <div className="strategy-chart" aria-label={`${metric === "computeMs" ? "계산" : "전체 완료"} 시간 중앙값 비교`}>
-      {summary.map((item, index) => { const value = item[metric]; return <div className="chart-row" key={`${item.strategy}/${item.workerMode}`}><span className="chart-label">{targetLabel(item.strategy, item.workerMode)}</span><div className="chart-track" aria-hidden="true">{value.status === "collected" && <span className={`chart-bar strategy-${index}`} style={{ width: `${maximum > 0 ? value.value.median / maximum * 100 : 0}%` }} />}</div><span className="chart-value">{value.status === "collected" ? <><strong>{value.value.median.toFixed(2)}</strong> ms<small>n={value.value.count}</small></> : <span title={value.reason}>— · 미수집</span>}</span></div>; })}
+      {summary.map((item) => { const value = item[metric]; const color = item.strategy === "sync" ? 0 : item.strategy === "microtask" ? 1 : item.workerMode === "cold" ? 2 : 3; return <div className="chart-row" key={`${item.strategy}/${item.workerMode}`}><span className="chart-label">{targetLabel(item.strategy, item.workerMode)}</span><div className="chart-track" aria-hidden="true">{value.status === "collected" && <span className={`chart-bar strategy-${color}`} style={{ width: `${maximum > 0 ? value.value.median / maximum * 100 : 0}%` }} />}</div><span className="chart-value">{value.status === "collected" ? <><strong>{value.value.median.toFixed(2)}</strong> ms<small>n={value.value.count}</small></> : <span title={value.reason}>— · 미수집</span>}</span></div>; })}
     </div>
     <p className="chart-footnote">현재 브라우저의 실행 결과입니다. 기기 간 성능 순위나 입력 응답성 점수가 아닙니다.</p>
+    <LearningInterpretation record={record} />
     <h4>상세 수치 <span>중앙값 / 최소–최대 · 표본 수 n</span></h4>
     <div className="table-scroll" role="region" aria-label="전략별 통계 (가로 스크롤 가능)" tabIndex={0}><table data-testid="statistics-table">
       <caption>유효 측정 표본에서 재계산한 통계 · 표시 소수점 2자리, 내보내기는 원본 정밀도 유지</caption>
