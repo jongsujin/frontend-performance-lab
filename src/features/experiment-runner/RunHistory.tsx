@@ -1,4 +1,5 @@
 "use client";
+import { CodeWindow } from "../code/CodeWindow";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { RunRepository } from "../../lib/storage/runs";
@@ -60,7 +61,7 @@ export function RunHistory() {
       <div className="history-actions"><button onClick={() => setDetailId(entry.record.runId)}>상세 보기</button><button disabled={working} onClick={() => remove(entry.key)}>이 기록 삭제</button></div>
       <Downloads record={entry.record} />
     </article> : <article className="history-card" data-testid="unknown-entry" key={JSON.stringify(entry.key)}><h2>확인할 수 없는 실행 기록</h2><p role="status">{entry.reason}</p><div className="history-actions"><button onClick={() => rawDownload(entry)}>원본 JSON 다운로드</button><button disabled={working} onClick={() => remove(entry.key)}>이 기록 삭제</button></div></article>)}</div>
-    {detail && <section className="history-detail" aria-label="실행 기록 상세"><h2>실행 기록 상세</h2><p>{detail.runId} · {detail.createdAt}</p><Results record={detail} /><details><summary>환경·조건·원본 JSON</summary><pre data-testid="history-record">{JSON.stringify(detail, null, 2)}</pre></details></section>}
+    {detail && <section className="history-detail" aria-label="실행 기록 상세"><h2>실행 기록 상세</h2><p>{detail.runId} · {detail.createdAt}</p><Results record={detail} /><details><summary>환경·조건·원본 JSON</summary><CodeWindow filename="saved-run.json" language="JSON" source={JSON.stringify(detail, null, 2)} testId="history-record" /></details></section>}
     {compared.length === 2 && <section className="history-comparison" aria-label="선택 기록 비교">
       <h2>선택 기록 비교</h2>
       {differences.length ? <p role="alert">동일 조건 비교 불가: {differences.join(", ")}이 다릅니다. 각 기록의 상세에서 별도로 확인해 주세요.</p> : <>
