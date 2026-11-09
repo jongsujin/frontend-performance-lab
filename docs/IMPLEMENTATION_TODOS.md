@@ -2,7 +2,7 @@
 
 작성일: 2026-11-09 · 기준: [PRD v1.1](PRD.md)
 
-이 문서는 구현 순서와 작업 배정을 위한 실행 백로그다. 현재 저장소에는 제품 문서만 있으며, 아래 구현 항목은 모두 미완료다. 개별 기능 착수 시 아래 범위를 작은 구현 단계로 풀고, 의미 있는 정확성 테스트부터 실행한다.
+이 문서는 구현 순서와 작업 배정을 위한 실행 백로그다. T01~T03은 앱·검증 기반 및 공유 타입 계약으로 구현했다. 아래 완료 표시는 해당 범위만 뜻하며, 대시보드·측정·배포는 아직 미완료다. 개별 기능 착수 시 아래 범위를 작은 구현 단계로 풀고, 의미 있는 정확성 테스트부터 실행한다.
 
 ## 목표와 운영 방식
 
@@ -53,10 +53,10 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: 없음. 파일: `package.json`, 단일 lockfile, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `.gitignore`.
 
-- [ ] 설치된 Node·패키지 관리자를 확인하고 호환되는 안정 버전의 Next.js·React·TypeScript 선택
-- [ ] 버전과 패키지 관리자를 고정하고 `src/app` 기반 앱 초기화
-- [ ] `dev`, `build`, `start`, `typecheck`, `lint`, `test`, `test:e2e` 명령 정의. lint는 선택한 Next.js 버전에서 지원하는 ESLint 실행 방식 사용
-- [ ] 전역 스타일·기본 메타데이터·오류 경계를 준비하고 README에 실제 실행 명령 기록
+- [x] 설치된 Node·패키지 관리자를 확인하고 호환되는 안정 버전의 Next.js·React·TypeScript 선택
+- [x] 버전과 패키지 관리자를 고정하고 `src/app` 기반 앱 초기화
+- [x] `dev`, `build`, `start`, `typecheck`, `lint`, `test`, `test:e2e` 명령 정의. lint는 선택한 Next.js 버전에서 지원하는 ESLint 실행 방식 사용
+- [x] 전역 스타일·기본 메타데이터·오류 경계를 준비하고 README에 실제 실행 명령 기록
 
 완료 기준: 깨끗한 설치 후 홈 실행 및 production build 성공. 검증: `npm run typecheck`, `npm run lint`, `npm run build`를 기본으로 사용하며 다른 관리자를 선택하면 이 문서의 모든 명령을 함께 변경한다.
 
@@ -64,10 +64,10 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T01. 파일: `vitest.config.ts`, `playwright.config.ts`, `.github/workflows/ci.yml`, `tests/e2e/home.spec.ts`.
 
-- [ ] Vitest와 Playwright를 설치하고 Node 계산 테스트와 실제 브라우저 흐름 분리
-- [ ] 홈 진입 smoke 검증을 실제 앱에서 실행
-- [ ] CI에 설치·타입·lint·단위 검증·build·핵심 E2E 추가
-- [ ] 실패 시 trace·스크린샷을 CI artifact로 보존하고 성능 절대 시간은 통과 기준에서 제외
+- [x] Vitest와 Playwright를 설치하고 Node 계산 테스트와 실제 브라우저 흐름 분리
+- [x] 홈 진입 smoke 검증을 실제 앱에서 실행
+- [x] CI에 설치·타입·lint·단위 검증·build·핵심 E2E 추가
+- [x] 실패 시 trace·스크린샷을 CI artifact로 보존하고 성능 절대 시간은 통과 기준에서 제외
 
 완료 기준: 로컬과 CI의 검증 명령 일치. 검증: `npm run test -- --run`, `npm run test:e2e`.
 
@@ -77,10 +77,10 @@ Terra·agy는 조건부 담당이다. 미가용 시 Sol이 진행하며, 모델�
 
 선행: T01. 파일: `src/lib/dataset/types.ts`, `src/lib/runs/types.ts`, `src/workers/protocol.ts`.
 
-- [ ] AnalyticsEvent의 id·userId·type·epoch ms·duration ms와 정렬 기준 정의
-- [ ] RunRecord의 스키마·실험 버전·빌드 커밋·환경·표본·지원 상태·오염 사유 정의
-- [ ] 전략 sync/microtask/worker, Worker cold/warm, 실행 상태와 구간별 ms 정의
-- [ ] Worker 요청·응답에 requestId, runId, 성공·실패 판별 필드 정의
+- [x] AnalyticsEvent의 id·userId·type·epoch ms·duration ms와 정렬 기준 정의
+- [x] RunRecord의 스키마·실험 버전·빌드 커밋·환경·표본·지원 상태·오염 사유 정의
+- [x] 전략 sync/microtask/worker, Worker cold/warm, 실행 상태와 구간별 ms 정의
+- [x] Worker 요청·응답에 requestId, runId, 성공·실패 판별 필드 정의
 
 완료 기준: 후속 작업이 동일 타입을 참조하고 미지원 수치는 null 및 사유로 표현. 검증: `npm run typecheck`.
 
@@ -344,3 +344,12 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 - [ ] 담당 모델·세션의 실제 작업만 기록
 - [ ] 무관한 변경·민감 정보가 없는지 diff 확인
 - [ ] 원격 브랜치에 커밋이 올라갔고 PR URL 확인
+
+## 구현 증거 — T01~T03 (2026-11-09)
+
+- T01: Node 24.14.0·npm 11.9.0 확인, Next.js 16.4.5·React 19.3.1·TypeScript 6.0.3 고정. 홈·오류 경계·404·반응형 스타일과 7개 실행 명령 추가.
+- T02: Vitest 공유 타입 계약 3건, production Chromium E2E 3건(홈·키보드·모바일·404), GitHub Actions 동일 검증 및 실패 artifact 설정. 원격 CI 실행 결과는 PR에서 별도 확인한다.
+- T03: 이벤트 단위·동률 정렬 기준, RunRecord v1·지원 상태·오염·구간별 ms, Worker 요청/실행 ID·성공/실패 계약 추가. 실제 계산과 Worker 실행은 후속 작업이다.
+- 검증: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run test -- --run`, `npm run build`, `npm run test:e2e`, `git diff --check`. desktop 1280px·mobile 390px 스크린샷도 확인.
+- agy: 기존 옆 세션에 읽기 전용 T01~T03 누락 검토를 배정했고, 미지원·오염 모델링, Worker 식별자, 구간 분리, CI artifact, 오류 경계 요구사항을 확인했다. 코드 작성은 Sol이 담당했다.
+- 다음 구현 PR: T04~T07 결정적 데이터·준비 Worker·대시보드·URL 상태. 실제 측정값·배포·발행 링크는 아직 없다.
