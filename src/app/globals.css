@@ -263,3 +263,27 @@ input[type="radio"],input[type="checkbox"] { accent-color:var(--ink); }
   .recommended-lesson h2 { font-size:20px; }
   .dataset-summary > div { border-bottom:1px solid var(--line); }
 }
+
+/* Read-only macOS-style source windows; window dots are decoration, not controls. */
+.experiment-source { border-top:1px solid var(--line); margin:24px 0; padding:20px 0; }
+.experiment-source > p { margin:16px 0 24px; max-width:760px; }
+.source-file { border-top:1px solid var(--line); padding:16px 0; }
+.source-file > summary { font-size:12px; }
+.source-path { margin:14px 0 8px; font-size:10px; color:var(--muted); overflow-wrap:anywhere; }
+.code-window { min-width:0; overflow:hidden; border:1px solid #d4d4d4; border-radius:8px; background:#fafafa; margin:12px 0 20px; }
+.code-titlebar { display:grid; grid-template-columns:64px minmax(0,1fr) 64px; align-items:center; gap:8px; min-height:42px; padding:0 14px; border-bottom:1px solid var(--line); background:#f5f5f5; }
+.window-controls { display:flex; gap:6px; }
+.window-controls i { display:block; width:9px; height:9px; border:1px solid #c4c4c4; border-radius:50%; background:#dedede; }
+.code-filename { text-align:center; font-size:11px; color:#525252; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.code-titlebar button { justify-self:end; font-size:11px; font-weight:400; padding:3px 8px; background:transparent; }
+.code-window pre { margin:0; padding:20px; max-height:440px; overflow:auto; border-radius:0; background:#fafafa; color:#262626; tab-size:2; line-height:1.8; white-space:pre; word-break:normal; overflow-wrap:normal; }
+.code-window code,.code-filename,.source-path { font-family:ui-monospace,"SFMono-Regular",Menlo,Monaco,Consolas,monospace; }
+.code-window code { font-size:12px; }
+.code-statusbar { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding:8px 14px; font-size:10px; color:var(--muted); }
+.code-statusbar [role="status"] { text-align:right; }
+@media(max-width:760px) {
+ .code-titlebar { padding-inline:12px; grid-template-columns:48px minmax(0,1fr) 48px; }
+ .code-window pre { padding:16px; max-height:360px; }
+ .code-window code { font-size:11px; }
+ .code-statusbar { padding-inline:12px; }
+}
