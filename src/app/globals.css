@@ -287,3 +287,27 @@ input[type="radio"],input[type="checkbox"] { accent-color:var(--ink); }
  .code-window code { font-size:11px; }
  .code-statusbar { padding-inline:12px; }
 }
+
+/* Concept-first lessons: navigation never unmounts the experiment. */
+.lesson-journey a { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.lesson-concept,.lesson-scenario { border-top:1px solid var(--line); padding:28px 0; font-size:14px; }
+.lesson-concept h2,.lesson-scenario h2 { font-size:23px; margin:8px 0 16px; }
+.concept-teaching { max-width:850px; line-height:1.85; }
+.concept-example { padding:16px 20px; border-left:3px solid var(--accent); background:#fafafa; line-height:1.8; }
+.concept-example strong { display:block; margin-bottom:4px; font-size:12px; }
+.lesson-continue { display:inline-block; padding:8px 0; font-weight:600; font-size:13px; }
+.scenario-situation { font-size:16px; max-width:850px; }
+.scenario-controls { margin:20px 0; border-top:1px solid var(--line); }
+.scenario-controls > div { display:grid; grid-template-columns:130px minmax(0,1fr); gap:16px; padding:13px 0; border-bottom:1px solid var(--line); }
+.scenario-controls dt { font-weight:600; }.scenario-controls dd { margin:0; line-height:1.8; }
+.lesson-scenario .muted { font-size:12px; }
+#lesson-concept,#lesson-scenario,#lesson-experiment,#lesson-reflection { scroll-margin-top:24px; }
+.transfer-check { border-top:1px solid var(--line); margin-top:20px; }
+.transfer-check fieldset { border:0; padding:0; margin:16px 0 0; min-width:0; }
+.transfer-check legend { font-weight:600; margin-bottom:10px; line-height:1.7; }
+.transfer-options { display:grid; gap:8px; }.transfer-options label { display:flex; align-items:start; gap:9px; padding:12px; background:white; border:1px solid var(--line); cursor:pointer; line-height:1.7; }
+.transfer-options input { flex-shrink:0; width:15px; height:15px; margin:3px 0 0; accent-color:var(--accent); }
+.transfer-options label:has(input:checked) { border-color:var(--ink); }
+.transfer-feedback:not(:empty) { padding:14px; margin-top:12px; border-left:3px solid var(--accent); background:white; }
+.transfer-feedback p { margin:8px 0 12px; }.transfer-feedback button { font-size:12px; }
+@media(max-width:760px) { .lesson-concept,.lesson-scenario { padding:22px 0; font-size:13px; }.lesson-concept h2,.lesson-scenario h2 { font-size:20px; }.scenario-controls > div { grid-template-columns:1fr; gap:5px; }.scenario-situation { font-size:14px; }.concept-example { padding:12px 14px; }.lesson-journey a { align-items:start; gap:7px; } }
