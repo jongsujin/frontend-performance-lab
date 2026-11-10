@@ -422,3 +422,30 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 새 기준 성능 측정·React/Next.js 응용 실험·블로그 발행(T20)·공개 범위 전환(T21)은 포함하지 않는다.
 - 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(70건), `npm run build`, `npm run test:e2e`(27건), `git diff --check` 통과. 새 학습 경로 4개와 카테고리 5개를 정적으로 생성했다. 실제 Worker 정렬 일치·예상/해석·조건 링크·저장/다운로드·이력 복원·미지원/오염 처리·100만 건 trace 대조와 390px 화면을 확인했다.
 - 마지막 화면·안내 수정 후 `npm run test:e2e -- tests/e2e/learning.spec.ts tests/e2e/runs.spec.ts`(9건) 재검증 통과. owner-only production 갱신 후 실제 URL에서 Microtask 12개/Worker 18개 표본의 정렬 일치, 전체 학습 여정·기록·내보내기·모바일을 확인했다. 배포 ID와 source는 `docs/HOSTING.md`에 기록한다.
+
+## T23. 개념 우선 학습과 적용 질문 (2026-11-10)
+
+선행: T22. 범위: 기존 네 소주제의 콘텐츠·학습 UI·탐색 안내. 같은 정렬 실행기의 서로 다른 학습 관점이며 새 알고리즘 실험을 추가하지 않는다.
+
+- [x] 네 소주제 모두 실행 전에 개념 설명 2문단·구체적 예시 제공
+- [x] 상황별 바꾸는 것·같게 두는 것·관찰 근거를 분리하고 기존 선택적 예상 유지
+- [x] 개념·상황·실행 단계 이동에 키보드 초점 제공. 데이터 탐색에서 실행 단계로 이동하면 비교 화면 복귀, 실행기와 현재 결과 유지
+- [x] 기존 실제 실행·원본 기반 결과·미지원/실패/오염 처리·예상/저장/내보내기/이력 유지
+- [x] 결과 뒤 소주제별 다른 상황 적용 질문·선택별 피드백·다시 풀기 제공. 정답 선택은 실행 조건이 아니며 연습 답은 RunRecord에 저장하지 않음
+- [x] 같은 조건 재실행 이동·규모 변경·개념 복습·다음 소주제 경로 제공
+
+검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(70건), `npm run build`, `npm run test:e2e -- tests/e2e/learning.spec.ts tests/e2e/learning-journey.spec.ts`(production Chromium 11건), `git diff --check` 통과. 신규 E2E는 네 소주제 각각 홈→카테고리→개념/상황→예상 없이 실제 정렬 실행→적용 질문 오답/정답 피드백→초기화→탐색/학습 단계 전환 시 runId 보존→규모 변경을 확인한다. 동일 소주제의 이력 상세/비교 세 영역에서 질문 답의 독립성도 검증했다. 데스크톱 및 390px 전체 화면 스크린샷을 확인했고 가로 넘침이 없었다.
+
+경계: 데이터 기본 자동 준비·100만 건 명시적 준비·실행 targets·측정/저장 계약·실험 및 해설 버전은 유지한다. 적용 질문은 개념 연습으로 실제 측정 결론을 자동 채점하지 않는다. 새 기준 성능 측정, 미병합 콘텐츠 라이브러리, React/Next.js 신규 실습, 배포·블로그 발행은 포함하지 않는다. 후속 개념별 실행 유형과 독립 실습 방향은 `docs/LEARNING_MODEL.md`의 미구현 항목이다.
+
+## T25. UI·퀴즈·지식 라이브러리와 개념 우선 학습 통합 (2026-11-10)
+
+- [x] `design/clear-learning-sections`의 기존 퀴즈·상황·라이브러리와 T23 학습 UI의 충돌 6개 파일을 기능 보존 방식으로 해결
+- [x] Microtask 기본 개념 안내·고정 예제 실제 출력·단계 재생·후속 문제·초기화와 선택적 심화 마운트/정리 유지
+- [x] 심화 정렬 및 다른 세 소주제의 사전 개념·통제 상황·선택적 예상·실제 실행·적용 질문·재도전 통합
+- [x] 미적용/잘못된 조건의 실행 차단, 결과/원본 상세 접기, 실행 기록·다운로드·측정 경계 유지
+- [x] 질문 197개·개념 49개·상황 4개와 SQLite 다운로드를 홈 및 기존 학습 경로와 함께 보존
+
+검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(75건), `npm run content:check`(197/49/4), `npm run test:content`(4건), `npm run build`(266개 정적 경로), `npm run test:e2e`(production Chromium 42건), `git diff --check` 통과. 전체 E2E에서 발견한 신규 학습 여정의 탐색 경쟁은 카테고리 URL 확인과 소주제 목록 범위 지정으로 수정했다. 마지막 표시 단계 번호/배경 설명 접기 수정 뒤 production build 및 `npm run test:e2e -- tests/e2e/learning.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/quiz.spec.ts tests/e2e/scenario.spec.ts`(17건)을 다시 검증했다. 최종 데스크톱·390px 학습 화면 및 모바일 퀴즈 스크린샷을 확인했다.
+
+T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기록이며, T25에서 라이브러리가 통합된다. React 상태 실습·새 기준 성능 수치·배포·블로그 발행은 이번 통합에 포함하지 않는다. Git 병합 커밋·원격 PR 반영은 통합 담당자의 후속 작업이다.
