@@ -47,8 +47,8 @@
       ],
       "example": {
         "language": "javascript",
-        "code": "const first = Math.floor(scrollTop / rowHeight);\nconst visibleCount = Math.ceil(viewportHeight / rowHeight);\nconst start = Math.max(0, first - overscan);\nconst end = Math.min(items.length, first + visibleCount + overscan);\nconst visibleItems = items.slice(start, end);",
-        "explanation": "고정 높이 행의 표시 범위만 계산하는 설명용 예제입니다. 전체 높이 유지·행 배치·초점 처리가 없는 완성된 가상화 컴포넌트는 아닙니다."
+        "code": "// 가정: rowHeight > 0, 나머지는 음수가 아니며 overscan은 정수\nconst first = Math.floor(scrollTop / rowHeight);\nconst start = Math.min(items.length, Math.max(0, first - overscan));\nconst end = Math.min(\n  items.length,\n  Math.ceil((scrollTop + viewportHeight) / rowHeight) + overscan\n);\nconst visibleItems = items.slice(start, end);",
+        "explanation": "끝 인덱스 end는 포함하지 않습니다. 높이 30px인 행에서 scrollTop=1, viewportHeight=30이면 0번과 1번 행이 일부씩 보여 end는 2가 됩니다(overscan=0). 표시 범위만 계산하며 전체 높이·배치·초점 처리는 별도 구현이 필요합니다."
       },
       "pitfalls": [
         "무한 스크롤은 데이터를 이어 받는 방식이고 가상화는 유지하는 DOM 수를 제한하는 방식입니다. 둘은 같은 기능이 아닙니다.",
@@ -65,7 +65,16 @@
           "title": "web.dev · 긴 목록의 가상화",
           "url": "https://web.dev/articles/virtualize-long-lists-react-window"
         }
-      ]
+      ],
+      "selfCheck": {
+        "hint": "시간이 소비되는 구간이 계산인지 DOM 배치인지 먼저 구분해 보세요.",
+        "keyPoints": [
+          "Worker는 DOM Layout 비용을 대신 처리하지 않는다",
+          "페이지네이션과 가상화는 표시 DOM 수를 줄인다",
+          "고정 높이 범위는 일부만 보이는 마지막 행도 포함한다"
+        ],
+        "exampleAnswer": "Layout이 병목이면 Worker로 정렬만 옮겨도 그 비용은 남습니다. 페이지네이션이 요구사항을 만족하는지 먼저 보고 연속 스크롤이 필요하면 가상화를 검토합니다. 메모이제이션은 반복 계산이나 자식 렌더가 원인일 때 별도로 검증합니다. 높이 30, 스크롤 1, 화면 30이면 0번과 1번 행이 모두 포함되어야 합니다."
+      }
     }
   ]
 }

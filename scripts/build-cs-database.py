@@ -81,6 +81,9 @@ def validate_content(data):
         require(all(note[key].strip() for key in ("title", "summary", "why", "checkQuestion")), f"Incomplete concept: {identity}")
         require(len(note["explanation"]) >= 3 and all(text.strip() for text in note["explanation"]), f"Incomplete explanation: {identity}")
         require(all(note["example"][key].strip() for key in ("language", "code", "explanation")), f"Missing example: {identity}")
+        if "selfCheck" in note:
+            check = note["selfCheck"]
+            require(isinstance(check, dict) and all(isinstance(check.get(key), str) and check[key].strip() for key in ("hint", "exampleAnswer")) and isinstance(check.get("keyPoints"), list) and len(check["keyPoints"]) >= 2 and all(isinstance(point, str) and point.strip() for point in check["keyPoints"]), f"Invalid self-check: {identity}")
         require(len(note["pitfalls"]) >= 2, f"Missing pitfalls: {identity}")
         require(set(note["relatedConceptIds"]) <= concept_ids and identity not in note["relatedConceptIds"], f"Invalid concept links: {identity}")
         require(note["references"] and all(valid_url(ref["url"]) and ref["title"].strip() for ref in note["references"]), f"Invalid concept references: {identity}")
@@ -124,7 +127,7 @@ def build_snapshot(data, output=OUTPUT):
     try:
         with closing(sqlite3.connect(temporary)) as database, database:
             database.executescript((ROOT / "scripts/cs-schema.sql").read_text())
-            for key, value in {"schemaVersion": "1", "contentSha256": fingerprint(data), "source": encoded(data["source"])}.items():
+            for key, value in {"schemaVersion": "1", "contentSha256": fingerprint(data), "source": encoded(data["source"]), "selfChecks": encoded({note["id"]: note["selfCheck"] for note in data["concepts"] if "selfCheck" in note})}.items():
                 database.execute("INSERT INTO metadata VALUES (?,?)", (key, value))
             for index, category in enumerate(data["categories"]):
                 database.execute("INSERT INTO categories VALUES (?,?,?,?)", (category["id"], category["title"], category["description"], index))

@@ -595,3 +595,5 @@ input[type="radio"],input[type="checkbox"] { accent-color:var(--ink); }
 
 .practice-execution .learning-interpretation { font-size:15px; line-height:1.8; }
 .practice-execution .learning-interpretation > p { font-size:15px; }
+
+.recorded-conditions { border-left:3px solid var(--line); padding:12px 16px; margin:18px 0; font-size:12px; overflow-wrap:anywhere; }.recorded-conditions p { margin:6px 0; }.recorded-conditions summary { font-size:12px; }

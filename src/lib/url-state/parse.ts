@@ -7,12 +7,14 @@ export interface ExperimentConditions {
   readonly dataset: DatasetSpec;
   readonly dashboard: DashboardConditions;
   readonly strategy: Strategy;
+  readonly repetitions?: 5 | 10;
 }
 export const DEFAULT_CONDITIONS: ExperimentConditions = {
   experimentId: "main-thread",
   dataset: { generatorVersion: GENERATOR_VERSION, seed: 42, count: 10_000 },
   dashboard: { search: "", eventType: "all", sort: { field: "timestamp", direction: "desc" } },
   strategy: "sync",
+  repetitions: 5,
 };
 interface Query { get(name: string): string | null }
 export function parseConditions(query: Query): ExperimentConditions {
@@ -23,6 +25,7 @@ export function parseConditions(query: Query): ExperimentConditions {
   const eventType = query.get("type");
   return {
     experimentId: "main-thread",
+    repetitions: query.get("repetitions") === "10" ? 10 : 5,
     dataset: {
       generatorVersion: GENERATOR_VERSION,
       seed: Number.isInteger(seed) && seed >= 0 && seed <= MAX_SEED ? seed : 42,

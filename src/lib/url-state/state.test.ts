@@ -22,3 +22,11 @@ describe("URL experiment conditions", () => {
     expect(encoded).toContain("search=a%26b");
   });
 });
+
+describe("repetition URL settings", () => {
+  it("preserves supported repetitions and defaults all other input safely", () => {
+    expect(parseConditions(new URLSearchParams("repetitions=10")).repetitions).toBe(10);
+    expect(parseConditions(new URLSearchParams(serializeConditions({ ...DEFAULT_CONDITIONS, repetitions: 10 }))).repetitions).toBe(10);
+    for (const value of ["1", "100", "-1", "5.5", "10x", "Infinity", ""]) expect(parseConditions(new URLSearchParams({ repetitions: value })).repetitions).toBe(5);
+  });
+});

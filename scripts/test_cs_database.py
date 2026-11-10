@@ -1,6 +1,7 @@
 import copy
 from contextlib import closing
 import importlib.util
+import json
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -26,6 +27,20 @@ class KnowledgeDatabaseTest(unittest.TestCase):
                 self.assertEqual(database.execute("PRAGMA foreign_key_check").fetchall(), [])
                 last = next(q for q in self.content["questions"] if q["id"] == "q-197")
                 self.assertEqual(database.execute("SELECT answer FROM questions WHERE id=?", (last["id"],)).fetchone()[0], last["answer"])
+
+    def test_self_check_is_validated_and_exported(self):
+        invalid = copy.deepcopy(self.content)
+        note = next(note for note in invalid["concepts"] if note.get("selfCheck"))
+        note["selfCheck"]["keyPoints"] = []
+        with self.assertRaisesRegex(ValueError, "Invalid self-check"):
+            module.validate_content(invalid)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "knowledge.sqlite"
+            module.build_snapshot(self.content, path)
+            with closing(sqlite3.connect(path)) as database:
+                checks = json.loads(database.execute("SELECT value FROM metadata WHERE key='selfChecks'").fetchone()[0])
+                expected = {note["id"]: note["selfCheck"] for note in self.content["concepts"] if "selfCheck" in note}
+                self.assertEqual(checks, expected)
 
     def test_missing_source_question_is_rejected(self):
         data = copy.deepcopy(self.content)
