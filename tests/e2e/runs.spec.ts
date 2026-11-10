@@ -4,7 +4,7 @@ import type { RunRecord } from "../../src/lib/runs/types";
 import { summarizeSamples } from "../../src/lib/measurement/statistics";
 
 async function run(page: Page): Promise<RunRecord> {
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+  await page.getByTestId("run-experiment").click();
   await expect(page.getByTestId("run-state")).toHaveText("측정 완료", { timeout: 15000 });
   await expect(page.getByTestId("save-state")).toContainText("저장했습니다");
   return JSON.parse(await page.getByTestId("run-record").textContent() || "null");
@@ -57,7 +57,7 @@ test("결과 통계→저장→새로고침→상세→비교→내보내기→�
 test("저장소 실패 시 현재 결과를 보존하고 JSON을 다운로드한다", async ({ page }) => {
   await page.addInitScript(() => { indexedDB.open = () => { throw new DOMException("Simulated quota exceeded", "QuotaExceededError"); }; });
   await prepare(page);
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+  await page.getByTestId("run-experiment").click();
   await expect(page.getByTestId("run-state")).toHaveText("측정 완료");
   await expect(page.getByTestId("save-state")).toContainText("현재 결과는 유지됩니다");
   const download = page.waitForEvent("download");

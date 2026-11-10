@@ -51,7 +51,7 @@ try {
     await page.getByLabel('DevTools 상태', { exact: true }).selectOption('closed');
     await page.getByLabel('캐시 조건', { exact: true }).fill(`new context per scale; bundles loaded before measure; Worker asset cache may warm after warmup; tracing ${traced ? 'enabled' : 'disabled'}`);
     if (traced) await session.send('Tracing.start', { categories: 'toplevel,devtools.timeline,blink.user_timing', transferMode: 'ReturnAsStream' });
-    await page.getByRole('button', { name: '네 조건 비교 실행' }).click();
+    await page.getByTestId('run-experiment').click();
     await page.waitForFunction(() => document.querySelector('[data-testid="run-record"]') !== null, null, { timeout: 180000, polling: 1000 });
     const record = JSON.parse(await page.getByTestId('run-record').textContent());
     await save(`${count}.json`, record);
