@@ -1,0 +1,10 @@
+[
+  { "id": "javascript", "title": "JavaScript", "description": "값·함수·비동기 실행을 연결해 코드가 언제 어떻게 동작하는지 이해합니다." },
+  { "id": "html-css", "title": "HTML · CSS", "description": "문서의 의미와 스타일 계산, 레이아웃과 접근성을 함께 설계합니다." },
+  { "id": "react", "title": "React", "description": "상태·렌더링·Effect·컴포넌트 식별을 구분하고 UI의 데이터 흐름을 설계합니다." },
+  { "id": "typescript", "title": "TypeScript", "description": "타입으로 표현할 수 있는 계약과 런타임에서 직접 검증할 경계를 구분합니다." },
+  { "id": "network", "title": "네트워크", "description": "HTTP와 전송 계층의 역할을 나누고 요청·응답·실패를 해석합니다." },
+  { "id": "frontend-engineering", "title": "프론트엔드 설계", "description": "브라우저·인증·저장소·테스트·성능을 실제 제품의 선택으로 연결합니다." },
+  { "id": "operating-systems", "title": "운영체제", "description": "실행 단위·동시성·메모리와 자원 경합을 이해합니다." },
+  { "id": "algorithms", "title": "알고리즘 · 자료구조", "description": "데이터의 크기와 작업 패턴에 맞는 시간·공간 비용을 판단합니다." }
+]
