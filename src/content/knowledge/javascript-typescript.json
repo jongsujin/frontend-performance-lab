@@ -1,0 +1,1568 @@
+{
+  "questions": [
+    {
+      "id": "q-001",
+      "sourceNumber": 1,
+      "categoryId": "javascript",
+      "title": "JavaScript는 어떤 실행·타입 특성을 가진 언어인가?",
+      "kind": "concept",
+      "answer": "JavaScript는 ECMAScript를 기반으로 하며 함수와 객체를 일급 값으로 다루는 동적 타입 언어다. 프로토타입 기반 객체 모델을 제공하고 명령형·함수형 등 여러 스타일로 작성할 수 있다. 브라우저의 DOM이나 타이머는 언어 자체가 아니라 호스트가 제공하는 API이며, 각 에이전트의 실행과 Worker의 병행 실행도 구분해야 한다.",
+      "reasoning": [
+        "값의 타입은 실행 중 정해지고 같은 변수에 다른 타입의 값을 할당할 수 있다.",
+        "브라우저와 Node는 같은 언어를 사용해도 제공하는 호스트 API가 다르다."
+      ],
+      "pitfall": "인터프리터만 쓰는 언어라고 단정하지 않는다. JIT 등 구현 전략은 엔진마다 다르다.",
+      "conceptIds": [
+        "js-values"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+      ]
+    },
+    {
+      "id": "q-002",
+      "sourceNumber": 2,
+      "categoryId": "javascript",
+      "title": "변수 선언·초기화·할당은 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "선언은 이름의 바인딩을 도입하고 초기화는 그 바인딩에 첫 값을 정하며 할당은 값을 지정하는 연산이다. let x;는 선언이 실행되면 undefined로 초기화되고 x = 3은 이후 할당이다. const x = 3은 선언과 초기화를 함께 하며 재할당을 금지한다. var와 let은 초기화 시점과 유효 범위가 달라 선언 앞에서 접근할 때의 결과도 다르다.",
+      "reasoning": [
+        "초기화 전 let 접근은 TDZ로 인해 ReferenceError가 발생한다.",
+        "const 객체도 바인딩만 고정되므로 내부 프로퍼티는 변경 가능하다."
+      ],
+      "pitfall": "선언되지 않은 이름과 undefined로 초기화된 변수를 혼동하지 않는다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      ]
+    },
+    {
+      "id": "q-003",
+      "sourceNumber": 3,
+      "categoryId": "javascript",
+      "title": "JavaScript의 원시 타입과 객체 타입은 어떻게 구분하는가?",
+      "kind": "concept",
+      "answer": "원시 타입은 undefined, null, boolean, number, bigint, string, symbol이다. 객체는 프로퍼티를 갖는 값이며 배열과 함수도 객체에 포함된다. 원시값 자체는 불변이고 객체는 참조를 통해 상태를 변경할 수 있다. number는 일반적인 정수와 부동소수점을 함께 표현하지만 안전한 정수 범위가 있으며 큰 정수에는 bigint를 별도로 고려한다.",
+      "reasoning": [
+        "typeof는 함수에 function을, null에 object를 반환하므로 완전한 타입 분류기가 아니다.",
+        "객체 대입 후 두 변수가 같은 객체를 가리키면 한쪽 변경이 다른 쪽에서도 보인다."
+      ],
+      "pitfall": "변수 자체가 불변이라는 뜻과 원시값이 불변이라는 뜻은 다르다.",
+      "conceptIds": [
+        "js-values"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      ]
+    },
+    {
+      "id": "q-004",
+      "sourceNumber": 4,
+      "categoryId": "javascript",
+      "title": "생성자와 new 호출은 객체를 어떻게 만드는가?",
+      "kind": "concept",
+      "answer": "생성자는 new로 호출하여 인스턴스를 만들 수 있는 함수다. 일반적인 new 호출은 새 객체를 만들고 생성자의 prototype을 상속 연결로 설정한 뒤 그 객체를 this로 본문을 실행한다. 별도의 객체를 명시적으로 반환하면 그 객체가 결과가 될 수 있다. class의 constructor는 초기화를 정의하며 클래스는 new 없이 호출할 수 없다.",
+      "reasoning": [
+        "생성자별 공통 메서드를 prototype에 두면 인스턴스가 상속해 사용한다.",
+        "화살표 함수는 생성자로 호출할 수 없으므로 모든 함수가 생성자는 아니다."
+      ],
+      "pitfall": "생성자와 객체의 내부 [[Prototype]]을 같은 것으로 설명하지 않는다.",
+      "conceptIds": [
+        "js-objects"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+      ]
+    },
+    {
+      "id": "q-005",
+      "sourceNumber": 5,
+      "categoryId": "javascript",
+      "title": "this는 어떻게 정해지며 call·apply·bind는 무엇이 다른가?",
+      "kind": "concept",
+      "answer": "일반 함수의 this는 주로 호출 방식으로 정해진다. obj.method()는 obj를 수신자로 쓰지만 메서드를 변수에 담아 호출하면 그 관계를 잃는다. call은 this와 개별 인자를, apply는 this와 배열 형태의 인자 목록을 주어 즉시 호출한다. bind는 this와 일부 인자를 고정한 새 함수를 반환한다. 화살표 함수는 바깥 this를 사용한다.",
+      "reasoning": [
+        "콜백으로 넘긴 메서드는 원래 객체에 자동으로 결합되지 않는다.",
+        "엄격 모드 일반 함수의 독립 호출 this는 undefined다."
+      ],
+      "pitfall": "화살표 함수의 this는 call·apply·bind로 교체되지 않는다.",
+      "conceptIds": [
+        "js-objects"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      ]
+    },
+    {
+      "id": "q-006",
+      "sourceNumber": 6,
+      "categoryId": "javascript",
+      "title": "콜백 함수는 무엇이며 중첩된 비동기 코드를 어떻게 정리하는가?",
+      "kind": "concept",
+      "answer": "콜백은 다른 함수나 API에 전달해 나중 또는 내부에서 호출하도록 맡기는 함수다. 배열 순회처럼 동기적으로 실행될 수도 있어 콜백 자체가 비동기를 뜻하지는 않는다. 중첩 비동기 코드는 책임별 함수 분리, Promise 연결, async/await로 의존 순서와 오류 처리를 드러낼 수 있다. 단순히 문법을 바꾸기보다 반환값과 실패 경로를 연결하는 것이 핵심이다.",
+      "reasoning": [
+        "Promise 체인에서는 다음 작업의 Promise를 반환해야 완료와 실패가 전달된다.",
+        "이벤트처럼 여러 번 발생하는 콜백과 한 번 결정되는 Promise는 수명 모델이 다르다."
+      ],
+      "pitfall": "콜백을 전부 Promise로 감싸면 항상 더 좋은 API가 되는 것은 아니다.",
+      "conceptIds": [
+        "js-promises"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-007",
+      "sourceNumber": 7,
+      "categoryId": "javascript",
+      "title": "Promise의 상태와 Promise.all의 동작은 무엇인가?",
+      "kind": "concept",
+      "answer": "Promise는 비동기 연산의 결과를 나타내며 pending에서 fulfilled 또는 rejected로 결정된다. then과 catch로 후속 처리를 연결하고 각 연결은 새 Promise를 반환한다. Promise.all은 입력을 모두 이행하면 입력 순서대로 결과 배열을 이행하고 하나라도 거부되면 결합 결과를 거부한다. 이미 시작된 나머지 작업을 자동 취소하지는 않는다.",
+      "reasoning": [
+        "완료 순서와 결과 배열 순서는 다르므로 입력 위치에 맞게 결과를 읽는다.",
+        "독립 작업은 먼저 시작한 뒤 묶어야 순차 대기를 피할 수 있다."
+      ],
+      "pitfall": "Promise.all이 함수를 받아 자동 실행하는 것이 아니다. Promise나 값을 전달한다.",
+      "conceptIds": [
+        "js-promises"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-008",
+      "sourceNumber": 8,
+      "categoryId": "javascript",
+      "title": "Promise는 콜백과 비교해 어떤 문제를 해결하는가?",
+      "kind": "concept",
+      "answer": "콜백은 실행을 다른 코드에 위임하는 일반적인 수단이고 Promise는 한 번 결정되는 결과를 표준 방식으로 조합하는 객체다. Promise는 후속 반환값과 예외를 체인으로 전달하여 깊은 중첩과 흩어진 실패 경로를 줄인다. 다만 이벤트 스트림처럼 여러 번 호출하는 API에는 단일 Promise가 맞지 않을 수 있고 Promise도 내부적으로 콜백을 등록해 동작한다.",
+      "reasoning": [
+        "then에서 반환한 값이나 Promise가 다음 단계의 결과를 정한다.",
+        "콜백이 여러 번 호출되는 계약과 Promise의 일회 결정 계약을 구분해야 한다."
+      ],
+      "pitfall": "Promise를 쓰면 콜백이 없어지거나 모든 작업이 병렬화된다는 설명은 틀리다.",
+      "conceptIds": [
+        "js-promises"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-009",
+      "sourceNumber": 9,
+      "categoryId": "javascript",
+      "title": "async/await는 어떻게 사용하고 오류를 처리하는가?",
+      "kind": "concept",
+      "answer": "async 함수는 반환값을 이행값으로 하는 Promise를 반환하며 본문에서 던진 예외는 거부로 전달된다. await는 Promise나 thenable의 결과가 준비된 뒤 해당 함수의 나머지를 이어서 실행하게 한다. try/catch로 await한 작업의 거부를 다루고 finally에서 정리할 수 있다. await는 현재 함수의 진행을 나눌 뿐 메인 스레드 전체를 대기시키지 않는다.",
+      "reasoning": [
+        "동기 값도 await할 수 있지만 이후 실행은 비동기적으로 이어진다.",
+        "독립 작업을 차례로 await하면 불필요한 순차 시작이 될 수 있다."
+      ],
+      "pitfall": "await 없이 시작한 별도 Promise의 실패를 바깥 try/catch가 자동 포착하지 않는다.",
+      "conceptIds": [
+        "js-promises"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-010",
+      "sourceNumber": 10,
+      "categoryId": "javascript",
+      "title": "Promise와 async/await는 어떤 관계인가?",
+      "kind": "concept",
+      "answer": "Promise는 결과의 상태와 조합을 표현하는 객체이고 async/await는 그 Promise를 사용하는 제어 흐름 문법이다. async 함수는 Promise를 반환하므로 둘은 대체 기술이 아니다. 순서 의존 작업에는 await가 읽기 쉽고 여러 독립 결과를 묶는 데에는 Promise.all 같은 조합 API를 함께 쓴다. 어느 문법이든 CPU 작업이 자동으로 다른 스레드로 옮겨가지는 않는다.",
+      "reasoning": [
+        "await의 거부는 해당 위치에서 던진 것처럼 try/catch로 처리한다.",
+        "then 방식도 반환을 연결하면 같은 의존 흐름을 표현할 수 있다."
+      ],
+      "pitfall": "async를 붙이면 함수 본문 전체가 나중에 시작한다고 생각하지 않는다.",
+      "conceptIds": [
+        "js-promises"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-011",
+      "sourceNumber": 11,
+      "categoryId": "javascript",
+      "title": "AJAX는 무엇이며 Fetch로 구현할 때 무엇을 확인하는가?",
+      "kind": "concept",
+      "answer": "AJAX는 페이지 전체를 새로 탐색하지 않고 서버와 비동기적으로 데이터를 교환하여 일부 UI를 갱신하는 기법이다. XML에 한정되지 않으며 JSON도 흔히 쓴다. Fetch를 사용할 때는 네트워크 오류, HTTP 오류 상태, 본문 해석 실패를 구분하고 response.ok를 검사한다. 요청 취소와 오래된 응답이 최신 화면을 덮는 경쟁 상태도 처리한다.",
+      "reasoning": [
+        "fetch는 404나 500 응답에서 보통 거부되지 않으므로 상태 검사가 필요하다.",
+        "응답 헤더를 받은 뒤에도 json() 본문 해석은 추가 비동기 단계다."
+      ],
+      "pitfall": "AJAX를 특정 라이브러리나 XMLHttpRequest라는 API 자체와 동일시하지 않는다.",
+      "conceptIds": [
+        "js-network"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      ]
+    },
+    {
+      "id": "q-012",
+      "sourceNumber": 12,
+      "categoryId": "javascript",
+      "title": "var·let·const와 TDZ는 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "var는 함수 또는 전역 범위의 바인딩이며 선언 처리 때 undefined로 초기화된다. let과 const는 블록 범위로, 범위 진입부터 선언의 초기화 전까지 TDZ에 있어 접근하면 ReferenceError가 발생한다. let은 재할당 가능하고 const는 선언 시 초기값이 필요하며 재할당할 수 없다. const가 참조하는 객체의 내부 변경까지 막는 것은 아니다.",
+      "reasoning": [
+        "반복문의 let은 반복별 바인딩을 만들어 비동기 콜백에서 차이를 보인다.",
+        "같은 범위의 var 재선언 허용과 let/const 중복 선언 오류를 구분한다."
+      ],
+      "pitfall": "let과 const는 호이스팅이 전혀 없다고 설명하기보다 초기화 전 접근이 금지된다고 설명한다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      ]
+    },
+    {
+      "id": "q-013",
+      "sourceNumber": 13,
+      "categoryId": "javascript",
+      "title": "함수 선언과 함수 표현식은 사용 시점이 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "함수 선언은 선언으로 이름을 도입하며 일반적인 함수 본문에서 그 선언 앞에서도 호출할 수 있다. 함수 표현식은 함수 값을 생성하는 표현식이므로 대입 대상 변수가 초기화되고 값이 할당된 뒤 호출할 수 있다. const f = function() {}와 const f = () => {}는 모두 표현식을 이용하지만 화살표 함수는 this와 생성자 동작이 일반 함수와 다르다.",
+      "reasoning": [
+        "var에 함수 표현식을 할당하면 선언 전 값은 undefined이므로 호출은 TypeError가 된다.",
+        "let/const 표현식 변수는 초기화 전 접근 시 TDZ로 ReferenceError가 된다."
+      ],
+      "pitfall": "블록 안 함수 선언의 비엄격 스크립트 레거시 동작을 모든 환경에 일반화하지 않는다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      ]
+    },
+    {
+      "id": "q-014",
+      "sourceNumber": 14,
+      "categoryId": "javascript",
+      "title": "이벤트 캡처·버블링과 이벤트 위임은 어떻게 연결되는가?",
+      "kind": "concept",
+      "answer": "DOM 이벤트는 조상에서 타깃으로 내려가는 캡처, 타깃 처리, 가능한 경우 조상으로 올라가는 버블 단계를 거친다. 이벤트 위임은 공통 조상에 리스너를 두고 target에서 실제 컨트롤을 판별하는 방식이다. 동적으로 추가된 자식에도 적용하기 쉽지만 모든 이벤트가 버블링하지는 않는다. currentTarget은 현재 리스너가 등록된 요소라는 점도 구분한다.",
+      "reasoning": [
+        "버튼 내부 아이콘 클릭은 closest로 버튼을 찾아 컨테이너 소속을 확인한다.",
+        "preventDefault는 기본 동작 취소이고 stopPropagation은 전파 중단이다."
+      ],
+      "pitfall": "Shadow DOM에서는 target 재지정과 composed 경계 때문에 단순 부모 순회만으로 설명되지 않을 수 있다.",
+      "conceptIds": [
+        "js-events"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+      ]
+    },
+    {
+      "id": "q-015",
+      "sourceNumber": 15,
+      "categoryId": "javascript",
+      "title": "호이스팅은 무엇이며 선언마다 결과가 다른 이유는?",
+      "kind": "concept",
+      "answer": "호이스팅은 실행 전 선언을 처리하는 효과를 설명하는 용어이며 코드가 실제로 위로 이동한다는 뜻은 아니다. 함수 선언은 호출 가능한 함수로 준비되고 var는 undefined로 초기화된다. let·const·class도 해당 범위의 바인딩이 잡히지만 초기화 전에는 TDZ가 적용된다. 따라서 선언 전에 접근했을 때 성공, undefined, ReferenceError가 선언 종류에 따라 달라진다.",
+      "reasoning": [
+        "변수 바인딩을 준비하는 단계와 대입 표현식을 실행하는 단계를 구분한다.",
+        "같은 이름의 바깥 변수가 있어도 안쪽 let의 TDZ가 그 이름을 가린다."
+      ],
+      "pitfall": "호이스팅이 할당문이나 함수 표현식 실행까지 미리 수행하는 것은 아니다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      ]
+    },
+    {
+      "id": "q-016",
+      "sourceNumber": 16,
+      "categoryId": "javascript",
+      "title": "렉시컬 스코프와 스코프 체인은 이름을 어떻게 찾는가?",
+      "kind": "concept",
+      "answer": "스코프는 이름을 사용할 수 있는 범위이며 JavaScript의 이름 탐색은 주로 소스에 함수를 정의한 위치를 따른다. 현재 렉시컬 환경에 이름이 없으면 연결된 바깥 환경으로 이동하며 이를 스코프 체인으로 설명한다. 함수 호출 위치가 바깥 변수의 의미를 바꾸지는 않는다. let/const의 블록 범위와 var의 함수 범위를 함께 고려해야 한다.",
+      "reasoning": [
+        "안쪽 동일 이름은 바깥 이름을 가리므로 변경 대상도 달라진다.",
+        "반환한 함수도 정의 시 환경을 유지해 클로저를 만든다."
+      ],
+      "pitfall": "스코프 체인을 객체 프로토타입 체인과 혼동하지 않는다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      ]
+    },
+    {
+      "id": "q-017",
+      "sourceNumber": 17,
+      "categoryId": "javascript",
+      "title": "클로저는 무엇이며 어떤 상태를 유지하는가?",
+      "kind": "concept",
+      "answer": "클로저는 함수와 그 함수가 만들어진 렉시컬 환경에 대한 접근의 결합이다. 바깥 함수의 호출이 끝나도 반환된 함수가 필요한 바인딩을 읽거나 갱신할 수 있다. 이를 이용해 카운터나 비공개 상태를 만들 수 있으며 일반적으로 생성 시 값의 복사본이 아니라 바인딩을 참조한다. 불필요한 큰 객체를 오래 붙잡으면 메모리 보유 원인이 될 수도 있다.",
+      "reasoning": [
+        "같은 환경을 공유하는 함수는 상태 변경을 서로 관찰한다.",
+        "바깥 함수를 새로 호출하면 독립된 환경을 만들 수 있다."
+      ],
+      "pitfall": "클로저 자체를 메모리 누수로 단정하지 않고 실제 도달 가능한 참조 수명을 확인한다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+      ]
+    },
+    {
+      "id": "q-018",
+      "sourceNumber": 18,
+      "categoryId": "javascript",
+      "title": "실행 컨텍스트와 렉시컬 환경은 무엇을 설명하는가?",
+      "kind": "concept",
+      "answer": "실행 컨텍스트는 현재 실행 중인 코드와 실행에 필요한 상태를 명세 수준에서 설명하는 장치다. 함수 호출과 복귀는 실행 컨텍스트의 스택으로 이해할 수 있다. 렉시컬 환경은 식별자 바인딩을 저장하는 환경 레코드와 바깥 환경 연결로 이름 탐색을 설명한다. 이 모델은 엔진의 물리적인 메모리 배치를 그대로 묘사하는 설계도가 아니다.",
+      "reasoning": [
+        "스택은 어떤 호출이 실행 중이고 어디로 복귀하는지를 설명한다.",
+        "환경 연결은 호출 위치가 아닌 정의 위치의 이름 접근을 설명한다."
+      ],
+      "pitfall": "실행 컨텍스트와 OS 스레드 문맥 전환을 같은 개념으로 설명하지 않는다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      ]
+    },
+    {
+      "id": "q-019",
+      "sourceNumber": 19,
+      "categoryId": "javascript",
+      "title": "암묵적·명시적 형변환에서 무엇을 주의해야 하는가?",
+      "kind": "concept",
+      "answer": "명시적 변환은 Number, String, Boolean 등으로 의도를 드러내는 방식이고 암묵적 변환은 연산자의 규칙에 따라 일어난다. +는 문자열 연결을 할 수 있지만 다른 산술 연산은 숫자 변환을 시도하는 등 규칙이 같지 않다. 입력값은 변환 후 NaN·범위까지 검사하고 비교에는 보통 ===를 사용한다. nullish 처리와 truthy/falsy 처리도 서로 다른 요구다.",
+      "reasoning": [
+        "빈 문자열과 공백은 Number 변환 시 0이 될 수 있어 입력 누락 검사가 별도 필요하다.",
+        "|| 기본값은 0과 빈 문자열도 대체하지만 ??는 null과 undefined만 대체한다."
+      ],
+      "pitfall": "Boolean(\"false\")는 문자열이 비어 있지 않으므로 true다.",
+      "conceptIds": [
+        "js-values"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      ]
+    },
+    {
+      "id": "q-020",
+      "sourceNumber": 20,
+      "categoryId": "javascript",
+      "title": "JavaScript가 동적 타입 언어라는 것은 무엇을 뜻하는가?",
+      "kind": "concept",
+      "answer": "동적 타입이라는 것은 값의 타입이 실행 중에 결정되고 변수 바인딩에 고정된 타입 제약을 두지 않는다는 뜻이다. let value = 1 뒤 value = \"one\"이 가능하지만 각 연산에는 타입별 규칙이 존재한다. TypeScript는 실행 전에 정적 검사를 추가하되 일반적인 타입 표기는 출력 시 제거된다. 따라서 정적 검사 도입과 런타임 검증 필요성은 별개다.",
+      "reasoning": [
+        "동적 타입은 실행 시 값의 종류를 확인하며 연산한다는 의미다.",
+        "문자열·숫자 결합의 암묵적 변환은 동적 타입과 구분해 설명한다."
+      ],
+      "pitfall": "동적 타입이라서 어떤 연산도 오류 없이 가능하다는 뜻은 아니다.",
+      "conceptIds": [
+        "js-values"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      ]
+    },
+    {
+      "id": "q-021",
+      "sourceNumber": 21,
+      "categoryId": "javascript",
+      "title": "프로토타입 체인은 프로퍼티를 어떻게 찾는가?",
+      "kind": "concept",
+      "answer": "객체의 own 프로퍼티에서 이름을 찾지 못하면 내부 [[Prototype]]이 가리키는 객체로 탐색을 이어 간다. 연결이 null에 도달할 때까지 이름을 찾는 구조가 프로토타입 체인이다. class의 인스턴스 메서드도 대체로 클래스의 prototype에서 상속된다. 생성자 함수의 prototype 프로퍼티와 각 객체의 내부 프로토타입 연결은 구분해야 한다.",
+      "reasoning": [
+        "own 프로퍼티가 같은 이름의 상속 프로퍼티를 가릴 수 있다.",
+        "Object.hasOwn으로 자기 프로퍼티인지 판별하면 상속된 값과 구분할 수 있다."
+      ],
+      "pitfall": "프로토타입 상속을 인스턴스마다 메서드 본문을 복사하는 것으로 설명하지 않는다.",
+      "conceptIds": [
+        "js-objects"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+      ]
+    },
+    {
+      "id": "q-022",
+      "sourceNumber": 22,
+      "categoryId": "javascript",
+      "title": "얕은 복사와 깊은 복사는 어떤 참조를 공유하는가?",
+      "kind": "concept",
+      "answer": "얕은 복사는 최상위 객체를 새로 만들지만 중첩 객체의 참조는 공유한다. 배열·객체 spread와 Object.assign이 대표적이다. 깊은 복사는 중첩 구조까지 독립시키려는 방식이지만 지원할 값과 의미를 먼저 정해야 한다. structuredClone은 지원되는 값과 순환 구조를 복사하지만 함수를 복사하지 못하며 JSON 직렬화는 날짜 등 의미 손실이 있어 범용 대안이 아니다.",
+      "reasoning": [
+        "얕은 복사 후 중첩 프로퍼티를 바꾸면 원본에서도 변경이 보일 수 있다.",
+        "모든 구조를 복사하기보다 실제 변경 경로만 새로 만드는 것이 유용할 때가 많다."
+      ],
+      "pitfall": "깊은 복사가 모든 상황에서 정확하고 빠른 해결책이라고 단정하지 않는다.",
+      "conceptIds": [
+        "js-collections"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+      ]
+    },
+    {
+      "id": "q-023",
+      "sourceNumber": 23,
+      "categoryId": "javascript",
+      "title": "객체 상태의 불변성을 어떻게 유지하는가?",
+      "kind": "concept",
+      "answer": "불변 갱신은 기존 값을 직접 바꾸지 않고 변경된 상태를 새 값으로 표현하는 방식이다. 객체는 변경하는 경로마다 새 객체를 만들고 배열은 map·filter·비변이 메서드 등으로 새 배열을 만든다. const는 재할당만 막고 Object.freeze도 기본적으로 얕게 적용된다. 런타임 보호, 타입 수준 readonly, 개발 규칙은 보장 범위가 달라 함께 구분한다.",
+      "reasoning": [
+        "참조 동일성 비교로 변경을 관찰하려면 변경한 경로의 참조가 달라져야 한다.",
+        "변하지 않은 하위 값은 구조적으로 공유해 복사 비용을 줄일 수 있다."
+      ],
+      "pitfall": "새 배열을 만들었어도 그 안의 객체를 직접 변경하면 기존 상태에 영향을 준다.",
+      "conceptIds": [
+        "js-collections"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+      ]
+    },
+    {
+      "id": "q-024",
+      "sourceNumber": 24,
+      "categoryId": "javascript",
+      "title": "Blocking과 Non-blocking은 동기·비동기와 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "Blocking은 작업이 끝나기를 기다리는 동안 호출 흐름이 다른 일을 진행하지 못하는 성격이고 non-blocking은 대기 중에도 진행을 허용하는 성격이다. 동기·비동기는 결과 전달과 후속 실행의 순서에 초점을 둔다. 브라우저 fetch는 완료를 나중에 알리지만 그 콜백에서 긴 계산을 수행하면 메인 스레드를 점유하여 UI를 막을 수 있다.",
+      "reasoning": [
+        "I/O 완료를 기다리는 시간과 콜백의 CPU 실행 시간을 분리해 본다.",
+        "async 함수도 첫 await 전의 긴 동기 계산으로 호출자를 막을 수 있다."
+      ],
+      "pitfall": "비동기 API라는 이유만으로 응답성이 항상 좋다고 단정하지 않는다.",
+      "conceptIds": [
+        "js-event-loop"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+      ]
+    },
+    {
+      "id": "q-025",
+      "sourceNumber": 25,
+      "categoryId": "javascript",
+      "title": "동기와 비동기 실행은 결과 처리 순서가 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "동기는 호출이 완료된 뒤 다음 실행으로 진행하는 흐름이고 비동기는 완료를 나중에 통지하거나 결과 객체를 통해 후속 실행을 연결하는 흐름이다. 비동기 함수 호출 후 호출자는 다음 코드를 진행할 수 있다. 브라우저는 호스트 API의 완료를 스케줄하지만 JavaScript 콜백은 해당 에이전트에서 순차 실행한다. 비동기와 CPU 병렬 실행은 별도 개념이다.",
+      "reasoning": [
+        "Promise 반응은 현재 실행 스택이 끝난 뒤 마이크로태스크로 실행된다.",
+        "의존 작업은 완료 뒤 연결하고 독립 작업은 먼저 시작해 묶을 수 있다."
+      ],
+      "pitfall": "실행 순서를 코드 줄 순서만 보고 판단하지 않는다.",
+      "conceptIds": [
+        "js-event-loop"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-026",
+      "sourceNumber": 26,
+      "categoryId": "javascript",
+      "title": "ES2015에서 도입된 주요 기능과 이후 기능을 어떻게 구분하는가?",
+      "kind": "concept",
+      "answer": "ES2015에는 let/const, 화살표 함수, 클래스, 모듈, 템플릿 리터럴, 구조 분해, 기본·rest 매개변수, 함수·배열 spread, Promise, Map/Set, Symbol, 제너레이터 등이 도입됐다. 이들은 범위·재사용·비동기 결과 조합과 순회 표현을 개선한다. 객체 rest/spread는 ES2018이고 async/await는 ES2017이며 이후 추가된 문법을 전부 ES6로 부르지 않는다. 사용 가능 여부는 대상 런타임과 빌드 설정을 확인한다.",
+      "reasoning": [
+        "새 문법 변환과 새 내장 API의 polyfill은 다른 지원 작업이다.",
+        "클래스 도입 후에도 객체 모델은 프로토타입 기반이다."
+      ],
+      "pitfall": "ES6를 현재 JavaScript 전체 기능을 의미하는 이름으로 쓰지 않는다.",
+      "conceptIds": [
+        "js-iteration"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+      ]
+    },
+    {
+      "id": "q-027",
+      "sourceNumber": 27,
+      "categoryId": "javascript",
+      "title": "undefined·null·미선언 식별자는 무엇이 다른가?",
+      "kind": "concept",
+      "answer": "undefined는 값의 한 종류로 인자 미제공, 프로퍼티 부재, 반환값 생략 등에 나타난다. null은 값이 의도적으로 없다는 계약에 흔히 쓰는 별도 원시값이다. 미선언 식별자는 접근할 바인딩 자체가 없는 상태이며 일반 접근은 ReferenceError다. typeof 미선언이름은 예외적으로 \"undefined\"를 반환할 수 있지만 TDZ에 있는 이름의 typeof는 오류다.",
+      "reasoning": [
+        "obj.missing이 undefined인 것과 missing이라는 식별자를 직접 읽는 것은 다르다.",
+        "null == undefined는 true지만 === 비교는 false다."
+      ],
+      "pitfall": "undeclared는 JavaScript의 아홉 번째 타입 같은 별도 데이터 타입이 아니다.",
+      "conceptIds": [
+        "js-values"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+      ]
+    },
+    {
+      "id": "q-028",
+      "sourceNumber": 28,
+      "categoryId": "javascript",
+      "title": "이벤트 루프·마이크로태스크·Worker·requestAnimationFrame은 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "브라우저는 태스크를 실행하고 체크포인트에서 Promise 반응과 queueMicrotask 등을 처리한다. 타이머나 이벤트는 관련 태스크로 스케줄되며 requestAnimationFrame은 렌더링 기회에 맞춰 실행된다. 마이크로태스크는 별도 스레드가 아니어서 긴 계산이나 무한 연결이 UI를 지연시킨다. CPU 병행 처리가 필요하면 DOM 접근이 제한된 별도 Worker와 메시지 비용을 검토한다.",
+      "reasoning": [
+        "Promise 작업은 현재 동기 코드 뒤에 실행되지만 렌더링 양보를 보장하지 않는다.",
+        "Worker의 계산 시간과 생성·전달을 포함한 전체 완료 시간을 구분한다."
+      ],
+      "pitfall": "브라우저의 모든 큐와 렌더링을 단일 FIFO 큐로 그리지 않는다.",
+      "conceptIds": [
+        "js-event-loop"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-029",
+      "sourceNumber": 29,
+      "categoryId": "javascript",
+      "title": "비동기 흐름을 순서대로 읽히게 작성하려면 어떻게 하는가?",
+      "kind": "concept",
+      "answer": "async 함수 안에서 await를 사용하면 이전 결과를 받은 뒤 다음 단계로 이어지는 형태로 작성할 수 있다. 이는 비동기 작업을 메인 스레드에서 동기 대기시키는 변환이 아니라 이후 코드를 Promise 결과에 연결하는 방식이다. 의존 요청은 순차로 await하고 독립 요청은 먼저 시작한 뒤 Promise.all로 묶는다. 실패와 정리 경로는 try/catch/finally로 명시한다.",
+      "reasoning": [
+        "사용자 응답을 막는 busy waiting으로 비동기를 동기화하면 완료 콜백도 실행되지 못할 수 있다.",
+        "await는 주변 함수의 반환 계약을 Promise로 유지한다."
+      ],
+      "pitfall": "동기처럼 읽히는 문법과 실제 동기 실행을 구분한다.",
+      "conceptIds": [
+        "js-promises"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+      ]
+    },
+    {
+      "id": "q-030",
+      "sourceNumber": 30,
+      "categoryId": "javascript",
+      "title": "map·forEach·reduce는 어떤 의도로 선택하는가?",
+      "kind": "concept",
+      "answer": "map은 각 요소를 변환한 결과의 새 배열이 필요할 때, forEach는 순회 중 부수 효과가 목적일 때, reduce는 여러 요소를 하나의 누적 결과로 합칠 때 사용한다. reduce에는 빈 배열에서도 의미가 정의되도록 초기값을 지정하는 편이 안전하다. 세 메서드 모두 콜백에서 객체를 직접 변경할 수 있어 원본 불변성을 자동 보장하지 않는다.",
+      "reasoning": [
+        "map의 결과를 쓰지 않으면 forEach나 명시적 반복이 의도를 더 잘 드러낼 수 있다.",
+        "forEach는 async 콜백이 반환한 Promise를 기다려 주지 않는다."
+      ],
+      "pitfall": "일반 배열의 구멍과 값이 undefined인 요소는 순회에서 다르게 취급될 수 있다.",
+      "conceptIds": [
+        "js-collections"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+      ]
+    },
+    {
+      "id": "q-031",
+      "sourceNumber": 31,
+      "categoryId": "javascript",
+      "title": "가비지 컬렉션과 메모리 누수는 어떻게 설명하는가?",
+      "kind": "concept",
+      "answer": "JavaScript는 할당과 가비지 컬렉션을 자동으로 수행하지만 불필요한 참조 수명까지 자동 판단하지는 못한다. 일반적인 엔진은 도달 불가능한 객체를 수집 대상으로 삼는다. 전역 캐시, 타이머, 이벤트 리스너, 클로저가 더 이상 필요 없는 데이터를 붙잡으면 누수가 생길 수 있다. 종료 시 자원을 정리하고 힙 스냅샷의 보유 경로로 원인을 확인한다.",
+      "reasoning": [
+        "순환 참조라도 외부에서 도달할 수 없으면 수집 가능하다.",
+        "GC 시점과 메모리 반환 시점은 애플리케이션이 정확하게 예측할 수 없다."
+      ],
+      "pitfall": "메모리가 한 번 증가한 것만으로 누수라고 단정하지 않는다.",
+      "conceptIds": [
+        "js-memory"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+      ]
+    },
+    {
+      "id": "q-032",
+      "sourceNumber": 32,
+      "categoryId": "javascript",
+      "title": "JavaScript 클래스는 어떤 기능을 제공하는가?",
+      "kind": "concept",
+      "answer": "class는 생성자, 인스턴스·정적 메서드, 필드, 상속을 표현하는 문법이며 프로토타입 기반 객체 모델 위에서 동작한다. 인스턴스 메서드는 보통 prototype에 위치하고 인스턴스 필드는 각 객체에 만들어진다. 클래스는 new로 생성하며 본문은 엄격 모드다. #필드는 런타임 private 접근을 제공하므로 일반 프로퍼티와 접근 규칙이 다르다.",
+      "reasoning": [
+        "extends와 super는 상속 관계와 부모 생성·메서드 접근을 표현한다.",
+        "메서드를 콜백으로 전달해도 this가 자동 고정되지는 않는다."
+      ],
+      "pitfall": "단순 문법 설탕이라는 표현만으로 클래스의 초기화와 접근 규칙을 생략하지 않는다.",
+      "conceptIds": [
+        "js-objects"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+      ]
+    },
+    {
+      "id": "q-033",
+      "sourceNumber": 33,
+      "categoryId": "javascript",
+      "title": "즉시 실행 함수는 무엇이며 언제 유용한가?",
+      "kind": "concept",
+      "answer": "IIFE는 함수 표현식을 만든 직후 호출하는 패턴이다. 별도 함수 범위 안에 임시 변수와 초기화 로직을 감추고 결과만 노출할 수 있다. 예를 들어 (() => { const value = 1; return value; })()는 계산 결과를 즉시 반환한다. 현대 코드에서는 let/const 블록 범위와 모듈이 많은 용도를 대체하지만 한 번 실행할 초기화와 비공개 상태를 묶는 경우 여전히 사용할 수 있다.",
+      "reasoning": [
+        "함수 선언문으로 해석되지 않도록 괄호 등 표현식 문맥을 사용한다.",
+        "async IIFE는 Promise를 반환하므로 거부 처리도 필요하다."
+      ],
+      "pitfall": "IIFE 호출 자체가 비동기 실행이나 전역 오류 격리를 제공하지는 않는다.",
+      "conceptIds": [
+        "js-scope"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      ]
+    },
+    {
+      "id": "q-034",
+      "sourceNumber": 34,
+      "categoryId": "javascript",
+      "title": "엄격 모드는 어떤 오류를 더 일찍 드러내는가?",
+      "kind": "concept",
+      "answer": "엄격 모드는 일부 묵인되던 실수를 오류로 만들고 언어의 일부 동작을 엄격하게 적용한다. 일반 스크립트나 함수의 처음에 \"use strict\"를 둘 수 있으며 모듈과 클래스 본문에는 자동 적용된다. 미선언 이름 대입이나 일부 읽기 전용 프로퍼티 대입이 오류가 되고 일반 함수의 독립 호출 this는 전역 객체 대신 undefined다. 문법 오류와 런타임 오류의 범위도 구분한다.",
+      "reasoning": [
+        "실수로 전역 변수를 만드는 대입을 발견하는 데 도움이 된다.",
+        "함수 호출 방식은 유지되므로 obj.method()의 this는 여전히 obj다."
+      ],
+      "pitfall": "엄격 모드를 보안 샌드박스나 모든 오류를 막는 장치로 설명하지 않는다.",
+      "conceptIds": [
+        "js-objects"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+      ]
+    },
+    {
+      "id": "q-035",
+      "sourceNumber": 35,
+      "categoryId": "javascript",
+      "title": "호출 스택과 힙은 각각 무엇을 설명하는가?",
+      "kind": "concept",
+      "answer": "호출 스택은 함수 호출과 복귀의 LIFO 순서를 나타내며 실행 중인 프레임을 관리한다. 힙은 동적으로 살아 있는 객체의 저장 공간을 설명하는 모델이다. 깊은 재귀는 호출 스택 한도에 도달할 수 있고, 오래 남는 객체 참조는 메모리 보유를 늘릴 수 있다. 실제 엔진은 최적화하므로 원시값은 항상 스택, 객체는 항상 힙이라는 물리 배치 규칙을 언어 보장처럼 설명하지 않는다.",
+      "reasoning": [
+        "함수가 반환되어도 클로저가 사용하는 환경은 계속 살아 있을 수 있다.",
+        "호출 스택이 비워져야 일반적인 후속 Promise 콜백이 실행된다."
+      ],
+      "pitfall": "힙 메모리와 우선순위 큐를 구현하는 힙 자료구조는 다른 맥락이다.",
+      "conceptIds": [
+        "js-memory"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+      ]
+    },
+    {
+      "id": "q-036",
+      "sourceNumber": 36,
+      "categoryId": "javascript",
+      "title": "Rest와 Spread는 같은 점 세 개 문법을 어떻게 다르게 쓰는가?",
+      "kind": "concept",
+      "answer": "rest는 여러 남은 값을 하나로 모으고 spread는 값을 개별 항목으로 펼친다. 함수의 ...args는 인자를 배열로 모으며 f(...items)는 iterable의 값을 인자로 펼친다. 배열 spread도 iterable을 소비하지만 객체 spread는 열거 가능한 own 프로퍼티를 새 객체에 옮긴다. 중첩 객체는 공유하므로 spread만으로 깊은 복사가 되지는 않는다.",
+      "reasoning": [
+        "구조 분해의 rest는 선택한 항목을 제외한 나머지를 모은다.",
+        "함수 rest 매개변수는 마지막 위치에 있어야 한다."
+      ],
+      "pitfall": "객체 spread가 객체를 iterable로 바꾸는 것은 아니다.",
+      "conceptIds": [
+        "js-collections"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+      ]
+    },
+    {
+      "id": "q-037",
+      "sourceNumber": 37,
+      "categoryId": "javascript",
+      "title": "제너레이터는 실행을 어떻게 중단하고 재개하는가?",
+      "kind": "concept",
+      "answer": "function*으로 정의한 제너레이터 함수는 호출 시 iterator이자 iterable인 제너레이터 객체를 반환한다. next를 호출할 때 본문이 다음 yield 또는 종료까지 실행되고 상태를 보존한다. 이를 이용해 필요한 만큼만 값을 생산하거나 순회 절차를 표현할 수 있다. 동기 제너레이터는 자동 비동기 작업이나 별도 스레드를 제공하지 않으며 async generator와 구분한다.",
+      "reasoning": [
+        "yield는 값과 중단 지점을 제공하고 next 결과에는 done이 포함된다.",
+        "동일 iterator를 이미 소비했다면 다음 순회는 남은 값부터 시작한다."
+      ],
+      "pitfall": "제너레이터 함수를 호출한 순간 본문이 끝까지 실행되는 것은 아니다.",
+      "conceptIds": [
+        "js-iteration"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+      ]
+    },
+    {
+      "id": "q-038",
+      "sourceNumber": 38,
+      "categoryId": "javascript",
+      "title": "Iterable과 Iterator 프로토콜은 어떻게 협력하는가?",
+      "kind": "concept",
+      "answer": "iterable은 Symbol.iterator 메서드로 iterator를 제공하며 iterator는 next 메서드로 { value, done } 결과를 반환한다. for...of, 배열 spread 등은 이 프로토콜을 통해 값을 순서대로 소비한다. 배열과 문자열은 iterable이지만 일반 객체는 자동으로 해당하지 않는다. iterator 자체가 Symbol.iterator에서 자신을 반환하면 iterable iterator로 사용할 수 있다.",
+      "reasoning": [
+        "컬렉션은 새 iterator를 제공해 반복 순회를 지원할 수 있다.",
+        "하나의 iterator는 소비 상태를 가지므로 재시작 가능 여부를 계약에 명시한다."
+      ],
+      "pitfall": "next만 있는 객체는 iterator일 수 있지만 반드시 iterable인 것은 아니다.",
+      "conceptIds": [
+        "js-iteration"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+      ]
+    },
+    {
+      "id": "q-115",
+      "sourceNumber": 115,
+      "categoryId": "typescript",
+      "title": "TypeScript를 도입하면 어떤 오류를 줄이고 무엇은 검증하지 못하는가?",
+      "kind": "concept",
+      "answer": "TypeScript는 JavaScript에 정적 타입 검사를 추가하여 잘못된 프로퍼티 접근, 인자 전달, 누락된 분기 같은 오류를 실행 전에 찾도록 돕는다. 편집기 탐색과 리팩터링도 지원하지만 일반적인 타입 표기는 출력 시 제거된다. 따라서 서버 응답이나 사용자 입력이 실제 선언과 같은지는 런타임 검증이 필요하다. any와 부정확한 단언을 늘리면 검사 효과가 줄어든다.",
+      "reasoning": [
+        "정적 계약은 여러 호출 지점에서 값의 관계를 일관되게 확인한다.",
+        "타입 검사 성공은 비즈니스 로직과 네트워크 응답의 진실성을 증명하지 않는다."
+      ],
+      "pitfall": "TypeScript가 자동으로 더 빠른 JavaScript를 만들거나 모든 런타임 오류를 제거하지는 않는다.",
+      "conceptIds": [
+        "ts-modeling"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      ]
+    },
+    {
+      "id": "q-116",
+      "sourceNumber": 116,
+      "categoryId": "typescript",
+      "title": "type 별칭과 interface는 어떤 기준으로 선택하는가?",
+      "kind": "concept",
+      "answer": "interface는 주로 객체 형태를 선언하고 extends와 선언 병합을 지원한다. type 별칭은 객체뿐 아니라 union, tuple, 원시 타입, 조건부 타입 같은 다양한 타입에 이름을 붙인다. 객체 구조와 제네릭은 양쪽 모두 표현할 수 있다. 외부 확장이 필요한 공개 계약인지, 타입 조합이 필요한 모델인지 보고 선택하며 팀의 일관성도 고려한다.",
+      "reasoning": [
+        "같은 이름 interface는 병합할 수 있지만 type 별칭은 재선언할 수 없다.",
+        "객체의 교차 타입은 충돌 멤버가 never가 되는 등 interface 확장과 오류 지점이 다를 수 있다."
+      ],
+      "pitfall": "type은 확장이 불가능하다고 단정하지 않는다. intersection으로 조합 가능하다.",
+      "conceptIds": [
+        "ts-modeling"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      ]
+    },
+    {
+      "id": "q-117",
+      "sourceNumber": 117,
+      "categoryId": "typescript",
+      "title": "제네릭과 유틸리티 타입은 어떻게 타입 관계를 보존하는가?",
+      "kind": "concept",
+      "answer": "제네릭은 타입 매개변수를 사용해 입력과 출력 사이의 관계를 보존하며 재사용 가능한 계약을 만든다. <T>(value: T): T는 호출마다 구체 타입을 유지하고 extends로 필요한 구조를 제한할 수 있다. Partial은 프로퍼티를 선택적으로, Pick은 일부 키만 선택하도록 타입을 변환한다. 이들은 타입 수준 도구이며 실제 객체를 복사하거나 필드를 제거하지 않는다.",
+      "reasoning": [
+        "any는 정보를 잃지만 제네릭은 호출 시 타입 정보를 이어 준다.",
+        "필요 없는 타입 매개변수보다 실제 두 위치 이상 관계를 표현하는 제네릭이 유용하다."
+      ],
+      "pitfall": "Partial의 변환이 중첩 객체 전체에 자동 재귀 적용되는 것은 아니다.",
+      "conceptIds": [
+        "ts-generics"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+        "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      ]
+    },
+    {
+      "id": "q-118",
+      "sourceNumber": 118,
+      "categoryId": "typescript",
+      "title": "public·protected·private와 #필드는 무엇이 다른가?",
+      "kind": "concept",
+      "answer": "public은 외부 접근이 가능하고 기본 접근성이다. protected는 클래스와 파생 클래스에서, private는 선언 클래스 안에서 접근하도록 TypeScript가 검사한다. 일반적인 private/protected 제약은 출력 시 사라지는 타입 수준 규칙이다. JavaScript의 #필드는 별도 문법으로 런타임 접근 제한을 제공한다. 따라서 실행 후에도 감춰야 하는 요구와 편집 시 API 제약을 구분한다.",
+      "reasoning": [
+        "접근 제어는 클래스 사용자에게 의도한 사용 경로를 알려 준다.",
+        "private/protected 멤버의 선언 출처는 클래스 타입 호환성에도 영향을 준다."
+      ],
+      "pitfall": "TypeScript private를 JavaScript 실행 환경의 보안 경계라고 설명하지 않는다.",
+      "conceptIds": [
+        "ts-classes"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      ]
+    },
+    {
+      "id": "q-119",
+      "sourceNumber": 119,
+      "categoryId": "typescript",
+      "title": "static 멤버는 인스턴스 멤버와 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "static 멤버는 각 인스턴스가 아니라 클래스의 생성자 객체에 속한다. Counter.create()처럼 생성 정책이나 인스턴스와 무관한 유틸리티를 표현할 수 있다. 인스턴스 멤버는 new로 만든 개별 객체에서 사용한다. static 상태는 여러 인스턴스나 요청에서 공유될 수 있으므로 사용자별 상태를 보관할 때 범위를 주의하고 단순 함수가 더 적합한지도 검토한다.",
+      "reasoning": [
+        "인스턴스 메서드는 보통 인스턴스의 this를 사용한다.",
+        "static 메서드 호출의 this는 생성자 객체를 가리킬 수 있다."
+      ],
+      "pitfall": "static 메서드가 인스턴스마다 자동으로 별도 생성된다고 생각하지 않는다.",
+      "conceptIds": [
+        "ts-classes"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+      ]
+    },
+    {
+      "id": "q-120",
+      "sourceNumber": 120,
+      "categoryId": "typescript",
+      "title": "타입 가드와 타입 단언은 어떤 보장이 다른가?",
+      "kind": "concept",
+      "answer": "타입 가드는 typeof, instanceof, in, 판별 필드 비교처럼 실행되는 검사와 제어 흐름을 이용해 가능한 타입을 좁힌다. 타입 단언 as T는 개발자가 타입에 대해 아는 사실을 컴파일러에 전달하는 표기이며 런타임 검사나 변환을 추가하지 않는다. 외부 unknown 데이터는 실제 검증 후 사용하고 사용자 정의 predicate도 선언에 맞는 검사를 구현해야 한다.",
+      "reasoning": [
+        "가드는 실패 경로를 실제로 분기하여 안전한 프로퍼티 접근을 만든다.",
+        "잘못 작성한 predicate는 컴파일러가 자동으로 증명하거나 수정해 주지 않는다."
+      ],
+      "pitfall": "as User는 JSON 데이터를 User 구조로 변환하지 않는다.",
+      "conceptIds": [
+        "ts-generics"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      ]
+    },
+    {
+      "id": "q-121",
+      "sourceNumber": 121,
+      "categoryId": "typescript",
+      "title": "tsconfig.json은 어떤 프로젝트 계약을 정의하는가?",
+      "kind": "concept",
+      "answer": "tsconfig.json은 프로젝트의 시작 파일 집합과 타입 검사·모듈 해석·출력 옵션을 정의한다. strict로 검사 강도를 정하고 target, module, moduleResolution은 실제 실행·번들 환경과 맞춘다. noEmit은 다른 빌드 도구가 출력을 맡을 때 사용할 수 있다. lib의 타입 선언을 추가해도 해당 API가 런타임에 설치되지는 않으므로 실행 환경 지원은 별도 확인한다.",
+      "reasoning": [
+        "include/exclude는 파일 탐색의 시작 범위를 다루며 import 의존성까지 무조건 차단하지 않는다.",
+        "타입 제거만 하는 번들러를 쓰면 tsc --noEmit 같은 실제 검사를 별도로 실행한다."
+      ],
+      "pitfall": "target은 API polyfill을 자동 설치하는 옵션이 아니다.",
+      "conceptIds": [
+        "ts-config"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/tsconfig/"
+      ]
+    },
+    {
+      "id": "q-122",
+      "sourceNumber": 122,
+      "categoryId": "typescript",
+      "title": "Union과 Intersection은 값의 가능성을 어떻게 표현하는가?",
+      "kind": "concept",
+      "answer": "A | B는 A 또는 B 중 하나일 수 있는 값을 표현하므로 좁히기 전에는 모든 후보에서 안전한 연산만 허용된다. A & B는 두 제약을 동시에 만족해야 하는 값이다. 판별 필드를 가진 union은 로딩·성공·실패 상태를 구분하기 좋고 intersection은 객체 구조를 합칠 때 유용하다. 충돌하는 프로퍼티는 never가 될 수 있어 단순한 합집합으로 생각하면 안 된다.",
+      "reasoning": [
+        "union은 가능한 값의 대안을 늘리지만 바로 쓸 수 있는 공통 멤버는 줄어들 수 있다.",
+        "intersection은 두 계약을 동시에 만족해야 하므로 모순을 만들 수 있다."
+      ],
+      "pitfall": "union 객체의 모든 프로퍼티가 항상 존재한다고 단언하지 않는다.",
+      "conceptIds": [
+        "ts-modeling"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      ]
+    },
+    {
+      "id": "q-123",
+      "sourceNumber": 123,
+      "categoryId": "typescript",
+      "title": "타입 추론을 활용하고 언제 명시적 타입을 쓰는가?",
+      "kind": "concept",
+      "answer": "TypeScript는 초기값, 함수 반환, 주변 문맥을 이용해 타입을 추론한다. 단순 지역 변수와 콜백 인자는 추론에 맡겨 중복을 줄일 수 있다. 공개 함수의 반환 계약, 외부 데이터 경계, 초기값만으로 의도를 충분히 표현하지 못하는 union에는 명시적 타입이 유용하다. const의 리터럴 유지와 객체 프로퍼티의 넓어짐도 달라 의도한 타입이 추론됐는지 확인한다.",
+      "reasoning": [
+        "명시적 반환 타입은 구현 변경이 API 계약을 조용히 바꾸는 일을 줄인다.",
+        "문맥적 타입은 대입 대상이나 콜백 위치로부터 인자 타입을 제공한다."
+      ],
+      "pitfall": "모든 변수에 타입을 반복하는 것이 항상 더 안전하거나 읽기 쉬운 것은 아니다.",
+      "conceptIds": [
+        "ts-modeling"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      ]
+    },
+    {
+      "id": "q-124",
+      "sourceNumber": 124,
+      "categoryId": "typescript",
+      "title": "Enum의 장단점과 Literal Union 대안은 무엇인가?",
+      "kind": "concept",
+      "answer": "enum은 관련된 값에 이름을 붙이고 일반적으로 런타임 객체도 생성한다. 문자열 enum은 값이 읽기 쉽고 숫자 enum은 역방향 매핑을 제공하지만 출력 코드와 직렬화 계약을 고려해야 한다. 단순 선택지는 문자열 literal union이나 as const 객체로도 표현할 수 있다. const enum은 인라인과 빌드 파이프라인·라이브러리 배포 제약이 있어 무조건 대체안으로 쓰지 않는다.",
+      "reasoning": [
+        "일반 enum은 대부분 제거되는 TypeScript 타입 선언과 달리 런타임 흔적이 있다.",
+        "문자열 literal union은 실행할 객체가 필요 없는 계약에 간결하다."
+      ],
+      "pitfall": "숫자 enum의 역방향 매핑을 문자열 enum에도 기대하지 않는다.",
+      "conceptIds": [
+        "ts-classes"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/enums.html"
+      ]
+    },
+    {
+      "id": "q-125",
+      "sourceNumber": 125,
+      "categoryId": "typescript",
+      "title": "tsc --init은 무엇을 생성하며 무엇을 설정하지 않는가?",
+      "kind": "concept",
+      "answer": "tsc --init은 현재 디렉터리에 tsconfig.json의 시작 설정을 생성한다. 옵션과 생성되는 기본값은 TypeScript 버전에 따라 달라질 수 있으므로 실제 생성 파일을 확인해야 한다. 이 명령은 소스 구조, 테스트, 번들러, 패키지 의존성, 실행 환경을 자동 완성하지 않는다. 프로젝트의 런타임과 빌드 도구에 맞춰 모듈 해석과 검사·출력 책임을 조정한다.",
+      "reasoning": [
+        "설정 생성과 실제 tsc 검사 실행은 별도 작업이다.",
+        "프레임워크가 제공하는 설정을 쓰면 extends와 요구 옵션을 먼저 확인한다."
+      ],
+      "pitfall": "생성 기본값을 모든 프로젝트의 최적 설정으로 간주하지 않는다.",
+      "conceptIds": [
+        "ts-config"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/tsconfig/"
+      ]
+    },
+    {
+      "id": "q-126",
+      "sourceNumber": 126,
+      "categoryId": "typescript",
+      "title": "Promise와 async 함수의 타입은 어떻게 표현하는가?",
+      "kind": "concept",
+      "answer": "Promise<T>의 T는 성공적으로 이행했을 때의 값 타입이다. async 함수는 항상 Promise를 반환하므로 숫자를 반환하는 함수는 Promise<number>로 표현하고 await 뒤에는 number를 얻는다. 반환값이 없으면 Promise<void>가 일반적이다. 거부 사유나 작업 취소 가능성은 Promise<T>에 함께 표현되지 않으므로 오류 모델과 AbortSignal 계약은 별도로 설계한다.",
+      "reasoning": [
+        "여러 Promise의 결과는 Promise.all의 입력 구조에 따라 추론된다.",
+        "API 입력 검증이 없으면 Promise<User> 선언만으로 외부 응답을 보장하지 못한다."
+      ],
+      "pitfall": "async 함수의 반환 타입을 number로 선언하여 동기 함수처럼 만들 수는 없다.",
+      "conceptIds": [
+        "ts-generics"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+        "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      ]
+    },
+    {
+      "id": "q-127",
+      "sourceNumber": 127,
+      "categoryId": "typescript",
+      "title": "never는 void와 어떻게 다르며 어디에 사용하는가?",
+      "kind": "concept",
+      "answer": "never는 가능한 값이 전혀 없는 타입이다. 항상 예외를 던지거나 정상 종료하지 않는 함수, 모든 후보가 제거된 분기에서 나타난다. 판별 union의 마지막 분기 값을 never에 대입하면 새 후보 추가 시 빠진 처리를 찾을 수 있다. void는 반환값을 사용하지 않는 계약과 관련되므로 정상 반환이 불가능한 never와 의미가 다르다.",
+      "reasoning": [
+        "불가능한 intersection도 never를 만들 수 있어 모순된 모델을 발견하는 단서가 된다.",
+        "assertNever 함수는 컴파일 시 소진 검사를 돕지만 실제 잘못된 외부 값까지 검증하는 것은 아니다."
+      ],
+      "pitfall": "아무 값이나 들어갈 수 있는 any 또는 unknown과 반대 방향의 개념이다.",
+      "conceptIds": [
+        "ts-generics"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      ]
+    },
+    {
+      "id": "q-128",
+      "sourceNumber": 128,
+      "categoryId": "typescript",
+      "title": "Namespace와 Module은 어떤 경계가 다른가?",
+      "kind": "concept",
+      "answer": "모듈은 파일의 import/export로 의존성과 공개 API를 표현하며 런타임·번들러의 모듈 로딩과 연결된다. namespace는 이름을 묶는 TypeScript 문법으로 전역 스크립트나 기존 선언 파일에서 사용할 수 있다. 새 모듈 기반 애플리케이션에서는 대체로 파일 모듈을 사용하고 불필요한 namespace 중첩을 피한다. namespace가 의존성 로딩 체계를 대신하는 것은 아니다.",
+      "reasoning": [
+        "모듈 내부 이름은 명시적으로 내보내지 않으면 외부에서 직접 사용하지 못한다.",
+        "실제 ESM·CommonJS 해석은 module과 moduleResolution 및 실행 환경에 맞춰야 한다."
+      ],
+      "pitfall": "namespace와 ES module을 같은 런타임 로더로 설명하지 않는다.",
+      "conceptIds": [
+        "ts-config"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+      ]
+    },
+    {
+      "id": "q-129",
+      "sourceNumber": 129,
+      "categoryId": "typescript",
+      "title": "TypeScript의 구조적 타입 호환성은 어떻게 동작하는가?",
+      "kind": "concept",
+      "answer": "TypeScript는 주로 이름보다 값이 가진 구조를 보고 필요한 멤버를 제공하는지 판단한다. 필요한 프로퍼티가 있으면 다른 이름의 타입도 호환될 수 있다. 다만 객체 리터럴의 초과 프로퍼티 검사, 클래스 private/protected의 선언 출처, 함수 매개변수 검사와 strict 옵션 등 별도 규칙이 있다. 구조적이라는 말이 모든 경우를 단순한 필드 포함 관계로 환원한다는 뜻은 아니다.",
+      "reasoning": [
+        "외부 값이 더 많은 멤버를 가지더라도 요구한 구조를 만족하면 대입 가능할 수 있다.",
+        "함수 호환성은 호출자가 전달할 값과 반환값의 안전성을 함께 고려한다."
+      ],
+      "pitfall": "타입 호환 판정은 런타임 객체 검사나 명목적 클래스 동일성 검사가 아니다.",
+      "conceptIds": [
+        "ts-modeling"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      ]
+    },
+    {
+      "id": "q-130",
+      "sourceNumber": 130,
+      "categoryId": "typescript",
+      "title": "Tuple은 일반 배열보다 어떤 계약을 더 표현하는가?",
+      "kind": "concept",
+      "answer": "일반 배열은 보통 요소 타입을 반복해서 가진 컬렉션이고 tuple은 위치별 타입과 길이의 제약을 표현한다. [string, number]는 첫 항목 문자열, 둘째 항목 숫자인 계약이다. 선택·rest 요소를 쓸 수 있으므로 모든 tuple이 고정 길이인 것은 아니다. 런타임에는 일반 배열이며 readonly tuple도 타입 검사상의 변경 제한이므로 외부 입력은 별도로 검증해야 한다.",
+      "reasoning": [
+        "좌표나 상태·갱신 함수 쌍처럼 위치에 의미가 있을 때 tuple이 적합하다.",
+        "임의 개수의 동일 종류 데이터는 배열이 의도를 더 명확하게 표현한다."
+      ],
+      "pitfall": "tuple 타입이 런타임에서 push를 물리적으로 막거나 freeze를 실행하는 것은 아니다.",
+      "conceptIds": [
+        "ts-modeling"
+      ],
+      "sourceRefs": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "js-values",
+      "categoryId": "javascript",
+      "title": "값과 타입, 변환을 구분하기",
+      "summary": "타입은 값에 붙고, 변수는 실행 중 서로 다른 타입의 값을 참조할 수 있다.",
+      "why": "외부 입력과 조건식을 다룰 때 암묵적 변환에 의존한 오류를 줄인다.",
+      "explanation": [
+        "JavaScript는 ECMAScript를 기반으로 하는 동적 타입 언어다. 원시값은 undefined, null, boolean, number, bigint, string, symbol이며 그 밖에는 객체다. 함수도 호출 가능한 객체이고 배열도 객체다. 변수의 타입을 영구 고정하지 않는다는 뜻이지 타입 규칙이 없다는 뜻은 아니다.",
+        "선언은 이름과 바인딩을 만들고, 초기화는 처음 값을 정하며, 할당은 값을 지정하는 연산이다. 선언되지 않은 이름과 값이 undefined인 변수는 다르다. null은 보통 값이 의도적으로 없음을 나타내도록 선택하고 undefined는 미제공·미초기화 결과 등에서 나타난다. typeof null이 object인 것은 역사적 동작이다.",
+        "연산자는 각자의 변환 규칙을 적용한다. +는 문자열 연결과 숫자 덧셈을 모두 수행하므로 입력 검증이 중요하다. 명시적으로 Number를 사용해도 NaN이나 빈 문자열 처리까지 검증한 것은 아니다. 비교에는 대체로 ===를 사용하고 nullish coalescing은 null과 undefined만 기본값으로 바꾼다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const raw = '12';\nconst count = Number(raw);\nif (!Number.isFinite(count)) throw new Error('숫자가 필요합니다');\nconsole.log(count + 1); // 13\nconsole.log('12' + 1); // '121'",
+        "explanation": "변환과 검증을 나누고, 같은 표기라도 연산자에 따라 결과가 달라짐을 확인한다."
+      },
+      "pitfalls": [
+        "동적 타입을 약한 타입 또는 무타입과 같은 뜻으로 설명하지 않는다.",
+        "typeof 이름은 미선언 이름에서 undefined를 반환할 수 있지만 TDZ의 이름은 ReferenceError다."
+      ],
+      "checkQuestion": "undefined인 값과 존재하지 않는 식별자를 어떤 관찰로 구분할 수 있을까?",
+      "relatedConceptIds": [
+        "js-scope"
+      ],
+      "references": [
+        {
+          "title": "values 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        }
+      ]
+    },
+    {
+      "id": "js-scope",
+      "categoryId": "javascript",
+      "title": "선언, 렉시컬 스코프와 클로저",
+      "summary": "이름 탐색은 작성된 위치의 환경 연결을 따라가며 클로저는 그 환경에 대한 접근을 유지한다.",
+      "why": "반복문 콜백, 상태 캡슐화, 초기화 순서의 오류를 설명하는 공통 기반이다.",
+      "explanation": [
+        "함수 호출은 실행 컨텍스트를 만들고, 현재 실행과 식별자 탐색에 필요한 상태를 관리한다. 렉시컬 환경은 바인딩을 기록하는 환경 레코드와 바깥 환경의 연결로 이해할 수 있다. 이름은 가장 가까운 환경부터 탐색하므로 호출한 위치가 아니라 함수를 정의한 위치가 기준이다.",
+        "var는 함수 또는 전역 범위에 속하고 선언 처리 때 undefined로 초기화된다. let과 const는 블록 범위이며 선언의 초기화가 실행되기 전까지 TDZ에 있다. 함수 선언은 일반적인 함수 본문에서 호출 전에 사용할 수 있지만 함수 표현식은 그 값을 변수에 할당한 뒤 사용할 수 있다. 호이스팅은 소스 코드가 물리적으로 이동한다는 뜻이 아니다.",
+        "클로저는 함수와 그 함수가 만들어질 때의 환경에 대한 접근의 결합이다. 바깥 호출이 끝나도 참조가 남으면 필요한 바인딩이 유지된다. IIFE는 함수를 만들자마자 호출해 별도 범위를 만들지만, 현대 코드에서는 블록과 모듈도 범위 격리에 활용한다. 유지되는 것은 일반적으로 값의 사진이 아니라 바인딩 접근이다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "function counter() {\n  let value = 0;\n  return () => ++value;\n}\nconst next = counter();\nconsole.log(next(), next()); // 1 2",
+        "explanation": "반환된 함수 둘의 호출이 같은 value 바인딩을 갱신한다. counter를 다시 호출하면 독립된 환경이 생긴다."
+      },
+      "pitfalls": [
+        "const는 객체 내부의 변경을 막는 선언이 아니다.",
+        "클로저가 존재한다는 이유만으로 누수는 아니며 불필요한 도달 가능성이 남는지 확인한다."
+      ],
+      "checkQuestion": "var 반복문과 let 반복문에서 나중에 실행하는 콜백이 다른 값을 보는 이유는?",
+      "relatedConceptIds": [
+        "js-memory",
+        "js-values"
+      ],
+      "references": [
+        {
+          "title": "scope 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        },
+        {
+          "title": "values 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        }
+      ]
+    },
+    {
+      "id": "js-objects",
+      "categoryId": "javascript",
+      "title": "프로토타입, 생성자, 클래스와 this",
+      "summary": "객체의 상속 탐색과 함수 호출 방식에 따른 this 결정은 서로 다른 규칙이다.",
+      "why": "메서드 전달 시 수신자 손실과 상속 구조의 오해를 예방한다.",
+      "explanation": [
+        "객체에서 프로퍼티를 찾지 못하면 내부 [[Prototype]] 연결을 따라 탐색한다. 생성 가능한 함수를 new로 호출하면 새 객체를 만들고 일반적으로 생성자의 prototype을 그 연결에 사용한다. 생성자의 prototype 프로퍼티와 개별 객체의 내부 프로토타입은 같은 용어로 뭉뚱그리지 않는 편이 정확하다.",
+        "일반 함수의 this는 호출 형태에 따라 정해진다. obj.method()의 this는 obj지만 함수를 떼어 호출하면 수신자가 사라진다. call과 apply는 this와 인자를 지정해 즉시 호출하고 bind는 바인딩된 새 함수를 반환한다. 화살표 함수는 자신만의 this를 만들지 않고 바깥 this를 사용한다.",
+        "class는 프로토타입 기반 위에 생성자·메서드·상속·필드 문법을 제공한다. 단순히 함수의 다른 표기라고만 하면 new 필수, 엄격 모드, 필드와 메서드의 차이를 놓친다. 클래스 본문과 모듈은 엄격 모드이며, 일반 스크립트에서도 use strict로 암묵적 전역 생성 같은 일부 실수를 오류로 만들 수 있다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "class Counter {\n  value = 0;\n  increment() { return ++this.value; }\n}\nconst counter = new Counter();\nconst run = counter.increment.bind(counter);\nconsole.log(run()); // 1",
+        "explanation": "bind로 수신자를 고정하여 메서드를 콜백으로 전달해도 같은 객체를 갱신한다."
+      },
+      "pitfalls": [
+        "화살표 함수의 this는 call이나 bind로 교체할 수 없다.",
+        "prototype 변경을 일상적인 성능 최적화로 권하지 않는다."
+      ],
+      "checkQuestion": "같은 메서드를 직접 호출할 때와 변수에 담아 호출할 때 this가 어떻게 달라질까?",
+      "relatedConceptIds": [
+        "js-scope",
+        "ts-classes"
+      ],
+      "references": [
+        {
+          "title": "objects 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+        },
+        {
+          "title": "scope 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        },
+        {
+          "title": "MDN this",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+        },
+        {
+          "title": "MDN Strict mode",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+        }
+      ]
+    },
+    {
+      "id": "js-promises",
+      "categoryId": "javascript",
+      "title": "콜백에서 Promise와 async/await까지",
+      "summary": "Promise는 결과의 상태와 연결을 표현하며 await는 그 결과 이후의 실행을 이어 준다.",
+      "why": "의존 관계, 병렬 시작, 실패 전파, 취소를 구분해 비동기 코드를 설계한다.",
+      "explanation": [
+        "콜백은 다른 코드에 전달해 호출을 맡기는 함수로, 동기 배열 순회에도 비동기 이벤트에도 쓰인다. 중첩 콜백은 순서와 실패 경로를 읽기 어렵게 할 수 있다. Promise는 pending에서 fulfilled 또는 rejected로 한 번 결정되는 상태를 제공하고 then이 반환하는 새 Promise로 값을 연결한다.",
+        "async 함수는 항상 Promise를 반환한다. await는 현재 async 함수의 이후 실행을 중단했다가 결과가 준비되면 이어 가며 스레드 전체를 동기 대기시키지 않는다. try/catch로 await의 거부를 처리할 수 있지만 반환하거나 await하지 않은 Promise의 실패까지 자동으로 잡지는 않는다. Promise 생성자의 executor는 동기 실행된다.",
+        "독립 작업은 먼저 시작하고 Promise.all로 묶으면 모두 성공했을 때 입력 순서의 결과를 얻는다. 하나가 거부되면 결합 Promise가 거부되지만 이미 시작한 나머지 작업은 자동 취소되지 않는다. 실제 취소는 AbortSignal 같은 기저 API의 지원이 필요하다. 결과를 전부 관찰하려면 allSettled가 적합한 경우가 있다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "async function loadPair() {\n  const [a, b] = await Promise.all([\n    Promise.resolve('A'), Promise.resolve('B')\n  ]);\n  return a + b;\n}\nloadPair().then(console.log); // AB",
+        "explanation": "두 Promise를 만든 뒤 하나의 await로 합친다. 실제 네트워크 사용 시에는 각 응답 상태와 취소를 별도로 처리한다."
+      },
+      "pitfalls": [
+        "await를 연속으로 붙이면 독립 요청도 순차 시작될 수 있다.",
+        "Promise로 CPU 계산을 감싸도 별도 스레드에서 실행되지 않는다."
+      ],
+      "checkQuestion": "Promise.all의 거부와 나머지 요청의 취소는 왜 별도 문제일까?",
+      "relatedConceptIds": [
+        "js-event-loop",
+        "js-network"
+      ],
+      "references": [
+        {
+          "title": "promise 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        }
+      ]
+    },
+    {
+      "id": "js-event-loop",
+      "categoryId": "javascript",
+      "title": "이벤트 루프와 메인 스레드의 양보",
+      "summary": "비동기 완료 알림과 CPU 병렬 실행은 다르며 마이크로태스크는 렌더링 양보를 보장하지 않는다.",
+      "why": "UI가 멈추는 원인을 큐 순서와 실행 경계로 설명한다.",
+      "explanation": [
+        "하나의 JavaScript 에이전트는 한 시점에 하나의 실행 흐름을 수행한다. 호출 스택의 실행은 완료까지 이어지고, 브라우저가 I/O와 타이머 등을 관리한 뒤 실행할 콜백을 스케줄한다. 동기·비동기는 결과를 받는 순서의 문제이고 blocking·non-blocking은 기다리는 동안 다른 진행을 허용하는지의 문제다.",
+        "브라우저는 태스크를 처리하고 마이크로태스크 체크포인트에서 Promise 반응과 queueMicrotask 콜백 등을 처리한다. 새 마이크로태스크도 계속 소진하므로 긴 체인은 입력과 렌더링을 지연시킬 수 있다. setTimeout은 지정 시간 뒤 즉시 실행을 보장하지 않으며 requestAnimationFrame은 다음 렌더링 기회에 맞춘 콜백이지 고정 주기의 타이머가 아니다.",
+        "Web Worker는 별도 에이전트에서 계산하여 메인 스레드와 병행할 수 있으나 DOM을 직접 조작하지 못한다. 메시지 전달·복사·시작 비용이 있으므로 작업 크기에 따라 전체 완료 시간은 늘 수도 있다. 메인 스레드의 작업을 작게 나눠 태스크 경계에서 양보하는 전략과 Worker로 이동하는 전략을 구분해야 한다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "console.log('A');\nsetTimeout(() => console.log('태스크'), 0);\nPromise.resolve().then(() => console.log('마이크로태스크'));\nconsole.log('B');\n// 일반적인 브라우저 실행: A, B, 마이크로태스크, 태스크",
+        "explanation": "현재 동기 실행이 먼저 끝나고 Promise 반응이 타이머 태스크보다 앞서 처리되는 최소 사례다. 렌더링 시점 전체를 예측하는 예제는 아니다."
+      },
+      "pitfalls": [
+        "비동기는 병렬 실행의 동의어가 아니다.",
+        "await Promise.resolve() 반복은 브라우저 렌더링에 양보하는 수단이 아니다."
+      ],
+      "checkQuestion": "무거운 정렬을 Promise.then에 넣었는데 UI가 멈추는 이유는?",
+      "relatedConceptIds": [
+        "js-promises",
+        "js-memory"
+      ],
+      "references": [
+        {
+          "title": "loop 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        },
+        {
+          "title": "promise 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        }
+      ]
+    },
+    {
+      "id": "js-network",
+      "categoryId": "javascript",
+      "title": "AJAX와 Fetch의 성공·실패 경계",
+      "summary": "페이지 전체 이동 없이 HTTP로 데이터를 교환하고 응답 상태와 본문을 별도로 처리한다.",
+      "why": "네트워크 실패와 HTTP 오류를 혼동하지 않고 요청 수명을 관리한다.",
+      "explanation": [
+        "AJAX는 페이지 전체를 새로 불러오지 않고 서버와 비동기적으로 데이터를 교환하는 기법이다. 이름에 XML이 있어도 JSON이나 텍스트를 사용할 수 있다. XMLHttpRequest가 역사적인 수단이고 현대 브라우저에서는 Fetch API를 흔히 사용한다.",
+        "fetch는 Response로 이행되는 Promise를 반환한다. 404나 500 같은 HTTP 응답도 네트워크 교환이 이루어졌다면 보통 이행되므로 response.ok나 status를 검사한다. response.json 역시 비동기이며 잘못된 JSON이면 실패할 수 있다. CORS 정책에 의해 스크립트가 응답을 읽지 못하는 경우도 구분한다.",
+        "AbortController로 요청 취소 신호를 보내고, 화면 전환 이후 늦게 도착한 결과가 최신 상태를 덮지 않게 요청 식별자나 정리 로직을 설계한다. 클라이언트 취소가 서버에서 이미 수행한 변경을 되돌리는 것은 아니다. 재시도에는 서버 API의 부작용과 중복 처리 조건도 고려한다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "async function load(url, signal) {\n  const response = await fetch(url, { signal });\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  return response.json();\n}",
+        "explanation": "브라우저 환경에서 사용하는 함수 예제다. URL과 AbortSignal은 호출자가 제공하며 HTTP 상태를 본문 해석 전에 검사한다."
+      },
+      "pitfalls": [
+        "fetch의 이행을 업무 성공으로 곧바로 해석하지 않는다.",
+        "클라이언트 abort를 서버 트랜잭션 롤백으로 설명하지 않는다."
+      ],
+      "checkQuestion": "404 응답과 인터넷 연결 단절은 어떤 코드 경로로 처리해야 할까?",
+      "relatedConceptIds": [
+        "js-promises"
+      ],
+      "references": [
+        {
+          "title": "fetch 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+        }
+      ]
+    },
+    {
+      "id": "js-events",
+      "categoryId": "javascript",
+      "title": "DOM 이벤트 전파와 위임",
+      "summary": "캡처·타깃·버블 단계를 이해하고 공통 조상에서 대상 요소를 판별한다.",
+      "why": "동적으로 추가되는 목록에도 적은 수의 리스너로 상호작용을 관리한다.",
+      "explanation": [
+        "이벤트는 전파 경로의 조상에서 타깃으로 향하는 캡처 단계, 타깃 단계, 지원되는 경우 조상으로 돌아가는 버블 단계를 거친다. addEventListener의 capture 옵션으로 캡처 리스너를 등록할 수 있다. 모든 이벤트가 버블링하는 것은 아니므로 위임할 이벤트의 특성을 확인한다.",
+        "event.target은 이벤트가 노출하는 발생 대상이고 currentTarget은 지금 리스너가 붙은 요소다. 위임에서는 클릭한 요소가 버튼 안의 아이콘일 수 있으므로 closest로 의도한 컨트롤을 찾고 조상 컨테이너에 속하는지 확인한다. Shadow DOM을 넘을 때는 retargeting과 composed 경계도 고려해야 한다.",
+        "stopPropagation은 전파를 막고 preventDefault는 취소 가능한 기본 동작을 막는다. 둘은 목적이 다르다. 공통 조상의 전파 중단을 남용하면 분석·키보드 처리 등 다른 리스너에 영향을 준다. 리스너의 수명은 요소 제거와 참조 유지까지 고려하여 정리한다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const list = document.querySelector('#list');\nlist?.addEventListener('click', (event) => {\n  if (!(event.target instanceof Element)) return;\n  const button = event.target.closest('button[data-id]');\n  if (button && list.contains(button)) console.log(button.dataset.id);\n});",
+        "explanation": "브라우저 DOM 예제다. 버튼 내부 요소를 클릭해도 data-id를 가진 버튼을 찾아 처리한다."
+      },
+      "pitfalls": [
+        "target과 currentTarget은 항상 같지 않다.",
+        "preventDefault는 버블링 중단 함수가 아니다."
+      ],
+      "checkQuestion": "새 버튼이 목록에 추가되어도 위임 리스너가 동작하는 이유는?",
+      "relatedConceptIds": [
+        "js-scope"
+      ],
+      "references": [
+        {
+          "title": "events 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+        }
+      ]
+    },
+    {
+      "id": "js-collections",
+      "categoryId": "javascript",
+      "title": "복사, 불변 갱신과 배열 변환",
+      "summary": "얕은 복사는 중첩 참조를 공유하므로 변경 경로에 맞춰 새 객체를 만든다.",
+      "why": "상태 변경 감지와 데이터 변환의 의미를 명확하게 유지한다.",
+      "explanation": [
+        "객체 대입은 같은 객체를 가리키는 값을 복사한다. spread와 Object.assign은 열거 가능한 own 프로퍼티를 옮기는 얕은 복사이며 중첩 객체는 공유한다. 원본을 보존하려면 바뀌는 경로의 객체도 새로 만들어야 한다. const와 얕은 Object.freeze만으로 중첩 불변성을 보장할 수 없다.",
+        "깊은 복사의 의미는 데이터 형식에 따라 달라진다. structuredClone은 지원되는 구조와 순환 참조를 복사하지만 함수나 DOM 노드 등 모든 값을 처리하지는 않는다. JSON 직렬화 복사는 undefined, BigInt, 날짜, 순환 참조 등에서 의미 손실이나 실패가 있으므로 범용 복사법이 아니다.",
+        "map은 각 방문 요소의 변환 결과로 새 배열을 만들고 forEach는 부수 효과 순회에 쓰며 반환값은 undefined다. reduce는 명시한 누적 규칙으로 하나의 값을 만든다. rest는 나머지를 모으고 spread는 값을 펼치는 문맥별 문법이다. 배열 spread는 iterable을 소비하고 객체 spread는 own 프로퍼티를 옮긴다는 차이가 있다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const before = { user: { name: '민수' }, tags: ['js'] };\nconst after = { ...before, user: { ...before.user, name: '지수' } };\nconst lengths = after.tags.map(tag => tag.length);\nconst total = lengths.reduce((sum, n) => sum + n, 0);",
+        "explanation": "이름이 바뀐 경로만 새 객체를 만들고 tags는 공유한다. reduce 초기값은 빈 배열에서도 결과를 정의한다."
+      },
+      "pitfalls": [
+        "map이 원본 배열을 직접 바꾸지는 않아도 콜백에서 원본 객체를 변경할 수 있다.",
+        "forEach(async ...)는 콜백 Promise를 기다리지 않는다."
+      ],
+      "checkQuestion": "중첩 객체를 spread 한 번만으로 복사한 뒤 안쪽 값을 바꾸면 원본은 어떻게 될까?",
+      "relatedConceptIds": [
+        "js-iteration",
+        "js-values"
+      ],
+      "references": [
+        {
+          "title": "objects 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+        },
+        {
+          "title": "values 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        },
+        {
+          "title": "MDN structuredClone",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+        },
+        {
+          "title": "MDN Array",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+        },
+        {
+          "title": "MDN Spread syntax",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+        }
+      ]
+    },
+    {
+      "id": "js-memory",
+      "categoryId": "javascript",
+      "title": "호출 스택과 도달 가능성 기반 메모리 관리",
+      "summary": "호출 순서는 스택으로 설명하고 객체의 생존은 도달 가능성과 참조 수명으로 분석한다.",
+      "why": "장기 실행 화면에서 이벤트·타이머·캐시가 불필요한 데이터를 붙잡는지 찾는다.",
+      "explanation": [
+        "호출 스택은 실행 중인 함수의 프레임과 복귀 순서를 설명하는 모델이다. 함수가 호출되면 프레임이 쌓이고 반환하면 제거된다. 힙은 객체 같은 동적 데이터의 저장 공간을 설명할 때 쓰지만 모든 원시값은 스택, 모든 객체는 힙이라는 물리 배치 규칙은 ECMAScript의 보장이 아니다.",
+        "JavaScript는 보통 도달 가능성을 기준으로 자동 가비지 컬렉션을 수행한다. 전역 객체, 실행 중인 코드 등에서 참조 경로가 없어진 객체는 수집 대상이 될 수 있다. 순환 참조 자체가 곧 누수는 아니며 외부에서 그 순환 구조에 도달할 수 있는지가 핵심이다. 수집 시점은 결정적으로 제어할 수 없다.",
+        "제거한 DOM을 전역 배열에 저장하거나 타이머와 리스너가 큰 클로저를 유지하면 메모리가 남을 수 있다. 수명 종료 시 clearInterval, removeEventListener, AbortSignal 등을 사용하고 캐시는 크기와 만료 정책을 정한다. 힙 스냅샷은 보유 경로를 찾는 근거이지 단일 사용량 증가만으로 누수를 확정하는 도구는 아니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "function start() {\n  const data = new Array(1000).fill('item');\n  const timer = setInterval(() => console.log(data.length), 1000);\n  return () => clearInterval(timer);\n}\nconst stop = start();\nstop();",
+        "explanation": "타이머가 클로저의 data를 필요로 하므로 수명을 명시적으로 종료한다. stop 자체에 불필요한 참조를 계속 유지하지 않는 설계도 고려한다."
+      },
+      "pitfalls": [
+        "GC 실행을 정확한 시간에 강제할 수 있다고 가정하지 않는다.",
+        "호출 스택의 LIFO 순서와 힙 자료구조의 우선순위 규칙을 혼동하지 않는다."
+      ],
+      "checkQuestion": "화면에서 제거한 요소가 계속 살아 있다면 어떤 참조 경로를 먼저 찾아볼까?",
+      "relatedConceptIds": [
+        "js-scope",
+        "js-event-loop"
+      ],
+      "references": [
+        {
+          "title": "memory 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+        },
+        {
+          "title": "loop 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        }
+      ]
+    },
+    {
+      "id": "js-iteration",
+      "categoryId": "javascript",
+      "title": "이터레이션 프로토콜과 ES2015 문법",
+      "summary": "반복 가능한 값과 값을 하나씩 생산하는 상태 기계를 구분한다.",
+      "why": "배열에 한정되지 않은 지연 순회와 데이터 생산 API를 설계한다.",
+      "explanation": [
+        "iterable은 Symbol.iterator 메서드로 iterator를 제공하는 객체다. iterator는 next 메서드로 value와 done을 가진 결과를 반환한다. 배열과 문자열은 iterable이며 일반 객체는 프로퍼티를 갖고 있다는 이유만으로 iterable이 되지 않는다. for...of는 이 프로토콜을 사용한다.",
+        "function*으로 만든 제너레이터 함수는 호출만으로 본문을 끝까지 실행하지 않고 제너레이터 객체를 반환한다. next마다 yield까지 실행하고 중단 지점을 유지한다. 제너레이터 객체는 iterator이면서 iterable이다. 필요한 만큼만 값을 만들 수 있지만 이미 소비한 같은 iterator를 다시 처음부터 순회할 수 있다고 가정해서는 안 된다.",
+        "ES2015에는 let/const, 화살표 함수, 클래스, 모듈, 구조 분해, 기본·rest 매개변수, 함수·배열 spread, 템플릿 리터럴, Promise, Map/Set, Symbol, 제너레이터 등이 도입됐다. 객체 rest/spread는 ES2018이고 async/await는 ES2017이므로 ES6 기능 목록에 섞지 않는다. 문법 지원과 API 지원은 대상 런타임과 빌드 도구에서 각각 확인한다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "function* range(end) {\n  for (let value = 0; value < end; value++) yield value;\n}\nconst iterator = range(3);\nconsole.log(iterator.next()); // { value: 0, done: false }\nconsole.log([...iterator]); // [1, 2]",
+        "explanation": "spread는 아직 남아 있는 iterator 값을 소비한다. 처음 값까지 다시 얻으려면 range를 다시 호출해야 한다."
+      },
+      "pitfalls": [
+        "iterable과 iterator는 같은 조건의 이름이 아니다.",
+        "동기 제너레이터가 스스로 비동기 실행이나 별도 스레드를 제공하지 않는다."
+      ],
+      "checkQuestion": "일반 객체를 for...of로 순회하려면 어떤 프로토콜을 제공해야 할까?",
+      "relatedConceptIds": [
+        "js-collections",
+        "js-promises"
+      ],
+      "references": [
+        {
+          "title": "iter 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+        },
+        {
+          "title": "values 공식 문서",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        }
+      ]
+    },
+    {
+      "id": "ts-modeling",
+      "categoryId": "typescript",
+      "title": "정적 타입으로 값의 관계 모델링하기",
+      "summary": "TypeScript는 구조적 타입 검사로 개발 중 오류를 찾지만 외부 데이터의 런타임 검증을 대신하지 않는다.",
+      "why": "API 경계와 도메인 모델의 표현력을 높이고 안전한 변경을 돕는다.",
+      "explanation": [
+        "TypeScript는 JavaScript에 정적 타입 시스템을 더한다. 타입 표기는 일반적으로 출력 JavaScript에서 제거되므로 타입만으로 HTTP 응답이나 사용자 입력의 진위를 확인하지 못한다. unknown을 받은 경계에서 실제 검사로 좁히고 내부에서는 추론된 타입을 활용하는 접근이 유용하다.",
+        "interface는 객체 형태와 확장·선언 병합에 적합하고 type은 객체뿐 아니라 union, tuple, 조건부 타입 등에도 이름을 붙인다. 두 방식 모두 구조를 표현하고 generic을 사용할 수 있다. union은 가능한 대안 중 하나이며 공통으로 안전한 연산부터 허용한다. intersection은 두 제약을 동시에 요구하며 충돌한 프로퍼티가 never가 될 수 있다.",
+        "타입 추론은 초기값, 반환값, 문맥을 이용한다. 공개 API와 복잡한 경계에는 명시적 타입이 의도를 고정하지만 모든 지역 변수에 표기를 반복할 필요는 없다. 호환성은 주로 요구되는 멤버의 구조로 판정하되 private/protected 출처와 함수 분산 등 예외가 있다. tuple은 위치별 타입·길이를 표현하며 런타임에는 배열이다."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "type Result = { ok: true; value: number } | { ok: false; error: string };\nfunction display(result: Result): string {\n  return result.ok ? String(result.value) : result.error;\n}\nconst point: readonly [number, number] = [10, 20];",
+        "explanation": "판별 필드로 union을 좁히고 좌표의 위치 계약을 readonly tuple로 표현한다. readonly 역시 런타임 freeze를 수행하지 않는다."
+      },
+      "pitfalls": [
+        "as 단언은 데이터 변환이나 검증을 실행하지 않는다.",
+        "구조적 타입을 모든 값이 무조건 호환된다는 뜻으로 설명하지 않는다."
+      ],
+      "checkQuestion": "API 응답을 as User로 단언하는 것과 실제 User 검사 함수는 무엇이 다를까?",
+      "relatedConceptIds": [
+        "ts-generics",
+        "ts-config"
+      ],
+      "references": [
+        {
+          "title": "types 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "compat 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+        },
+        {
+          "title": "narrow 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        }
+      ]
+    },
+    {
+      "id": "ts-generics",
+      "categoryId": "typescript",
+      "title": "제네릭, 좁히기와 불가능한 상태",
+      "summary": "타입 매개변수는 입력과 출력의 관계를 유지하고 제어 흐름은 가능한 타입을 좁힌다.",
+      "why": "any 없이 재사용 함수를 만들고 누락된 분기와 비동기 결과를 표현한다.",
+      "explanation": [
+        "제네릭은 호출별로 타입 매개변수를 정하여 여러 값에 같은 관계를 적용한다. T를 받으면 T를 반환한다는 계약은 any를 받는 것보다 정보를 보존한다. extends 제약은 구현에 필요한 최소 구조를 요구한다. Partial, Pick, Record 같은 유틸리티는 기존 타입을 변환하며 런타임 값을 만들지는 않는다.",
+        "가드는 typeof, instanceof, in, 판별 필드 비교 등 실제 실행되는 검사와 제어 흐름 분석으로 타입을 좁힌다. 사용자 정의 predicate는 검사 구현이 선언과 일치해야 하며 컴파일러가 그 진실성을 증명해 주지는 않는다. 단언은 컴파일러에게 개발자의 판단을 알릴 뿐 런타임 검사를 추가하지 않는다.",
+        "never는 가능한 값이 없는 타입으로, 항상 던지는 함수나 소진된 union 분기에서 나타난다. void는 반환값을 사용하지 않는 계약과 관계되므로 never와 다르다. async 함수의 반환은 Promise<T>이고 await 이후 값은 이행 결과 타입이다. Promise<T>는 거부 사유의 타입이나 취소 계약을 함께 표현하지 않는다."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "function first<T>(items: readonly T[]): T | undefined {\n  return items[0];\n}\nfunction assertNever(value: never): never {\n  throw new Error(`예상하지 못한 값: ${value}`);\n}\nasync function count(): Promise<number> { return 3; }",
+        "explanation": "빈 배열 가능성을 반환 타입에 포함한다. assertNever는 판별 union의 모든 분기를 처리했는지 확인할 때 사용한다."
+      },
+      "pitfalls": [
+        "제네릭은 타입 정보를 보존해야 하며 이름만 T로 바꾼 any가 아니다.",
+        "Promise<number>가 거부 값을 number로 제한하는 것은 아니다."
+      ],
+      "checkQuestion": "never를 이용해 새 union 멤버가 추가됐을 때 누락된 분기를 찾는 방법은?",
+      "relatedConceptIds": [
+        "ts-modeling",
+        "js-promises"
+      ],
+      "references": [
+        {
+          "title": "generic 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        },
+        {
+          "title": "utility 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "title": "narrow 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        }
+      ]
+    },
+    {
+      "id": "ts-classes",
+      "categoryId": "typescript",
+      "title": "클래스 접근성, static과 런타임 경계",
+      "summary": "TypeScript 접근 제어와 JavaScript의 실제 private 필드는 보장하는 시점이 다르다.",
+      "why": "라이브러리 API와 캡슐화 요구를 타입·런타임 수준으로 나누어 결정한다.",
+      "explanation": [
+        "public 멤버는 외부에서 접근 가능하고 기본 접근성이다. protected는 클래스와 파생 클래스에서, private는 선언 클래스 안에서 접근하도록 타입 검사한다. TypeScript의 private/protected는 일반적으로 출력 시 타입 제약이 사라지며 JavaScript #필드가 제공하는 런타임 private 의미와 같지 않다.",
+        "static 멤버는 인스턴스가 아니라 생성자 객체에 속한다. 클래스 공통 유틸리티나 생성 정책을 표현할 수 있지만 static 상태가 요청·사용자별 데이터를 공유하는 전역 상태가 되지 않게 주의한다. 인스턴스 메서드와 static 메서드의 this는 호출되는 대상도 다르다.",
+        "enum은 이름을 붙인 값의 집합을 표현하며 일반 enum은 런타임 객체를 생성한다. 숫자 enum에는 역방향 매핑이 있고 문자열 enum은 직렬화 시 의미가 읽기 쉽다. const enum은 빌드·배포 방식에 따른 제약이 있으므로 무조건 대체하지 않는다. 단순한 선택지에는 literal union 또는 as const 객체도 검토한다."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "class Counter {\n  #value = 0;\n  static create() { return new Counter(); }\n  increment() { return ++this.#value; }\n}\nconst counter = Counter.create();\nconsole.log(counter.increment());",
+        "explanation": "create는 생성자 객체에 있고 #value는 인스턴스의 런타임 private 필드다. 필요한 출력 target과 런타임 지원을 확인한다."
+      },
+      "pitfalls": [
+        "private 키워드가 외부 입력을 보호하는 보안 경계는 아니다.",
+        "static 멤버는 각 인스턴스에 따로 저장되지 않는다."
+      ],
+      "checkQuestion": "컴파일 후 JavaScript에서도 접근을 막아야 한다면 어떤 문법이 필요한가?",
+      "relatedConceptIds": [
+        "js-objects",
+        "ts-modeling"
+      ],
+      "references": [
+        {
+          "title": "class 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+        },
+        {
+          "title": "enum 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/enums.html"
+        }
+      ]
+    },
+    {
+      "id": "ts-config",
+      "categoryId": "typescript",
+      "title": "프로젝트 설정과 모듈 경계",
+      "summary": "tsconfig는 타입 검사·출력·파일 범위의 계약이며 실행 환경과 일치해야 한다.",
+      "why": "개발 중 통과한 코드가 실제 브라우저나 Node에서 실패하는 설정 차이를 줄인다.",
+      "explanation": [
+        "디렉터리의 tsconfig.json은 TypeScript 프로젝트의 기준과 옵션을 정의한다. files/include/exclude로 시작 파일 집합을 정하고 compilerOptions로 strict, target, module, moduleResolution 등을 지정한다. import로 참조된 파일은 단순 exclude만으로 프로젝트에서 완전히 제거되지 않을 수 있다.",
+        "선택한 target은 출력 문법과 기본 라이브러리 타입에 영향을 주지만 런타임 API를 설치하지 않는다. lib에 DOM을 추가해 타입 검사가 되어도 Node에 document가 생기는 것은 아니다. noEmit은 출력을 다른 도구가 담당할 때 쓰며 별도의 타입 검사 명령을 실제 CI에 실행해야 한다.",
+        "모듈은 import/export로 의존성과 파일 경계를 표현한다. namespace는 이름을 묶는 TypeScript 문법으로 전역 스크립트나 기존 선언 파일에서 볼 수 있으나 모듈 시스템의 의존성 로딩을 대신하지 않는다. tsc --init은 설정의 시작 파일을 생성할 뿐 프로젝트 소스·번들러·런타임 의존성을 설치하지 않으며 생성 기본값은 버전에 따라 달라진다."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"Bundler\",\n    \"strict\": true,\n    \"noEmit\": true\n  },\n  \"include\": [\"src\"]\n}",
+        "explanation": "번들러가 출력을 담당하는 프로젝트의 설명용 설정이다. Node 직접 실행 환경에는 해당 환경의 module·moduleResolution을 선택해야 한다."
+      },
+      "pitfalls": [
+        "target을 높이는 것만으로 API polyfill이 제공되지 않는다.",
+        "모든 런타임에 동일한 moduleResolution을 적용하지 않는다."
+      ],
+      "checkQuestion": "타입 검사에서 fetch를 사용할 수 있다는 사실이 실제 실행 환경의 지원을 보장할까?",
+      "relatedConceptIds": [
+        "ts-modeling"
+      ],
+      "references": [
+        {
+          "title": "config 공식 문서",
+          "url": "https://www.typescriptlang.org/tsconfig/"
+        },
+        {
+          "title": "module 공식 문서",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+        }
+      ]
+    }
+  ]
+}

@@ -16,8 +16,8 @@ test("production Worker cold/warm과 두 메인 스레드 전략은 같은 결�
   await page.getByText("측정 환경 설정", { exact: false }).click();
   await page.getByLabel("기기 설명", { exact: true }).fill("browser test device");
   await page.getByLabel("DevTools 상태", { exact: true }).selectOption("closed");
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
-  await expect(page.getByRole("button", { name: "조건 적용", exact: true })).toBeDisabled();
+  await page.getByTestId("run-experiment").click();
+  await expect(page.getByTestId("apply-conditions")).toBeDisabled();
   const result = await record(page);
   expect(result.status).toBe("completed");
   expect(result.samples).toHaveLength(24);
@@ -34,7 +34,7 @@ test("production Worker cold/warm과 두 메인 스레드 전략은 같은 결�
     expect(sample.longTasks.status).toBe("collected");
     expect(sample.contaminationReasons).toEqual([]);
   }
-  await expect(page.getByRole("button", { name: "조건 적용", exact: true })).toBeEnabled();
+  await expect(page.getByTestId("apply-conditions")).toBeEnabled();
   expect(await page.evaluate(() => performance.getEntriesByType("measure").filter((entry) => entry.name.startsWith("fpl/")).length)).toBe(0);
 });
 
@@ -42,7 +42,7 @@ test("미지원 Long Tasks는 null과 사유로 기록하고 다음 실행도 �
   await page.addInitScript(() => { Object.defineProperty(window.PerformanceObserver, "supportedEntryTypes", { value: [] }); });
   await prepare(page);
   for (let attempt = 0; attempt < 2; attempt++) {
-    await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+    await page.getByTestId("run-experiment").click();
     const result = await record(page);
     expect(result.samples.every((sample) => sample.longTasks.status === "unsupported" && sample.longTasks.value === null && !!sample.longTasks.reason)).toBe(true);
   }
@@ -50,11 +50,11 @@ test("미지원 Long Tasks는 null과 사유로 기록하고 다음 실행도 �
 
 test("진행 중 중복 실행을 막고 중단 뒤 다시 실행할 수 있다", async ({ page }) => {
   await prepare(page);
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
-  await page.getByRole("button", { name: "실행 중단", exact: true }).click();
-  await expect(page.getByTestId("run-state")).toHaveText("실행 중단");
+  await page.getByTestId("run-experiment").click();
+  await page.getByRole("button", { name: "비교 중단", exact: true }).click();
+  await expect(page.getByTestId("run-state")).toHaveText("비교 중단");
   expect(JSON.parse(await page.getByTestId("run-record").textContent() || "null").status).toBe("cancelled");
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+  await page.getByTestId("run-experiment").click();
   expect((await record(page)).status).toBe("completed");
 });
 
@@ -66,7 +66,7 @@ test("visibilitychange 표본은 원본을 보존하고 유효 표본에서 제�
     };
   });
   await prepare(page);
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+  await page.getByTestId("run-experiment").click();
   const result = await record(page);
   expect(result.samples).toHaveLength(24);
   expect(result.samples.every((sample) => sample.contaminationReasons.includes("visibility-change"))).toBe(true);
@@ -85,12 +85,12 @@ test("정렬 Worker 시작 실패를 기록하고 새 실행에서 복구한다"
     };
   });
   await prepare(page);
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+  await page.getByTestId("run-experiment").click();
   await expect(page.getByTestId("run-state")).toHaveText("실행 실패");
   const failed = JSON.parse(await page.getByTestId("run-record").textContent() || "null") as RunRecord;
   expect(failed.samples.at(-1)?.status).toBe("failed");
   expect(failed.samples.at(-1)?.timings.compute.value).toBeNull();
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+  await page.getByTestId("run-experiment").click();
   expect((await record(page)).status).toBe("completed");
 });
 
@@ -102,7 +102,7 @@ test("Chrome trace의 User Timing 구간과 저장한 표본 duration을 대조�
   await page.getByRole("button", { name: "100만 건 준비 시작" }).click();
   await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
   await session.send("Tracing.start", { categories: "toplevel,devtools.timeline,blink.user_timing", transferMode: "ReturnAsStream" });
-  await page.getByRole("button", { name: "네 조건 비교 실행" }).click();
+  await page.getByTestId("run-experiment").click();
   const result = await record(page, 90_000);
   await writeFile("test-results/execution-run.json", JSON.stringify(result, null, 2));
   const complete = new Promise<{ stream: string }>((resolve, reject) => session.once("Tracing.tracingComplete", (value) => value.stream ? resolve({ stream: value.stream }) : reject(new Error("Missing trace stream"))));

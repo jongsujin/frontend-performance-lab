@@ -7,6 +7,7 @@
 - [제품 요구사항 문서(PRD)](docs/PRD.md)
 - [구체적인 구현 투두와 담당 배정](docs/IMPLEMENTATION_TODOS.md)
 - [에이전트 작업 규칙](AGENTS.md)
+- [Microtask 퀴즈와 단계별 해설 설계](docs/MICROTASK_QUIZ.md)
 - 목표: 동작 원리 이해 → 병목 분석 → 설계 선택을 재현 가능한 실험으로 증명
 - 첫 공개 범위: 이벤트 대시보드, 동기·Promise·Worker 비교, 실행 기록, 블로그 분석 글 연계
 - 예정 기술: Next.js, React, TypeScript, Web Worker, IndexedDB
@@ -51,7 +52,7 @@ npm run test:e2e
 npm run start
 ```
 
-`typecheck`는 Next.js 경로 타입을 먼저 생성하므로 깨끗한 checkout에서도 실행할 수 있습니다. E2E는 build 이후 포트 3100의 별도 production 서버를 자동 시작·종료합니다. Linux에서는 `npx playwright install --with-deps chromium`을 사용합니다. 단위 검증은 공유 타입·데이터 결정성/범위·공통 계산·준비 Worker 수명주기·URL 계약 62건입니다. E2E 22건은 홈·키보드 진입·모바일 너비·404 복귀·데이터 준비/탐색·실패 후 재시도·URL 복원·전략 결과 일치·실행 중단/재실행·Long Tasks 미지원·Chrome trace를 검증합니다. 실패 trace와 스크린샷은 로컬 `test-results/`에 보존하며 성능 절대 시간을 통과 기준으로 사용하지 않습니다.
+`typecheck`는 Next.js 경로 타입을 먼저 생성하므로 깨끗한 checkout에서도 실행할 수 있습니다. E2E는 build 이후 포트 3100의 별도 production 서버를 자동 시작·종료합니다. Linux에서는 `npx playwright install --with-deps chromium`을 사용합니다. 단위 검증은 공유 타입·데이터 결정성/범위·공통 계산·준비 Worker 수명주기·URL 계약·퀴즈 예제 등 72건입니다. E2E 34건은 홈·키보드 진입·모바일 너비·404 복귀·데이터 준비/탐색·실패 후 재시도·URL 복원·전략 결과 일치·실행 중단/재실행·Long Tasks 미지원·Chrome trace를 검증합니다. 실패 trace와 스크린샷은 로컬 `test-results/`에 보존하며 성능 절대 시간을 통과 기준으로 사용하지 않습니다.
 
 공유 계약은 `src/lib/dataset/types.ts`, `src/lib/runs/types.ts`, `src/workers/protocol.ts`에 있습니다. 미지원 측정값은 `null`과 사유로 표현하고, Worker cold/warm과 메인 스레드 전략을 타입으로 구분합니다. 준비 Worker와 응답 검증을 구현했으며, 정렬 Worker와 sync·microtask·Worker cold/warm 반복 실행도 같은 계약을 사용합니다.
 
@@ -61,7 +62,7 @@ npm run start
 
 홈의 **데이터 탐색 시작** 또는 `/experiments/main-thread`에서 사용할 수 있습니다.
 
-- 기본 1만 건, seed 42. 규모·seed·검색·유형·정렬을 변경한 뒤 **조건 적용**을 누릅니다.
+- 기본 1만 건, seed 42. 규모·seed·검색·유형·정렬을 변경한 뒤 **데이터 준비하기**(비교) 또는 **탐색 조건 적용**(탐색)을 누릅니다.
 - `mulberry32-v1` 생성기는 기준 시각 2025-01-01 UTC, seed는 0~4294967295 정수를 사용합니다. 알고리즘·필드 생성 순서·값 범위를 변경하면 생성기 버전을 올립니다.
 - 생성은 준비용 Worker에서 수행하며, 완료·실패·타임아웃·조건 변경·페이지 이탈 시 Worker를 종료합니다. 실패 시 같은 조건으로 재시도할 수 있습니다.
 - 100만 건은 공유 링크로 들어와도 **100만 건 준비 시작**을 한 번 더 선택해야 합니다. 데이터 준비·전달에는 큰 메모리가 필요합니다.
@@ -71,7 +72,7 @@ npm run start
 
 ## 반복 실행과 원본 계측
 
-데이터 준비 완료 후 **네 조건 비교 실행**을 누르면 sync·Promise Microtask·Worker cold/warm을 각각 워밍업 1회 후 5회(선택 시 10회) 실행합니다. 전체 원본 이벤트를 같은 정렬 기준으로 비교하며, 검색·유형 필터는 비교 입력을 줄이지 않습니다.
+데이터 준비 완료 후 **정렬 비교하기**을 누르면 sync·Promise Microtask·Worker cold/warm을 각각 워밍업 1회 후 5회(선택 시 10회) 실행합니다. 전체 원본 이벤트를 같은 정렬 기준으로 비교하며, 검색·유형 필터는 비교 입력을 줄이지 않습니다.
 
 실행 중 조건을 잠그고 중복 실행을 막습니다. Worker는 중단할 수 있고, 동기·Promise 계산은 메인 스레드를 점유하므로 중단 버튼에 즉시 반응하지 못할 수 있습니다. 완료 후 **원본 실행 기록 (ms)**에서 구간별 시간·지원 상태·환경·표본 순서·오염 사유를 확인합니다. 완료·실패·중단된 결과는 IndexedDB에 자동 저장합니다. 저장 실패 시 현재 결과를 유지하고 다운로드를 제공합니다.
 
@@ -100,3 +101,7 @@ Long Task는 메인 스레드 관측이며 Worker 내부 시간이나 TBT·INP�
 Lab은 실행 코드와 측정 근거를 제공하고, 분석 글은 [Fanta Jin 블로그](https://www.fantajin.com)의 기존 Obsidian → MDX 발행 흐름으로 관리합니다. 실험과 글을 양방향으로 연결하며, 원본 결과와 코드 버전을 함께 남깁니다. 단계별 범위는 PRD 13절을 참고하세요.
 
 원격 GitHub Actions CI는 사용자 요청으로 일시 제거했습니다. 로컬 검증 명령과 테스트는 유지하며, 다시 활성화하기 전까지 PR에서 실제 실행한 검증 결과를 기록합니다.
+
+### CS 개념과 상황 학습
+
+`/notes`에서 197개 질문과 49개 개념 노트를 검색하고, `/scenarios`에서 개념을 연결하는 상황 판단을 연습할 수 있습니다. 기존 데이터 성능 실험은 유지하며 관련 학습 화면에서 연결합니다. 외부 DB나 노션 동기화 없이 JSON 콘텐츠와 다운로드 가능한 SQLite 스냅샷을 사용합니다. 편집 방법과 범위는 [CS 지식 라이브러리 설계](docs/CS_KNOWLEDGE_LIBRARY.md)를 참고하세요.
