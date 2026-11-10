@@ -67,3 +67,9 @@ categoryId는 `javascript`, `html-css`, `react`, `typescript`, `network`, `front
 필수: 197개 질문의 ID/번호 연속성, 총 카테고리 8개, 질문→개념·개념→관련 개념·상황→개념의 참조 무결성, 공식 URL 형식, 개념의 필수 해설·예제·오해 항목, SQLite foreign_key_check와 JSON↔DB 개수 일치.
 
 화면: `/notes`, `/notes/[concept]`, `/questions/[id]`, `/scenarios`, `/scenarios/[id]`. 카테고리는 노트 목록에서 선택한다. 문제를 풀지 않아도 노트를 읽을 수 있고 관련 질문·상황·실험 사이를 이동할 수 있어야 한다.
+
+## T26: 처음 읽는 사람을 위한 설명 순서
+
+기본 함수·useState 등 필요한 사전 지식은 짧게 먼저 안내한다. 상황에서 일어나는 현상 → 코드와 실제 값 → 쉬운 말로 이유 → 정확한 용어 순서로 연결한다. 한 문단에 여러 새 용어를 소개하지 않는다. 객체 불변성·배칭·동시 작업 실패와 같은 확장 설명은 기본 예제와 실습 연결 이후에 제공한다. 실행·저장 인프라의 경계는 필요한 위치나 ‘더 알아보기’에서 설명하며 첫 안내를 채우지 않는다.
+
+이번 본문 검토 범위는 `js-promises`, `js-event-loop`, `react-state-snapshot`, `react-render-model` 네 노트다. 나머지 45개 노트와 질문 197개의 본문은 이 작업에서 다시 쓰지 않았다. 전체 노트의 읽기 폭·글자 크기·문단 간격과 실습 연결 위치는 공통 개선한다. `reading-guides.ts`는 문단 제목·사전 지식·기본/심화 경계만 담으며 본문 원본은 JSON이다. SQLite는 같은 JSON에서 다시 생성한다.
