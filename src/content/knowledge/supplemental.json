@@ -1,0 +1,71 @@
+{
+  "questions": [],
+  "concepts": [
+    {
+      "id": "fe-retry-idempotency",
+      "categoryId": "frontend-engineering",
+      "title": "불확실한 응답과 멱등 재시도",
+      "summary": "같은 작업 의도를 다시 보내더라도 중복 효과가 생기지 않도록 서버 계약과 클라이언트의 요청 식별을 연결합니다.",
+      "why": "네트워크 타임아웃 뒤에 사용자가 다시 누르는 상황에서 응답 유실과 실제 처리 실패를 구분해야 합니다.",
+      "explanation": [
+        "요청을 보낸 뒤 응답을 받지 못했다고 서버가 작업하지 않았다고 결론 낼 수 없습니다. 서버 처리가 성공하고 응답만 유실될 수 있으므로 클라이언트의 시간 초과와 도메인 작업 상태를 나눠 다룹니다.",
+        "멱등성은 같은 요청을 반복한 효과에 관한 성질입니다. API가 지원하는 멱등성 키는 동일한 작업 의도를 식별하는 한 방법이며, 키를 헤더에 적는 것만으로 성립하지 않습니다. 서버가 키와 매개변수, 처리 결과를 연결하는 계약을 구현해야 합니다.",
+        "클라이언트는 같은 의도의 재시도에 키를 유지하고 새로운 의도에는 새 키를 사용합니다. 처리 상태 조회, 확인 중 UI, 중복 클릭 방지도 함께 설계합니다. 키의 보존 기간과 동시 요청·오류 응답 처리, 외부 시스템까지의 보장 범위는 API마다 확인해야 합니다."
+      ],
+      "example": {
+        "language": "text",
+        "code": "POST /orders/order-42/confirm\nIdempotency-Key: intent-order-42-v1\n\n타임아웃 후 같은 주문 의도를 재시도:\n같은 키 + 같은 의미의 매개변수\n\n새로운 주문 의도:\n새 키 + 별도의 주문 식별",
+        "explanation": "설명용 요청 계약입니다. 실제 서버·결제를 실행하지 않습니다. 응답 유실 뒤 상태를 확인하고 같은 요청 의도를 유지하는 관계를 보여줍니다."
+      },
+      "pitfalls": [
+        "멱등성 키를 프론트엔드에서 만들었다는 사실만으로 서버 처리까지 보장된다고 생각하지 않습니다.",
+        "멱등 재시도는 서로 다른 사용자의 같은 좌석 확보 경쟁을 자동으로 해결하지 않습니다. 별도의 자원 상태 검증·원자성이 필요합니다."
+      ],
+      "checkQuestion": "서버가 성공했지만 응답을 못 받은 경우, 버튼 비활성화·상태 조회·멱등성 키는 각각 어떤 문제를 해결하나요?",
+      "relatedConceptIds": [
+        "net-methods",
+        "fe-storage-security",
+        "js-network"
+      ],
+      "references": [
+        {
+          "title": "Stripe · 멱등 요청",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        }
+      ]
+    },
+    {
+      "id": "fe-windowing",
+      "categoryId": "frontend-engineering",
+      "title": "큰 데이터와 적은 DOM: 목록 가상화",
+      "summary": "전체 데이터의 크기와 화면에 유지하는 행 수를 나눠 렌더링 작업량을 제한합니다.",
+      "why": "데이터 계산을 빠르게 만들어도 수만 개의 DOM을 업데이트하는 비용은 남습니다. 계산과 표시가 서로 다른 병목일 때 필요합니다.",
+      "explanation": [
+        "가상화는 스크롤 위치와 화면 크기를 기준으로 현재 보이는 항목과 주변 일부만 DOM에 유지하는 방법입니다. 전체 공간의 크기는 보존하면서 실제 표시할 범위를 이동시킵니다.",
+        "Worker는 계산 위치를 나누지만 일반적인 페이지 DOM을 대신 렌더링하지 않습니다. 메모이제이션도 이미 존재하는 수많은 요소의 모든 비용을 없애지 않습니다. 프로파일에서 React 업데이트·스타일·Layout 구간을 구분한 뒤 표시량을 줄일 이유를 확인합니다.",
+        "가상화에는 행 높이 측정, 화면 밖 초점과 선택 상태, 스크린리더, 브라우저 검색·인쇄 같은 비용이 있습니다. 일정한 행 높이와 충분한 overscan은 구현을 단순하게 만들지만 과도한 overscan은 표시량을 다시 늘립니다. 페이지네이션이 요구사항을 만족하면 더 간단할 수 있습니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const first = Math.floor(scrollTop / rowHeight);\nconst visibleCount = Math.ceil(viewportHeight / rowHeight);\nconst start = Math.max(0, first - overscan);\nconst end = Math.min(items.length, first + visibleCount + overscan);\nconst visibleItems = items.slice(start, end);",
+        "explanation": "고정 높이 행의 표시 범위만 계산하는 설명용 예제입니다. 전체 높이 유지·행 배치·초점 처리가 없는 완성된 가상화 컴포넌트는 아닙니다."
+      },
+      "pitfalls": [
+        "무한 스크롤은 데이터를 이어 받는 방식이고 가상화는 유지하는 DOM 수를 제한하는 방식입니다. 둘은 같은 기능이 아닙니다.",
+        "큰 배열을 가상화해도 비효율적인 필터·정렬 계산 자체가 사라지는 것은 아닙니다."
+      ],
+      "checkQuestion": "계산은 짧고 Layout이 긴 프로파일에서 Worker·메모이제이션·페이지네이션·가상화를 어떤 근거로 비교하겠습니까?",
+      "relatedConceptIds": [
+        "react-performance",
+        "html-layout",
+        "algo-analysis"
+      ],
+      "references": [
+        {
+          "title": "web.dev · 긴 목록의 가상화",
+          "url": "https://web.dev/articles/virtualize-long-lists-react-window"
+        }
+      ]
+    }
+  ]
+}

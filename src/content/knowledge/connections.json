@@ -1,0 +1,92 @@
+{
+  "js-event-loop": [
+    "os-process",
+    "html-script",
+    "fe-browser-pipeline",
+    "react-performance"
+  ],
+  "os-process": [
+    "js-event-loop"
+  ],
+  "html-script": [
+    "js-event-loop"
+  ],
+  "fe-browser-pipeline": [
+    "js-event-loop"
+  ],
+  "js-promises": [
+    "react-effects",
+    "ts-generics"
+  ],
+  "react-effects": [
+    "js-promises",
+    "js-scope"
+  ],
+  "ts-generics": [
+    "js-promises"
+  ],
+  "js-scope": [
+    "react-effects"
+  ],
+  "js-collections": [
+    "react-state-snapshot",
+    "algo-structures"
+  ],
+  "react-state-snapshot": [
+    "js-collections"
+  ],
+  "algo-structures": [
+    "js-collections"
+  ],
+  "ts-modeling": [
+    "fe-api-boundaries",
+    "js-network"
+  ],
+  "fe-api-boundaries": [
+    "ts-modeling",
+    "net-methods"
+  ],
+  "js-network": [
+    "ts-modeling"
+  ],
+  "react-performance": [
+    "html-layout",
+    "js-event-loop",
+    "fe-windowing"
+  ],
+  "html-layout": [
+    "react-performance"
+  ],
+  "fe-windowing": [
+    "react-performance"
+  ],
+  "fe-storage-security": [
+    "net-http",
+    "net-tls"
+  ],
+  "net-http": [
+    "fe-storage-security"
+  ],
+  "net-tls": [
+    "fe-storage-security"
+  ],
+  "net-methods": [
+    "fe-api-boundaries",
+    "fe-retry-idempotency"
+  ],
+  "fe-retry-idempotency": [
+    "net-methods"
+  ],
+  "os-sync": [
+    "react-data-flow"
+  ],
+  "react-data-flow": [
+    "os-sync"
+  ],
+  "html-semantics": [
+    "react-identity"
+  ],
+  "react-identity": [
+    "html-semantics"
+  ]
+}

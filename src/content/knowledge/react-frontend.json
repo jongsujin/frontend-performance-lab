@@ -1,0 +1,2217 @@
+{
+  "questions": [
+    {
+      "id": "q-062",
+      "sourceNumber": 62,
+      "categoryId": "react",
+      "title": "React는 어떤 문제를 해결하는 라이브러리인가?",
+      "kind": "concept",
+      "answer": "React는 컴포넌트를 조합해 사용자 인터페이스를 만드는 라이브러리다. 개발자는 props와 state에 따른 UI를 선언하고, React는 업데이트 때 다음 UI를 계산해 필요한 변경을 반영한다. 라우팅·서버 데이터 캐시·배포까지 모두 규정하지 않으므로 애플리케이션의 요구에 따라 프레임워크와 도구를 함께 선택한다.",
+      "reasoning": [
+        "상태와 화면의 대응을 선언하면 수동 DOM 동기화 지점을 줄일 수 있다.",
+        "컴포넌트 경계는 재사용뿐 아니라 데이터와 책임의 경계다."
+      ],
+      "pitfall": "React 사용 자체가 성능이나 좋은 아키텍처를 보장하지 않는다.",
+      "conceptIds": [
+        "react-render-model"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/render-and-commit"
+      ]
+    },
+    {
+      "id": "q-063",
+      "sourceNumber": 63,
+      "categoryId": "react",
+      "title": "React의 동작 원리와 장단점은 무엇인가?",
+      "kind": "concept",
+      "answer": "React는 입력에서 UI 트리를 계산하는 렌더 단계와 결과를 반영하는 커밋 단계를 나눈다. 선언적 컴포넌트와 단방향 데이터 흐름은 복잡한 UI를 나누고 추적하는 데 유리하다. 반면 상태 소유권, Effect, 번들·렌더 비용을 설계해야 하며 도구 선택과 학습 비용이 있다. 장단점은 화면 규모와 팀의 운영 요구를 기준으로 판단한다.",
+      "reasoning": [
+        "계산과 DOM 변경을 구분하면 불필요한 렌더와 실제 변경을 따로 진단할 수 있다.",
+        "생태계의 선택 자유는 통합 책임과 버전 관리 비용도 가져온다."
+      ],
+      "pitfall": "가상 DOM을 쓴다는 이유로 모든 직접 DOM 코드보다 빠르다고 단정하지 않는다.",
+      "conceptIds": [
+        "react-render-model"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/render-and-commit"
+      ]
+    },
+    {
+      "id": "q-064",
+      "sourceNumber": 64,
+      "categoryId": "react",
+      "title": "가상 DOM은 무엇을 뜻하는가?",
+      "kind": "concept",
+      "answer": "가상 DOM은 실제 DOM을 직접 조작하기 전에 UI를 메모리상의 객체 구조로 표현하는 방식을 가리킨다. React 엘리먼트는 특정 시점에 원하는 UI의 설명이며 DOM 노드 자체가 아니다. React는 이 설명과 이전 트리의 관계를 이용해 업데이트를 처리한다. DOM의 모든 동작을 그대로 복제한 브라우저나 독립적인 속도 보장 장치로 이해하면 안 된다.",
+      "reasoning": [
+        "UI 설명과 실제 호스트 노드를 분리하면 선언적인 조합이 가능하다.",
+        "트리 비교에도 비용이 있으므로 실제 작업량은 화면과 업데이트 패턴에 달려 있다."
+      ],
+      "pitfall": "가상 DOM이라는 표현을 React 내부 알고리즘 전체와 같은 뜻으로 쓰지 않는다.",
+      "conceptIds": [
+        "react-render-model"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/render-and-commit"
+      ]
+    },
+    {
+      "id": "q-065",
+      "sourceNumber": 65,
+      "categoryId": "react",
+      "title": "React는 새 UI 설명을 어떻게 화면에 반영하는가?",
+      "kind": "concept",
+      "answer": "상태 변경 등으로 렌더가 요청되면 React는 컴포넌트를 호출해 다음 UI를 계산한다. 타입과 key 등으로 트리의 대응을 판단하고 커밋에서 필요한 DOM 변경을 반영한다. 그 뒤 브라우저가 레이아웃과 페인트를 수행한다. 렌더가 일어났어도 결과가 같으면 DOM 변경이 없을 수 있고, 커밋되지 않은 렌더도 있을 수 있다.",
+      "reasoning": [
+        "컴포넌트 호출은 계산이고 커밋은 외부에 반영하는 단계다.",
+        "정체성이 달라지면 기존 상태를 재사용하지 않고 새 컴포넌트로 처리할 수 있다."
+      ],
+      "pitfall": "모든 업데이트가 DOM 전체를 다시 만든다는 설명은 부정확하다.",
+      "conceptIds": [
+        "react-render-model"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/render-and-commit",
+        "https://react.dev/learn/preserving-and-resetting-state"
+      ]
+    },
+    {
+      "id": "q-066",
+      "sourceNumber": 66,
+      "categoryId": "react",
+      "title": "JSX는 무엇이며 HTML과 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "JSX는 JavaScript 안에서 UI 구조를 표현하는 문법 확장이다. 빌드 도구는 이를 React 엘리먼트를 만드는 호출로 변환하며 중괄호 안에는 JavaScript 표현식을 넣는다. HTML과 비슷하지만 className, 닫는 태그, 컴포넌트 이름 등 규칙이 다르다. JSX는 필수는 아니며 문자열 템플릿이나 DOM 노드 그 자체도 아니다.",
+      "reasoning": [
+        "마크업과 렌더 논리를 같은 컴포넌트 책임 안에 둘 수 있다.",
+        "표현식의 결과가 UI 값이므로 문장과 표현식의 차이를 구별해야 한다."
+      ],
+      "pitfall": "일반 문자열 삽입의 이스케이프가 dangerouslySetInnerHTML 사용까지 안전하게 만들지는 않는다.",
+      "conceptIds": [
+        "react-render-model"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/writing-markup-with-jsx"
+      ]
+    },
+    {
+      "id": "q-067",
+      "sourceNumber": 67,
+      "categoryId": "react",
+      "title": "React 엘리먼트와 컴포넌트는 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "컴포넌트는 입력을 받아 UI를 정의하는 재사용 단위이며 함수나 클래스 등으로 작성한다. 엘리먼트는 특정 컴포넌트나 태그를 어떤 props로 표시할지 기술하는 값이다. 예를 들어 Greeting은 컴포넌트이고 <Greeting name=\"수진\" />은 엘리먼트다. 같은 컴포넌트라도 트리의 다른 위치에 배치되면 별도의 상태를 가질 수 있다.",
+      "reasoning": [
+        "정의와 인스턴스화할 UI 설명을 구분하면 컴포넌트 조합을 이해하기 쉽다.",
+        "엘리먼트는 실제 DOM을 만드는 명령형 호출과 다르다."
+      ],
+      "pitfall": "컴포넌트 함수를 임의로 직접 호출해 Hook 실행을 대신하지 않는다.",
+      "conceptIds": [
+        "react-render-model"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/writing-markup-with-jsx",
+        "https://react.dev/learn/preserving-and-resetting-state"
+      ]
+    },
+    {
+      "id": "q-068",
+      "sourceNumber": 68,
+      "categoryId": "react",
+      "title": "함수 컴포넌트는 어떻게 정의하고 사용하는가?",
+      "kind": "concept",
+      "answer": "이름이 대문자로 시작하는 함수를 정의하고 props를 받아 JSX 등의 렌더 가능한 값을 반환한다. 다른 컴포넌트에서는 <Card title=\"제목\" />처럼 사용한다. 상태와 외부 동기화가 필요하면 최상위에서 Hook을 호출한다. 렌더 과정은 입력에 따른 계산으로 유지하고 이벤트나 Effect에 필요한 부작용을 배치한다.",
+      "reasoning": [
+        "대문자 이름은 사용자 컴포넌트를 소문자 호스트 태그와 구별한다.",
+        "컴포넌트 경계는 독립적인 상태와 재사용 가능한 계약을 제공한다."
+      ],
+      "pitfall": "부모 함수 안에 컴포넌트 정의를 중첩하면 매 렌더 새 타입으로 인식되어 상태가 초기화될 수 있다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/writing-markup-with-jsx",
+        "https://react.dev/reference/rules/rules-of-hooks",
+        "https://react.dev/learn/preserving-and-resetting-state"
+      ]
+    },
+    {
+      "id": "q-069",
+      "sourceNumber": 69,
+      "categoryId": "react",
+      "title": "클래스 컴포넌트 사용 경험은 어떻게 설명할까?",
+      "kind": "experience",
+      "answer": "실제 사용 여부부터 밝히고 프로젝트의 클래스 컴포넌트가 맡은 역할, state·수명주기·에러 처리 중 직접 다룬 부분을 고른다. 문제 상황과 수정 전후의 코드 또는 확인 방법을 연결한다. 경험이 없다면 없다고 말하고 함수 컴포넌트와 비교해 학습한 내용을 구분한다. 사용하지 않은 서비스나 마이그레이션 성과를 사례로 만들지 않는다.",
+      "reasoning": [
+        "구체적인 역할과 직접 한 변경을 구분해야 경험의 범위를 검증할 수 있다.",
+        "수명주기 지식과 실제 운영 경험은 서로 다른 증거다."
+      ],
+      "pitfall": "타인의 사례나 예제 코드를 자신의 프로젝트 경험으로 서술하지 않는다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Component"
+      ]
+    },
+    {
+      "id": "q-070",
+      "sourceNumber": 70,
+      "categoryId": "react",
+      "title": "클래스 컴포넌트와 함수 컴포넌트의 실행 모델은 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "클래스는 인스턴스의 this.state와 메서드를 사용하고 함수는 렌더마다 호출되며 Hook으로 상태를 연결한다. 함수의 이벤트 핸들러와 Effect는 해당 렌더의 값을 캡처한다. 클래스의 수명주기는 인스턴스 중심이지만 Effect는 동기화 중심이다. 신규 코드는 함수 사용이 권장되며 기존 클래스 유지 여부는 변경 비용과 요구 기능을 보고 결정한다.",
+      "reasoning": [
+        "함수의 클로저와 클래스 인스턴스의 변경 가능한 필드가 값 접근 방식에 영향을 준다.",
+        "로직 재사용은 custom Hook으로 구성할 수 있다."
+      ],
+      "pitfall": "함수 컴포넌트는 상태가 없는 컴포넌트라는 예전 분류를 그대로 적용하지 않는다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Component",
+        "https://react.dev/reference/rules/rules-of-hooks"
+      ]
+    },
+    {
+      "id": "q-071",
+      "sourceNumber": 71,
+      "categoryId": "react",
+      "title": "React 컴포넌트의 수명은 어떻게 이해해야 하는가?",
+      "kind": "concept",
+      "answer": "컴포넌트는 트리에 추가되고 입력 변화로 업데이트되며 제거될 수 있다. 클래스에서는 mount·update·unmount 단계의 수명주기 메서드로 관련 작업을 처리한다. 함수에서는 렌더 계산과 외부 동기화의 시작·정리를 나눈다. 렌더 시도 횟수와 커밋 횟수가 같다고 가정하지 말고, 자원 연결은 재설정과 정리가 가능하게 만든다.",
+      "reasoning": [
+        "컴포넌트의 존재 수명과 개별 Effect의 동기화 수명은 다르다.",
+        "순수 렌더와 대칭적인 정리는 재시도와 개발 검증에도 안전하다."
+      ],
+      "pitfall": "빈 의존성 Effect를 애플리케이션 전체의 단 한 번 실행 보장으로 설명하지 않는다.",
+      "conceptIds": [
+        "react-effects"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Component",
+        "https://react.dev/learn/synchronizing-with-effects"
+      ]
+    },
+    {
+      "id": "q-072",
+      "sourceNumber": 72,
+      "categoryId": "react",
+      "title": "클래스의 주요 수명주기 메서드는 어떤 책임을 갖는가?",
+      "kind": "concept",
+      "answer": "render는 순수하게 UI를 계산하고 componentDidMount는 마운트 후 작업, componentDidUpdate는 커밋된 업데이트 후 동기화, componentWillUnmount는 제거 전 정리를 맡는다. 업데이트 메서드에서 이전 props·state와 비교 없이 상태를 계속 바꾸면 반복 갱신이 생길 수 있다. 오래된 UNSAFE_ 수명주기를 새 코드의 기본 패턴으로 사용하지 않는다.",
+      "reasoning": [
+        "렌더 중 외부 작업은 재시도에서 중복될 수 있어 커밋 이후 책임과 분리한다.",
+        "연결 생성과 해제의 짝을 맞추면 누수를 줄일 수 있다."
+      ],
+      "pitfall": "shouldComponentUpdate를 외부 동기화나 부작용 실행 장소로 쓰지 않는다.",
+      "conceptIds": [
+        "react-effects"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Component"
+      ]
+    },
+    {
+      "id": "q-073",
+      "sourceNumber": 73,
+      "categoryId": "react",
+      "title": "함수 컴포넌트와 custom Hook의 장점은 무엇인가?",
+      "kind": "concept",
+      "answer": "함수 컴포넌트는 props에서 UI를 계산하는 구조를 간결하게 표현하고 Hook으로 상태와 동기화 로직을 구성한다. custom Hook은 관심사별 로직을 재사용해 클래스의 여러 수명주기에 흩어진 작업을 모을 수 있다. 다만 클로저와 의존성 규칙을 이해해야 하며 함수 사용만으로 코드가 단순해지거나 실행 속도가 빨라지는 것은 아니다.",
+      "reasoning": [
+        "재사용 단위를 UI 모양과 분리해 설계할 수 있다.",
+        "this 바인딩 관리가 필요 없어 일부 실수 가능성을 줄인다."
+      ],
+      "pitfall": "custom Hook을 호출하는 모든 컴포넌트가 같은 상태를 공유한다고 생각하지 않는다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/rules/rules-of-hooks",
+        "https://react.dev/reference/react/Component"
+      ]
+    },
+    {
+      "id": "q-074",
+      "sourceNumber": 74,
+      "categoryId": "react",
+      "title": "Hook은 무엇이며 어떤 호출 규칙이 있는가?",
+      "kind": "concept",
+      "answer": "Hook은 함수 컴포넌트와 custom Hook에서 React의 상태·컨텍스트·동기화 기능 등을 사용하는 API다. 일반적인 Hook은 React 함수의 최상위에서 호출하고 조건문·반복문·이벤트 내부에서 호출하지 않는다. React가 호출 순서에 따라 상태를 연결하기 때문이다. 이름이 use로 시작한다고 임의의 함수가 자동으로 전역 상태 저장소가 되는 것은 아니다.",
+      "reasoning": [
+        "호출 순서를 일정하게 유지해야 렌더 사이의 상태 대응이 유지된다.",
+        "custom Hook은 공통 로직을 추출하지만 각 호출의 상태는 독립적이다."
+      ],
+      "pitfall": "use API에는 별도 규칙이 있으므로 모든 use 계열 API의 제약이 완전히 같다고 단정하지 않는다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/rules/rules-of-hooks"
+      ]
+    },
+    {
+      "id": "q-075",
+      "sourceNumber": 75,
+      "categoryId": "react",
+      "title": "함수 컴포넌트에서는 수명주기와 비슷한 작업을 어떻게 구성하는가?",
+      "kind": "concept",
+      "answer": "외부 시스템과의 연결은 useEffect의 setup과 cleanup으로 구성한다. 의존성이 바뀌면 이전 동기화를 정리하고 새 값으로 동기화하며 제거 시에도 정리한다. mount·update·unmount 때 하던 작업을 일부 표현할 수 있지만 Effect는 클래스 메서드의 정확한 일대일 대체가 아니다. 사용자가 일으킨 작업과 렌더로 계산할 수 있는 값은 각각 이벤트와 렌더에 둔다.",
+      "reasoning": [
+        "하나의 동기화 책임을 setup과 cleanup에 모으면 값 변경과 제거를 함께 다룬다.",
+        "의존성은 실행하고 싶은 시점이 아니라 Effect가 사용하는 반응형 값으로 결정한다."
+      ],
+      "pitfall": "[]를 넣어 린트 경고를 없애는 방식으로 실행 횟수만 통제하지 않는다.",
+      "conceptIds": [
+        "react-effects"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/synchronizing-with-effects"
+      ]
+    },
+    {
+      "id": "q-076",
+      "sourceNumber": 76,
+      "categoryId": "react",
+      "title": "useEffect와 useLayoutEffect는 언제 구분해 사용하는가?",
+      "kind": "concept",
+      "answer": "둘 다 클라이언트 커밋 이후 외부 작업을 연결하지만 useLayoutEffect는 페인트 전에 실행되어 레이아웃 측정과 즉시 조정에 쓰인다. 실행과 그 안의 동기 업데이트가 페인트를 막을 수 있어 필요한 경우로 한정한다. 일반적인 구독과 외부 동기화에는 useEffect가 적합하다. useEffect의 실행을 모든 상황에서 페인트 뒤라고 절대화하지 않는다.",
+      "reasoning": [
+        "위치 측정 후 화면을 수정해야 할 때 페인트 전 처리가 깜빡임을 줄일 수 있다.",
+        "페인트를 막는 작업이 길면 사용자 반응성이 나빠질 수 있다."
+      ],
+      "pitfall": "서버에는 브라우저 레이아웃이 없고 Effect도 서버 렌더링에서 실행되지 않는다.",
+      "conceptIds": [
+        "react-effects"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/useLayoutEffect",
+        "https://react.dev/learn/synchronizing-with-effects"
+      ]
+    },
+    {
+      "id": "q-077",
+      "sourceNumber": 77,
+      "categoryId": "react",
+      "title": "PureComponent는 무엇을 비교하는가?",
+      "kind": "concept",
+      "answer": "PureComponent는 클래스 컴포넌트의 props와 state를 얕게 비교하여 같을 때 일부 렌더를 건너뛰도록 돕는다. 중첩 객체를 직접 바꾸고 같은 참조를 유지하면 변경을 놓칠 수 있고, 매번 새 객체를 전달하면 값이 비슷해도 비교에서 달라진다. 따라서 불변성과 안정적인 입력 설계가 중요하며 사용 여부는 실제 렌더 비용을 보고 판단한다.",
+      "reasoning": [
+        "얕은 비교는 객체 내부의 전체 구조를 순회하는 깊은 비교와 다르다.",
+        "참조 변경을 의미 있는 신호로 유지해야 비교 최적화가 작동한다."
+      ],
+      "pitfall": "PureComponent는 컴포넌트의 모든 작업이나 Context 업데이트를 무조건 막는 장치가 아니다.",
+      "conceptIds": [
+        "react-performance"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/PureComponent"
+      ]
+    },
+    {
+      "id": "q-078",
+      "sourceNumber": 78,
+      "categoryId": "react",
+      "title": "shouldComponentUpdate는 어떤 용도로 사용하는가?",
+      "kind": "concept",
+      "answer": "클래스의 shouldComponentUpdate는 다음 props·state를 보고 렌더를 건너뛸 수 있는지 판단하는 최적화 지점이다. 기본값은 업데이트를 허용하는 동작이며 수동 비교보다 PureComponent가 적합한 경우가 많다. 잘못된 비교는 필요한 UI 갱신을 누락시킬 수 있다. 정확성이 이 메서드에 의존하게 만들지 말고 프로파일 결과로 도입한다.",
+      "reasoning": [
+        "비교 비용이 렌더 비용보다 크면 최적화 이득이 없다.",
+        "함수 props를 포함한 입력을 빠뜨리면 오래된 동작이 남을 수 있다."
+      ],
+      "pitfall": "반환값을 부작용 실행이나 상태 동기화의 신호로 사용하지 않는다.",
+      "conceptIds": [
+        "react-performance"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Component",
+        "https://react.dev/reference/react/PureComponent"
+      ]
+    },
+    {
+      "id": "q-079",
+      "sourceNumber": 79,
+      "categoryId": "react",
+      "title": "React state는 일반 변수와 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "state는 렌더 사이에 React가 보존하고 업데이트 요청을 통해 UI 계산에 반영하는 컴포넌트의 기억이다. 일반 지역 변수는 호출마다 다시 만들어지고 값 변경만으로 재렌더를 요청하지 않는다. 각 렌더의 state는 스냅샷이므로 setter를 불러도 현재 함수의 변수는 즉시 바뀌지 않는다. 화면에 영향을 주지 않는 유지 값에는 ref가 더 적합할 수 있다.",
+      "reasoning": [
+        "상태 보존과 재렌더 요청이 일반 변수와 구별되는 핵심이다.",
+        "화면을 결정하는 값인지 여부가 state와 ref 선택 기준이 된다."
+      ],
+      "pitfall": "setter를 부른 직후의 로그가 옛 값이라고 업데이트 실패로 판단하지 않는다.",
+      "conceptIds": [
+        "react-state-snapshot"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/state-as-a-snapshot",
+        "https://react.dev/learn/referencing-values-with-refs"
+      ]
+    },
+    {
+      "id": "q-080",
+      "sourceNumber": 80,
+      "categoryId": "react",
+      "title": "React 상태의 위치와 관리 방식을 어떻게 정하는가?",
+      "kind": "concept",
+      "answer": "상태는 우선 필요한 컴포넌트 가까이에 두고 여러 곳이 공유할 때 공통 부모로 올린다. 단순 상태는 useState, 복잡한 전이는 useReducer로 정리하고 전달이 어려우면 조합이나 Context를 검토한다. 서버 데이터는 캐시와 재검증 요구를 따로 보고 전용 도구를 선택한다. 파생 가능한 값을 중복 저장하지 않는 것도 상태 관리의 중요한 부분이다.",
+      "reasoning": [
+        "소유자가 명확하면 수정 경로와 불일치 가능성이 줄어든다.",
+        "수명·변경 빈도·서버 소유 여부가 도구 선택보다 먼저다."
+      ],
+      "pitfall": "많이 쓰이는 라이브러리라는 이유만으로 모든 상태를 전역화하지 않는다.",
+      "conceptIds": [
+        "react-data-flow"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/state-as-a-snapshot",
+        "https://react.dev/reference/react/createContext",
+        "https://tanstack.com/query/latest/docs/framework/react/overview",
+        "https://react.dev/reference/react/useReducer"
+      ]
+    },
+    {
+      "id": "q-081",
+      "sourceNumber": 81,
+      "categoryId": "react",
+      "title": "Props drilling의 부담은 어떻게 줄이는가?",
+      "kind": "concept",
+      "answer": "props drilling은 깊은 자식에 값을 주기 위해 중간 컴포넌트들이 props를 전달하는 상황이다. 흐름이 명확하다는 장점도 있으므로 전달 단계 자체를 문제로 보지 않는다. 중간 계층이 데이터를 알 필요가 없다면 children 조합이나 경계를 재설계하고, 넓은 트리에 공통 값이 필요하면 Context를 검토한다. 전역 저장소는 추가 요구가 있을 때 선택한다.",
+      "reasoning": [
+        "명시적인 props는 컴포넌트의 의존성을 읽기 쉽게 한다.",
+        "Context는 전달을 줄이지만 소비 범위와 값 변경의 영향을 설계해야 한다."
+      ],
+      "pitfall": "props 전달을 없애려고 불필요한 전역 의존성을 만들지 않는다.",
+      "conceptIds": [
+        "react-data-flow"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/passing-props-to-a-component",
+        "https://react.dev/reference/react/createContext"
+      ]
+    },
+    {
+      "id": "q-082",
+      "sourceNumber": 82,
+      "categoryId": "react",
+      "title": "자식은 부모에게 변경 의도를 어떻게 전달하는가?",
+      "kind": "concept",
+      "answer": "부모가 콜백을 props로 전달하고 자식이 이벤트에서 그 콜백을 호출한다. 부모는 전달받은 값이나 의도를 검증해 자신의 상태를 갱신한다. 이는 상태가 자식에서 부모로 직접 이동하거나 props를 거꾸로 수정하는 것이 아니다. 형제 간 공유도 같은 원리로 공통 부모가 상태를 소유하고 각 자식에게 값과 콜백을 전달한다.",
+      "reasoning": [
+        "데이터 소유권은 유지하면서 자식의 사용자 입력을 부모에 알릴 수 있다.",
+        "콜백 계약을 값 또는 도메인 이벤트로 명확히 하면 결합을 줄인다."
+      ],
+      "pitfall": "부모의 객체 props를 자식에서 직접 변경해 전달을 대신하지 않는다.",
+      "conceptIds": [
+        "react-data-flow"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/passing-props-to-a-component",
+        "https://react.dev/learn/responding-to-events"
+      ]
+    },
+    {
+      "id": "q-083",
+      "sourceNumber": 83,
+      "categoryId": "react",
+      "title": "Props와 state는 무엇이 다른가?",
+      "kind": "concept",
+      "answer": "props는 컴포넌트 외부에서 전달된 입력이고 state는 컴포넌트가 렌더 사이에 기억하는 값이다. 둘 다 렌더에서는 읽기 전용 스냅샷처럼 다루고 state 변경은 setter를 통해 요청한다. 부모의 state가 자식에게는 props로 전달될 수 있으므로 데이터 자체의 종류보다 소유권이 차이를 결정한다. props를 초기 state로 복사할 때는 이후 갱신 정책을 명확히 해야 한다.",
+      "reasoning": [
+        "같은 값도 어느 컴포넌트에서 보느냐에 따라 props 또는 state다.",
+        "중복 저장을 줄이면 부모와 자식의 불일치를 피할 수 있다."
+      ],
+      "pitfall": "props가 바뀌면 useState의 초기값도 자동으로 다시 적용된다고 생각하지 않는다.",
+      "conceptIds": [
+        "react-data-flow"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/passing-props-to-a-component",
+        "https://react.dev/learn/state-as-a-snapshot"
+      ]
+    },
+    {
+      "id": "q-084",
+      "sourceNumber": 84,
+      "categoryId": "react",
+      "title": "state를 직접 변경하지 않고 setter를 사용하는 이유는 무엇인가?",
+      "kind": "concept",
+      "answer": "setter는 React에 다음 상태 계산과 렌더를 요청하는 통로다. 객체를 직접 바꾸면 이전 렌더의 스냅샷을 훼손하고 같은 참조를 사용해 변경이 감지되지 않을 수 있다. 변경한 경로를 복사하여 새 값을 전달하거나 이전 값에 의존하는 업데이터를 사용한다. 불변성은 비교 최적화뿐 아니라 과거 상태를 추적하고 동시 작업을 이해하는 데도 필요하다.",
+      "reasoning": [
+        "직접 변경은 React의 업데이트 요청을 우회한다.",
+        "이전 참조를 보존하면 상태 전이를 예측하고 디버깅하기 쉽다."
+      ],
+      "pitfall": "const 선언만으로 객체의 내부까지 불변이 되는 것은 아니다.",
+      "conceptIds": [
+        "react-state-snapshot"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/updating-objects-in-state",
+        "https://react.dev/learn/queueing-a-series-of-state-updates"
+      ]
+    },
+    {
+      "id": "q-085",
+      "sourceNumber": 85,
+      "categoryId": "react",
+      "title": "React는 상태 변경을 어떤 방식으로 처리하는가?",
+      "kind": "concept",
+      "answer": "useState의 setter는 업데이트를 큐에 넣고 React가 다음 렌더를 계산하도록 요청한다. 같은 값인지 판단할 때 Object.is 비교가 사용되어 동일한 값이면 업데이트를 건너뛸 수 있다. React가 모든 객체 내부를 계속 감시하는 것은 아니다. 새 렌더의 UI 설명을 처리하는 과정과 상태 값 비교, 실제 DOM 반영은 서로 구분해야 한다.",
+      "reasoning": [
+        "업데이트 요청과 UI 트리 비교는 서로 다른 단계다.",
+        "객체 내부를 변경하고 같은 참조를 전달하면 비교 신호가 사라진다."
+      ],
+      "pitfall": "React가 모든 변수의 변경을 자동으로 추적한다고 설명하지 않는다.",
+      "conceptIds": [
+        "react-state-snapshot"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/state-as-a-snapshot",
+        "https://react.dev/learn/updating-objects-in-state",
+        "https://react.dev/learn/render-and-commit",
+        "https://react.dev/reference/react/useState"
+      ]
+    },
+    {
+      "id": "q-086",
+      "sourceNumber": 86,
+      "categoryId": "react",
+      "title": "객체와 배열 state의 불변성은 어떻게 유지하는가?",
+      "kind": "concept",
+      "answer": "변경할 경로의 객체와 배열을 새로 만들고 나머지는 공유한다. 배열은 map·filter·전개 등으로 다음 값을 만들고 중첩 객체는 바뀐 단계마다 복사한다. 전개는 얕은 복사이므로 내부 객체를 직접 바꾸지 않도록 주의한다. 복잡한 전이는 reducer나 Immer 기반 도구로 표현할 수 있지만 결과가 이전 상태를 훼손하지 않아야 한다는 원칙은 같다.",
+      "reasoning": [
+        "구조적 공유는 불필요한 전체 복사 비용을 줄인다.",
+        "이전 스냅샷을 지키면 참조 비교와 상태 이력의 의미를 보존한다."
+      ],
+      "pitfall": "얕게 복사한 배열의 요소 객체를 수정하면 원본 요소도 바뀔 수 있다.",
+      "conceptIds": [
+        "react-state-snapshot"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/updating-objects-in-state"
+      ]
+    },
+    {
+      "id": "q-087",
+      "sourceNumber": 87,
+      "categoryId": "react",
+      "title": "상태 setter를 호출하면 언제 값이 바뀌는가?",
+      "kind": "concept",
+      "answer": "setter는 현재 렌더의 변수를 즉시 바꾸는 대신 다음 렌더에 사용할 업데이트를 예약한다. React는 여러 업데이트를 배칭하여 중간 화면과 계산을 줄일 수 있다. 이전 상태에 의존하면 함수 업데이터를 전달한다. setter가 Promise를 반환하는 일반 비동기 API라고 설명하면 오해가 생기며, 커밋 이후 동기화는 해당 목적의 React API로 다룬다.",
+      "reasoning": [
+        "현재 핸들러는 해당 렌더의 스냅샷을 계속 읽는다.",
+        "배칭은 여러 변경을 하나의 일관된 결과로 처리하는 데 도움이 된다."
+      ],
+      "pitfall": "await setter()로 DOM 업데이트 완료를 기다릴 수 있다고 주장하지 않는다.",
+      "conceptIds": [
+        "react-state-snapshot"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/queueing-a-series-of-state-updates",
+        "https://react.dev/learn/state-as-a-snapshot"
+      ]
+    },
+    {
+      "id": "q-088",
+      "sourceNumber": 88,
+      "categoryId": "react",
+      "title": "React의 이벤트 처리는 HTML 이벤트 속성과 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "React JSX는 onClick처럼 camelCase 이름과 함수 값을 사용한다. 핸들러는 React의 이벤트 객체를 받으며 필요하면 preventDefault로 기본 동작을, stopPropagation으로 전파를 제어한다. HTML 문자열의 onclick 코드와 달리 JavaScript 함수로 로직을 구성한다. 이벤트 전파와 기본 동작은 별개이고 모든 React 이벤트가 네이티브 이벤트와 완전히 같은 전파 특성을 갖는 것은 아니다.",
+      "reasoning": [
+        "함수를 전달해야 이벤트가 발생한 시점에 실행된다.",
+        "기본 동작 취소와 전파 중단은 각각 다른 문제를 해결한다."
+      ],
+      "pitfall": "onClick={handleClick()}처럼 렌더 중 호출하거나 return false만으로 기본 동작 취소를 기대하지 않는다.",
+      "conceptIds": [
+        "react-identity"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/responding-to-events"
+      ]
+    },
+    {
+      "id": "q-089",
+      "sourceNumber": 89,
+      "categoryId": "react",
+      "title": "목록의 key가 필요한 이유는 무엇인가?",
+      "kind": "concept",
+      "answer": "key는 형제 목록에서 항목의 정체성을 식별하여 삽입·삭제·재정렬 때 상태와 DOM의 대응을 유지하도록 돕는다. 데이터의 안정적인 ID를 쓰고 형제 사이에서 유일하게 만든다. key는 일반 props로 자식에게 전달되지 않으므로 필요하면 별도 id를 전달한다. 정체성을 의도적으로 바꿔 폼 상태를 초기화하는 데도 사용할 수 있다.",
+      "reasoning": [
+        "순서보다 데이터 정체성을 기준으로 상태를 연결할 수 있다.",
+        "매번 새 key는 보존 대신 재마운트와 상태 초기화를 일으킬 수 있다."
+      ],
+      "pitfall": "변하는 목록의 index나 렌더마다 생성한 난수를 안정적인 key로 쓰지 않는다.",
+      "conceptIds": [
+        "react-identity"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/preserving-and-resetting-state"
+      ]
+    },
+    {
+      "id": "q-090",
+      "sourceNumber": 90,
+      "categoryId": "react",
+      "title": "ref는 언제 사용하고 state와 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "ref는 렌더 사이에 값을 보관하지만 current 변경만으로 재렌더를 요청하지 않는다. DOM 포커스·스크롤 같은 명령형 접근이나 타이머 ID처럼 화면을 직접 결정하지 않는 값에 적합하다. 화면에 보여야 할 값은 보통 state로 관리한다. React의 선언적 흐름을 우회하는 통로이므로 필요한 지점으로 제한하고 렌더 중 임의의 읽기·쓰기는 피한다.",
+      "reasoning": [
+        "ref는 유지되는 컨테이너이고 state는 렌더 요청과 연결된다.",
+        "DOM 조작은 마운트된 노드를 얻은 뒤 이벤트나 적절한 Effect에서 처리한다."
+      ],
+      "pitfall": "ref 값이 바뀌면 자동으로 화면이나 의존성 Effect가 다시 실행된다고 생각하지 않는다.",
+      "conceptIds": [
+        "react-identity"
+      ],
+      "sourceRefs": [
+        "https://react.dev/learn/referencing-values-with-refs"
+      ]
+    },
+    {
+      "id": "q-091",
+      "sourceNumber": 91,
+      "categoryId": "react",
+      "title": "제어 입력과 비제어 입력은 어떻게 구분하는가?",
+      "kind": "concept",
+      "answer": "제어 입력은 value·checked를 React 상태에서 받아 이벤트에서 갱신하므로 현재 값의 기준이 React에 있다. 비제어 입력은 defaultValue·defaultChecked로 초기화하고 DOM이 값을 보유하며 ref나 FormData로 읽는다. 즉시 검증·연동이 중요한지, 대규모 폼의 렌더 비용과 도구 요구가 어떤지에 따라 선택한다. 한 입력의 제어 여부는 일관되게 유지한다.",
+      "reasoning": [
+        "제어 방식은 값을 한 곳에서 관리해 파생 UI를 맞추기 쉽다.",
+        "비제어 방식은 브라우저 폼 동작을 활용하지만 외부 값과 동기화 정책이 필요하다."
+      ],
+      "pitfall": "value에 undefined를 주다가 문자열로 바꿔 비제어와 제어 모드를 오가지 않는다.",
+      "conceptIds": [
+        "react-identity"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react-dom/components/input"
+      ]
+    },
+    {
+      "id": "q-092",
+      "sourceNumber": 92,
+      "categoryId": "react",
+      "title": "고차 컴포넌트는 어떤 패턴인가?",
+      "kind": "concept",
+      "answer": "고차 컴포넌트는 컴포넌트를 받아 추가 동작이나 props를 가진 새 컴포넌트를 반환하는 패턴이다. 권한 표시나 공통 주입 로직에 쓰여 왔지만 중첩 래퍼와 props 충돌, 정체성 변화에 주의해야 한다. 함수 컴포넌트에서는 custom Hook과 조합이 더 직접적인 대안이 될 수 있다. 기존 컴포넌트 자체를 변경하는 것이 아니라 감싼 결과를 만든다.",
+      "reasoning": [
+        "UI 렌더를 유지하면서 반복되는 횡단 관심사를 적용할 수 있다.",
+        "전달하지 않은 props나 ref가 있으면 원래 컴포넌트 계약이 깨질 수 있다."
+      ],
+      "pitfall": "렌더 안에서 매번 HOC를 호출해 새로운 컴포넌트 타입을 만들지 않는다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/rules/rules-of-hooks",
+        "https://react.dev/learn/preserving-and-resetting-state",
+        "https://legacy.reactjs.org/docs/higher-order-components.html"
+      ]
+    },
+    {
+      "id": "q-093",
+      "sourceNumber": 93,
+      "categoryId": "react",
+      "title": "Context는 어떤 데이터를 전달하는 데 적합한가?",
+      "kind": "concept",
+      "answer": "Context는 트리의 상위 공급자가 하위 소비자에게 값을 직접 전달하는 React 기능이다. 테마·언어·공통 의존성처럼 여러 깊이에서 필요한 값에 유용하다. 자체적으로 reducer나 서버 캐시를 제공하지 않으며 값이 바뀌면 소비자 렌더에 영향을 준다. 변경 빈도가 다른 관심사를 나누고 필요한 범위에 공급자를 배치하는 것이 중요하다.",
+      "reasoning": [
+        "중간 컴포넌트의 단순 전달을 줄일 수 있다.",
+        "값을 하나로 묶는 범위와 변경 빈도가 소비자의 결합도를 결정한다."
+      ],
+      "pitfall": "Context에 넣었다고 데이터가 영구 저장되거나 앱 전체의 단일 인스턴스가 되는 것은 아니다.",
+      "conceptIds": [
+        "react-data-flow"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/createContext"
+      ]
+    },
+    {
+      "id": "q-094",
+      "sourceNumber": 94,
+      "categoryId": "react",
+      "title": "Fragment는 어떤 경우에 사용하는가?",
+      "kind": "concept",
+      "answer": "Fragment는 추가 DOM 래퍼 없이 여러 자식을 묶어 반환하는 기능이다. 불필요한 div가 레이아웃이나 의미 구조를 바꾸는 것을 피할 수 있다. 짧은 <>...</> 문법은 일반적인 묶음에 쓰고 목록에서 key가 필요하면 명시적인 <Fragment key={id}>를 사용한다. Fragment는 CSS로 스타일을 주는 실제 박스가 아니므로 배치 목적의 요소와 구분한다.",
+      "reasoning": [
+        "DOM 구조를 유지하면서 컴포넌트 반환값을 그룹화한다.",
+        "목록의 그룹에도 안정적인 key로 정체성을 부여할 수 있다."
+      ],
+      "pitfall": "Fragment에 일반 DOM처럼 className과 스타일 박스를 기대하지 않는다.",
+      "conceptIds": [
+        "react-identity"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Fragment"
+      ]
+    },
+    {
+      "id": "q-095",
+      "sourceNumber": 95,
+      "categoryId": "react",
+      "title": "Portal은 DOM 배치와 React 트리에 어떤 영향을 주는가?",
+      "kind": "concept",
+      "answer": "Portal은 자식을 현재 부모의 DOM 하위가 아닌 지정한 DOM 컨테이너에 렌더한다. 모달과 툴팁을 조상의 overflow나 배치 제약 밖에 둘 때 유용하다. DOM 위치는 바뀌지만 React 트리의 Context와 이벤트 전파 관계는 유지된다. 모달의 포커스 이동·복원, 키보드 조작과 접근성 의미는 별도로 구현해야 한다.",
+      "reasoning": [
+        "논리적 컴포넌트 소유권과 물리적 DOM 위치를 분리한다.",
+        "React 이벤트가 예상 밖 조상 핸들러에 도달할 수 있어 전파를 확인해야 한다."
+      ],
+      "pitfall": "Portal 자체가 모든 z-index 충돌이나 접근성을 해결한다고 생각하지 않는다.",
+      "conceptIds": [
+        "react-identity"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react-dom/createPortal"
+      ]
+    },
+    {
+      "id": "q-096",
+      "sourceNumber": 96,
+      "categoryId": "react",
+      "title": "에러 바운더리는 어떤 오류를 처리하는가?",
+      "kind": "concept",
+      "answer": "에러 바운더리는 하위 트리의 렌더링 등 React가 처리하는 오류를 포착해 대체 UI를 보여주고 오류를 기록하는 경계다. 클래스의 getDerivedStateFromError와 componentDidCatch로 구현하거나 검증된 도구를 사용할 수 있다. 일반 이벤트 핸들러·타이머·임의 Promise 오류를 모두 자동 처리하지는 않는다. 복구 단위를 기준으로 배치해 한 영역 실패가 전체 화면을 가리지 않게 한다.",
+      "reasoning": [
+        "실패한 하위 영역을 격리하면 나머지 UI를 유지할 수 있다.",
+        "비동기 요청 오류는 요청 상태나 별도의 오류 처리 흐름으로 다뤄야 한다."
+      ],
+      "pitfall": "에러 바운더리 자신이 발생시킨 오류를 스스로 처리한다고 생각하지 않는다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Component"
+      ]
+    },
+    {
+      "id": "q-097",
+      "sourceNumber": 97,
+      "categoryId": "react",
+      "title": "메모이제이션은 언제 이득이 있는가?",
+      "kind": "concept",
+      "answer": "메모이제이션은 같은 입력의 계산 결과를 재사용해 반복 비용을 줄이는 기법이다. 입력 비교·캐시 유지·메모리 비용보다 절약하는 계산이 클 때 유리하다. React에서는 비싼 계산이나 안정된 props를 활용하는 자식 렌더에 적용할 수 있다. 정확성이 캐시 유지에 의존하면 안 되며, 적용 전후를 실제 프로파일로 비교해야 한다.",
+      "reasoning": [
+        "입력이 자주 바뀌면 재사용률이 낮아진다.",
+        "비교와 저장도 비용이므로 모든 함수에 적용할 이유는 없다."
+      ],
+      "pitfall": "메모이제이션을 영구 저장이나 부작용을 한 번만 실행하는 수단으로 사용하지 않는다.",
+      "conceptIds": [
+        "react-performance"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/useMemo",
+        "https://react.dev/reference/react/memo"
+      ]
+    },
+    {
+      "id": "q-098",
+      "sourceNumber": 98,
+      "categoryId": "react",
+      "title": "memo·useMemo·useCallback은 무엇을 각각 재사용하는가?",
+      "kind": "concept",
+      "answer": "memo는 props가 같은 컴포넌트의 재렌더를 건너뛸 기회를 주고 useMemo는 계산 결과를, useCallback은 함수 참조를 의존성에 따라 재사용한다. memo 컴포넌트도 자신의 state와 Context 변화로 렌더될 수 있다. 의존성을 누락하면 오래된 값을 캡처할 수 있으므로 규칙을 지키고 실제 반복 비용이 있을 때 적용한다. 이 API들은 정확성 보장 장치가 아니다.",
+      "reasoning": [
+        "함수 참조 안정화는 이를 비교하는 소비자가 있을 때 의미가 있다.",
+        "캐시가 재생성되어도 결과가 올바르게 동작해야 한다."
+      ],
+      "pitfall": "useCallback이 함수 호출 결과를 캐시한다고 설명하지 않는다.",
+      "conceptIds": [
+        "react-performance"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/memo",
+        "https://react.dev/reference/react/useMemo",
+        "https://react.dev/reference/react/useCallback"
+      ]
+    },
+    {
+      "id": "q-099",
+      "sourceNumber": 99,
+      "categoryId": "react",
+      "title": "유용했던 React 패키지를 어떤 근거로 설명할까?",
+      "kind": "experience",
+      "answer": "실제로 사용한 패키지 하나를 골라 해결하려던 문제, 선택한 대안, 적용 범위와 제약을 설명한다. API 이름 나열보다 직접 구현한 기능과 검증 방법을 연결하고 수치가 있다면 측정 조건을 밝힌다. 사용 경험이 없다면 문서나 실습으로 확인한 부분이라고 구분한다. 인기 순위나 가상의 생산성 향상을 자신의 경험처럼 제시하지 않는다.",
+      "reasoning": [
+        "문제와 대안 비교가 있어야 선택의 판단을 평가할 수 있다.",
+        "팀의 제약과 유지보수 비용도 패키지 가치의 일부다."
+      ],
+      "pitfall": "실제 측정하지 않은 개선율이나 팀 성과를 만들지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": []
+    },
+    {
+      "id": "q-100",
+      "sourceNumber": 100,
+      "categoryId": "react",
+      "title": "React 렌더 성능은 어떤 순서로 개선하는가?",
+      "kind": "concept",
+      "answer": "먼저 느린 사용자 흐름을 재현하고 프로파일에서 컴포넌트 계산·DOM 변경·레이아웃·네트워크 비용을 분리한다. 상태를 필요한 곳 가까이 두고 불필요한 Effect 업데이트를 줄인 뒤 큰 목록 가상화, 계산 분할과 적절한 메모이제이션을 검토한다. 최적화 전후는 같은 빌드와 조건으로 비교하고 입력 반응성 등 사용자가 느끼는 결과를 함께 확인한다.",
+      "reasoning": [
+        "재렌더 횟수가 많아도 비용이 작으면 주요 병목이 아닐 수 있다.",
+        "작업량 자체를 줄이는 변경이 비교 캐시보다 효과적일 수 있다."
+      ],
+      "pitfall": "모든 컴포넌트를 memo로 감싼 뒤 측정 없이 개선되었다고 주장하지 않는다.",
+      "conceptIds": [
+        "react-performance"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/memo",
+        "https://web.dev/articles/vitals"
+      ]
+    },
+    {
+      "id": "q-101",
+      "sourceNumber": 101,
+      "categoryId": "react",
+      "title": "React 18의 주요 변화와 적용 조건은 무엇인가?",
+      "kind": "concept",
+      "answer": "React 18은 createRoot 기반의 새 루트, 자동 배칭 확대, startTransition·useTransition, useDeferredValue와 동시 렌더링 기반을 제공했다. Suspense를 활용하는 서버 스트리밍과 hydration 개선도 포함한다. 동시성은 여러 JavaScript 렌더를 CPU 스레드에서 병렬 실행한다는 뜻이 아니라 렌더 작업을 중단·재개하며 우선순위를 조정할 수 있다는 의미다.",
+      "reasoning": [
+        "업그레이드만이 아니라 루트 API와 기능 사용 방식이 적용 범위에 영향을 준다.",
+        "긴급 입력과 덜 긴급한 UI 갱신을 구분하면 반응성을 관리할 수 있다."
+      ],
+      "pitfall": "이 답변은 React 18의 변경 이력이며 현재 최신 버전 설명과 혼동하지 않는다.",
+      "conceptIds": [
+        "react-render-model"
+      ],
+      "sourceRefs": [
+        "https://react.dev/blog/2022/03/29/react-v18"
+      ]
+    },
+    {
+      "id": "q-102",
+      "sourceNumber": 102,
+      "categoryId": "react",
+      "title": "클라이언트 사이드 라우팅은 어떻게 동작하는가?",
+      "kind": "concept",
+      "answer": "클라이언트 라우터는 URL과 UI의 대응을 관리하고 History API 등을 이용해 전체 문서 교체 없이 화면을 전환한다. 뒤로·앞으로 이동과 동적 파라미터, 데이터 로딩·오류 상태를 함께 다룬다. 새 URL 직접 접속은 서버 요청이므로 해당 경로에 올바른 문서를 제공해야 한다. 화면 전환 후 포커스와 제목을 관리하는 일도 사용자 경험의 일부다.",
+      "reasoning": [
+        "URL을 상태로 표현하면 공유·새로고침·탐색 이력을 유지할 수 있다.",
+        "클라이언트 이동 성공과 서버 직접 진입 성공은 별도로 검증해야 한다."
+      ],
+      "pitfall": "라우터의 접근 제한 화면이 서버 API의 인가를 대체하지 않는다.",
+      "conceptIds": [
+        "fe-rendering-delivery"
+      ],
+      "sourceRefs": [
+        "https://reactrouter.com/start/declarative/routing"
+      ]
+    },
+    {
+      "id": "q-103",
+      "sourceNumber": 103,
+      "categoryId": "react",
+      "title": "Next.js는 React에 어떤 기능을 더하는가?",
+      "kind": "concept",
+      "answer": "Next.js는 React를 기반으로 라우팅·데이터 처리·서버와 클라이언트 렌더링·빌드 구성을 제공하는 프레임워크다. 사용하는 라우터와 버전에 따라 API와 렌더링 규칙이 달라지므로 프로젝트의 문서를 확인한다. 정적 생성·요청 시 렌더링·스트리밍 등 요구에 맞는 전달 전략을 고를 수 있지만 캐시와 서버·클라이언트 경계를 이해해야 한다.",
+      "reasoning": [
+        "프레임워크는 반복적인 통합 결정을 줄이지만 자체 규칙을 추가한다.",
+        "서버에서 실행될 코드에 브라우저 전용 API를 가정하면 실패할 수 있다."
+      ],
+      "pitfall": "Next.js로 만들면 모든 페이지가 매 요청 SSR된다고 설명하지 않는다.",
+      "conceptIds": [
+        "fe-rendering-delivery"
+      ],
+      "sourceRefs": [
+        "https://nextjs.org/docs"
+      ]
+    },
+    {
+      "id": "q-104",
+      "sourceNumber": 104,
+      "categoryId": "react",
+      "title": "폼 이벤트와 React Hook Form 사용 경험은 어떻게 설명할까?",
+      "kind": "experience",
+      "answer": "실제 폼의 입력 수·검증·제출·오류 표시 요구를 먼저 밝히고 제어 또는 비제어 방식을 선택한 이유를 설명한다. React Hook Form을 사용했다면 useForm, register, handleSubmit과 직접 쓴 Controller·useFieldArray 등의 역할만 구분해 말한다. 서버 검증과 중복 제출 처리, 접근성을 어떻게 확인했는지도 덧붙인다. 사용하지 않은 Hook을 경험으로 꾸미지 않는다.",
+      "reasoning": [
+        "도구 API보다 폼의 상태 소유권과 검증 경계가 먼저다.",
+        "클라이언트 검증을 통과해도 서버는 입력과 권한을 다시 검증해야 한다."
+      ],
+      "pitfall": "문서에서 읽은 기능과 직접 사용한 기능을 같은 경험으로 나열하지 않는다.",
+      "conceptIds": [
+        "react-identity"
+      ],
+      "sourceRefs": [
+        "https://react-hook-form.com/get-started",
+        "https://react.dev/reference/react-dom/components/input"
+      ]
+    },
+    {
+      "id": "q-105",
+      "sourceNumber": 105,
+      "categoryId": "react",
+      "title": "서로 다른 컴포넌트의 CSS 선택자는 왜 충돌하는가?",
+      "kind": "concept",
+      "answer": "일반 CSS 파일을 import했다고 선택자의 범위가 컴포넌트 내부로 자동 제한되지는 않는다. 번들에 포함된 전역 CSS는 같은 문서의 일치하는 요소에 적용되고 cascade와 specificity가 최종 결과를 정한다. CSS Modules처럼 클래스 이름을 지역화하거나 명명 규칙·명시적 범위를 선택할 수 있다. Portal과 상속, 전역 리셋의 영향도 함께 확인한다.",
+      "reasoning": [
+        "JavaScript 모듈 경계와 CSS 선택자 적용 범위는 별개다.",
+        "동일한 클래스 이름은 서로 다른 파일에서도 같은 요소에 일치할 수 있다."
+      ],
+      "pitfall": "파일을 분리했다는 사실만으로 스타일 캡슐화가 보장된다고 생각하지 않는다.",
+      "conceptIds": [
+        "fe-build-quality"
+      ],
+      "sourceRefs": [
+        "https://webpack.js.org/concepts/",
+        "https://github.com/css-modules/css-modules"
+      ]
+    },
+    {
+      "id": "q-106",
+      "sourceNumber": 106,
+      "categoryId": "react",
+      "title": "Redux는 어떤 상태 관리 요구에 유용한가?",
+      "kind": "concept",
+      "answer": "Redux는 store에 상태를 두고 액션과 reducer를 통해 전이를 표현하는 상태 관리 도구다. 여러 영역이 공유하는 복잡한 전이를 추적·재현하고 개발 도구로 확인할 때 유용하다. 오늘날에는 Redux Toolkit이 기본 선택이다. 명시적인 구조는 일관성을 주지만 설정과 개념 비용이 있으므로 단순한 지역 상태까지 모두 옮길 필요는 없다.",
+      "reasoning": [
+        "상태 변경 의도를 액션으로 남기면 원인을 추적하기 쉽다.",
+        "순수 reducer는 같은 입력으로 전이를 검증할 수 있다."
+      ],
+      "pitfall": "Redux가 모든 서버 캐시나 컴포넌트 지역 상태를 대신해야 한다고 생각하지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+      ]
+    },
+    {
+      "id": "q-107",
+      "sourceNumber": 107,
+      "categoryId": "react",
+      "title": "Flux의 단방향 데이터 흐름은 무엇인가?",
+      "kind": "concept",
+      "answer": "Flux 계열 패턴은 사용자 동작 등을 액션으로 표현하고 중앙의 전달 과정을 통해 store를 갱신한 뒤 view가 결과를 읽는 단방향 흐름을 강조한다. 양방향으로 얽힌 변경을 줄여 원인을 추적하는 것이 목적이다. Redux도 이 사고방식의 영향을 받았지만 단일 store와 순수 reducer 등 구체 구조는 다르므로 두 용어를 완전히 같은 구현으로 취급하지 않는다.",
+      "reasoning": [
+        "변경 방향이 정해지면 순환 의존과 갱신 원인을 좁히기 쉽다.",
+        "패턴의 원리와 특정 라이브러리의 API를 분리해서 이해해야 한다."
+      ],
+      "pitfall": "Flux를 Redux의 단순한 다른 이름이라고 설명하지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://redux.js.org/understanding/thinking-in-redux/three-principles",
+        "https://github.com/facebookarchive/flux"
+      ]
+    },
+    {
+      "id": "q-108",
+      "sourceNumber": 108,
+      "categoryId": "react",
+      "title": "Context와 Redux는 어떤 기준으로 비교해야 하는가?",
+      "kind": "concept",
+      "answer": "Context는 상위 값을 하위 트리에 전달하는 React 기능이고 Redux는 상태 전이·구독·개발 도구를 포함하는 상태 관리 체계다. 테마처럼 공통 값을 공급하는 요구에는 Context가 충분할 수 있고, 복잡한 공유 전이를 추적하거나 선택적 구독이 필요하면 Redux를 검토할 수 있다. reducer와 Context를 조합할 수도 있으므로 전달 기능과 상태 모델을 나누어 비교한다.",
+      "reasoning": [
+        "동일한 문제 범위를 제공하는 도구가 아니므로 기능별 비교가 필요하다.",
+        "업데이트 빈도와 소비 범위가 성능과 설계 부담에 영향을 준다."
+      ],
+      "pitfall": "Context는 무조건 느리고 Redux는 무조건 빠르다는 식으로 일반화하지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/createContext",
+        "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+      ]
+    },
+    {
+      "id": "q-109",
+      "sourceNumber": 109,
+      "categoryId": "react",
+      "title": "Redux의 세 가지 원칙은 무엇인가?",
+      "kind": "concept",
+      "answer": "Redux의 원칙은 전역 상태를 단일 store의 트리에 보관하는 단일 진실 공급원, 액션으로만 변경을 요청하는 읽기 전용 상태, 순수 reducer로 다음 상태를 계산하는 것이다. 이는 추적과 재현 가능한 전이를 돕는다. Redux Toolkit의 Immer 기반 reducer는 변경처럼 쓰는 문법을 허용하지만 실제로 이전 상태를 보존하는 불변 결과를 만드는 점을 구분해야 한다.",
+      "reasoning": [
+        "액션과 순수 전이 함수는 상태 변화를 설명 가능한 기록으로 만든다.",
+        "원칙은 앱의 모든 지역 state를 반드시 store에 넣으라는 뜻이 아니다."
+      ],
+      "pitfall": "reducer 안에서 시간·난수·네트워크 부작용에 의존해 결과를 바꾸지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+      ]
+    },
+    {
+      "id": "q-110",
+      "sourceNumber": 110,
+      "categoryId": "react",
+      "title": "TanStack Query는 일반 상태 관리와 무엇이 다른가?",
+      "kind": "concept",
+      "answer": "React Query로 알려진 TanStack Query는 서버 데이터의 비동기 상태와 캐시를 관리한다. query key를 기준으로 데이터를 식별하고 로딩·오류·재요청·무효화·중복 요청 처리 등을 제공해 수동 Effect 코드의 부담을 줄인다. 서버 데이터의 최신성 정책이 핵심이며 클라이언트의 모든 UI 상태를 대신하지 않는다. stale과 cache 보존 시간은 서로 다른 의미다.",
+      "reasoning": [
+        "원격 데이터는 서버가 소유하므로 복사본의 최신성과 재동기화가 필요하다.",
+        "query key에 요청 조건을 포함해야 다른 결과가 같은 캐시에 섞이지 않는다."
+      ],
+      "pitfall": "한 번 가져온 데이터가 영원히 최신이거나 요청 취소가 서버 작업을 되돌린다고 가정하지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://tanstack.com/query/latest/docs/framework/react/overview"
+      ]
+    },
+    {
+      "id": "q-111",
+      "sourceNumber": 111,
+      "categoryId": "react",
+      "title": "Recoil과 Loadable은 어떤 개념인가?",
+      "kind": "concept",
+      "answer": "Recoil은 atom에 상태를 두고 selector로 파생·비동기 값을 구성하는 React 상태 관리 라이브러리다. Loadable은 해당 값의 현재 상태를 loading·hasValue·hasError로 나타내며 contents는 각각 Promise·실제 값·오류를 담는다. 기존 코드를 읽을 때 상태별 분기가 필요하다. 공식 저장소가 아카이브되어 있으므로 신규 도입은 유지보수와 호환성 위험을 별도로 평가한다.",
+      "reasoning": [
+        "상태 태그를 먼저 확인해야 contents의 의미를 올바르게 해석할 수 있다.",
+        "도구의 개념 이해와 현재 도입 적합성은 별개의 판단이다."
+      ],
+      "pitfall": "Loadable의 contents가 항상 최종 데이터라고 생각하지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://recoiljs.org/docs/api-reference/core/Loadable/",
+        "https://github.com/facebookexperimental/Recoil"
+      ]
+    },
+    {
+      "id": "q-112",
+      "sourceNumber": 112,
+      "categoryId": "react",
+      "title": "Recoil의 비동기 값은 로딩·성공·실패를 어떻게 표현하는가?",
+      "kind": "concept",
+      "answer": "비동기 selector는 Promise 결과를 파생 값으로 표현할 수 있다. useRecoilValueLoadable 등으로 읽으면 state에 따라 loading에는 대기 UI, hasValue에는 데이터, hasError에는 오류·재시도 UI를 표시한다. Suspense와 에러 경계를 활용하는 방식도 있다. 요청 조건과 의존 값이 바뀌는 상황, 캐시와 재시도 정책은 사용 중인 버전과 요구에 맞춰 검토한다.",
+      "reasoning": [
+        "loading·데이터 없음·실패는 서로 다른 사용자 상태다.",
+        "비동기 읽기 모델을 UI 경계와 연결해야 오류가 전체 화면으로 번지지 않는다."
+      ],
+      "pitfall": "loading의 Promise를 성공 데이터처럼 렌더하거나 오류를 빈 배열로 숨기지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://recoiljs.org/docs/api-reference/core/Loadable/"
+      ]
+    },
+    {
+      "id": "q-113",
+      "sourceNumber": 113,
+      "categoryId": "react",
+      "title": "Redux와 Recoil의 모델과 도입 조건은 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "Redux는 액션과 reducer 중심으로 전역 상태 전이를 명시하고 Recoil은 atom·selector 의존 그래프로 상태와 파생 값을 구성한다. 전이 기록과 도구 체계를 중시하는지, 세분화된 의존성을 어떻게 표현할지에 따라 모델을 비교할 수 있다. 현재 Recoil 공식 저장소는 아카이브 상태이므로 신규 채택에는 유지보수·React 호환성 위험을 포함해야 한다.",
+      "reasoning": [
+        "코드량뿐 아니라 디버깅·테스트·전이 추적 요구가 선택에 영향을 준다.",
+        "기존 시스템의 유지와 새 프로젝트 도입은 판단 기준이 다를 수 있다."
+      ],
+      "pitfall": "현재 유지 상태를 빼고 단순히 Recoil이 더 최신이라 유리하다고 말하지 않는다.",
+      "conceptIds": [
+        "react-state-libraries"
+      ],
+      "sourceRefs": [
+        "https://redux.js.org/understanding/thinking-in-redux/three-principles",
+        "https://github.com/facebookexperimental/Recoil"
+      ]
+    },
+    {
+      "id": "q-114",
+      "sourceNumber": 114,
+      "categoryId": "react",
+      "title": "클래스와 함수 컴포넌트의 장단점은 어떻게 비교하는가?",
+      "kind": "concept",
+      "answer": "클래스는 인스턴스·수명주기에 익숙한 기존 코드와 일부 에러 경계 구현에서 이해할 가치가 있고 함수는 Hook으로 관심사별 로직을 조합하기에 적합하다. 함수도 클로저·의존성 규칙을 이해해야 한다. 두 방식 모두 컴포넌트이므로 컴포넌트형 대 함수형이라는 구분은 모호하다. 신규 코드의 기본 방향과 기존 코드 변경 비용을 함께 보고 선택한다.",
+      "reasoning": [
+        "스타일 차이보다 값 접근과 동기화 모델의 차이를 설명해야 한다.",
+        "재작성은 검증 비용을 가지므로 단순히 문법이 오래됐다는 이유만으로 결정하지 않는다."
+      ],
+      "pitfall": "함수 컴포넌트는 무조건 빠르고 클래스는 무조건 느리다는 주장은 피한다.",
+      "conceptIds": [
+        "react-component-hooks"
+      ],
+      "sourceRefs": [
+        "https://react.dev/reference/react/Component",
+        "https://react.dev/reference/rules/rules-of-hooks"
+      ]
+    },
+    {
+      "id": "q-141",
+      "sourceNumber": 141,
+      "categoryId": "frontend-engineering",
+      "title": "브라우저는 HTML을 어떤 단계로 화면에 그리는가?",
+      "kind": "concept",
+      "answer": "브라우저는 HTML을 파싱해 DOM을 만들고 CSS를 해석해 스타일을 계산한다. 레이아웃으로 크기와 위치를 정하고 페인트와 합성으로 화면을 구성한다. 자원 로딩과 스크립트 실행은 이 흐름에 영향을 준다. 각 단계는 항상 문서 전체에 한 번씩 순차 실행되는 것은 아니며 변경 범위와 구현 최적화에 따라 반복되거나 일부가 생략될 수 있다.",
+      "reasoning": [
+        "구조·스타일·기하·픽셀을 나누면 병목의 종류를 구분할 수 있다.",
+        "변경한 속성과 읽는 API가 재계산 범위를 결정하는 데 영향을 준다."
+      ],
+      "pitfall": "DOM 생성과 최종 페인트를 같은 순간으로 설명하지 않는다.",
+      "conceptIds": [
+        "fe-browser-pipeline"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      ]
+    },
+    {
+      "id": "q-142",
+      "sourceNumber": 142,
+      "categoryId": "frontend-engineering",
+      "title": "브라우저의 주요 역할은 어떻게 연결되는가?",
+      "kind": "concept",
+      "answer": "브라우저는 URL 탐색과 네트워크, 문서 파싱·렌더링, JavaScript 실행, 저장소와 보안 정책을 연결해 웹 애플리케이션을 실행한다. 프로세스 분리와 스케줄링 방식은 구현에 따라 다르다. 캐시나 서비스 워커가 네트워크 경로를 바꿀 수 있고 메인 스레드의 긴 작업은 입력과 표시를 지연시킬 수 있다. 문제를 네트워크·실행·렌더링으로 나누어 관찰한다.",
+      "reasoning": [
+        "브라우저를 단순한 HTML 뷰어로 보면 저장·격리·실행의 역할을 놓친다.",
+        "같은 페이지라도 환경과 캐시 상태에 따라 처리 경로가 달라질 수 있다."
+      ],
+      "pitfall": "모든 브라우저가 동일한 프로세스 수와 내부 구조를 사용한다고 단정하지 않는다.",
+      "conceptIds": [
+        "fe-browser-pipeline"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      ]
+    },
+    {
+      "id": "q-143",
+      "sourceNumber": 143,
+      "categoryId": "frontend-engineering",
+      "title": "webpack·Babel·polyfill은 각각 어떤 역할인가?",
+      "kind": "concept",
+      "answer": "webpack은 모듈 의존 그래프와 자산을 묶고 분할하는 번들러다. Babel은 JSX나 새로운 문법을 목표 환경에 맞게 변환한다. polyfill은 환경에 없는 런타임 API의 동작을 제공하는 코드다. 문법 변환만으로 Promise 같은 API가 생기지는 않으며, 브라우저의 모든 기능을 polyfill할 수도 없다. 지원 대상에 맞는 최소 구성과 산출물을 확인한다.",
+      "reasoning": [
+        "번들링·문법 변환·런타임 보완은 해결하는 문제가 다르다.",
+        "필요 없는 변환과 polyfill은 번들 크기와 실행 비용을 늘릴 수 있다."
+      ],
+      "pitfall": "Babel 또는 webpack 하나가 모든 호환성 문제를 자동 해결한다고 설명하지 않는다.",
+      "conceptIds": [
+        "fe-build-quality"
+      ],
+      "sourceRefs": [
+        "https://webpack.js.org/concepts/",
+        "https://babeljs.io/docs/"
+      ]
+    },
+    {
+      "id": "q-144",
+      "sourceNumber": 144,
+      "categoryId": "frontend-engineering",
+      "title": "ESLint와 Prettier는 왜 함께 쓰는가?",
+      "kind": "concept",
+      "answer": "ESLint는 규칙에 따라 오류 가능성과 코드 규약을 검사하고 Prettier는 코드를 일관된 형식으로 출력한다. 일부 스타일 규칙은 겹치므로 충돌을 줄이는 설정이 필요하다. 포매터가 맞췄다고 코드가 올바른 것은 아니며 린트 통과도 런타임 테스트를 대신하지 않는다. 팀의 편집기·CI에서 같은 버전과 설정으로 실행해 결과를 재현한다.",
+      "reasoning": [
+        "기계가 형식을 정리하면 리뷰는 의미와 설계에 집중할 수 있다.",
+        "정적 검사와 동작 검증은 서로 다른 실패를 찾는다."
+      ],
+      "pitfall": "린트 경고를 일괄 비활성화해 통과시키는 것을 품질 개선으로 보지 않는다.",
+      "conceptIds": [
+        "fe-build-quality"
+      ],
+      "sourceRefs": [
+        "https://eslint.org/docs/latest/use/core-concepts/",
+        "https://prettier.io/docs/comparison"
+      ]
+    },
+    {
+      "id": "q-145",
+      "sourceNumber": 145,
+      "categoryId": "frontend-engineering",
+      "title": "SPA와 MPA는 어떤 축에서 구분하는가?",
+      "kind": "concept",
+      "answer": "SPA는 주로 하나의 문서를 유지하며 클라이언트 라우팅으로 화면을 전환하고 MPA는 탐색 때 새 문서를 받는 구조다. 이 구분은 CSR·SSR처럼 HTML 생성 위치를 뜻하지 않는다. SPA도 서버 HTML을 받을 수 있고 MPA도 많은 클라이언트 상호작용을 포함한다. 이동 경험·초기 비용·캐시·배포·오류 복구 요구로 선택한다.",
+      "reasoning": [
+        "문서 탐색 구조와 렌더링 위치는 독립적인 설계 축이다.",
+        "클라이언트 이동에서는 URL 직접 진입과 접근성도 직접 챙겨야 한다."
+      ],
+      "pitfall": "SPA는 SEO가 불가능하고 MPA는 언제나 빠르다는 식으로 단정하지 않는다.",
+      "conceptIds": [
+        "fe-rendering-delivery"
+      ],
+      "sourceRefs": [
+        "https://reactrouter.com/start/declarative/routing",
+        "https://nextjs.org/docs"
+      ]
+    },
+    {
+      "id": "q-146",
+      "sourceNumber": 146,
+      "categoryId": "frontend-engineering",
+      "title": "CSR과 SSR은 사용자 경험과 비용에 어떤 차이를 만드는가?",
+      "kind": "concept",
+      "answer": "CSR은 주로 브라우저에서 JavaScript를 실행해 UI를 만들고 SSR은 서버가 요청에 대한 HTML을 만들어 보낸다. SSR은 초기 콘텐츠 표시와 크롤링에 도움을 줄 수 있지만 서버 응답과 hydration 비용이 있다. CSR은 초기 번들·실행·데이터 요청 순서가 중요하다. 정적 생성·스트리밍 등 혼합 전략까지 포함해 화면별 요구와 운영 비용으로 판단한다.",
+      "reasoning": [
+        "HTML이 먼저 보여도 상호작용 준비가 늦을 수 있다.",
+        "초기 로딩과 이후 이동의 성능 특성이 다를 수 있다."
+      ],
+      "pitfall": "SSR 사용만으로 SEO와 응답성이 모두 해결된다고 말하지 않는다.",
+      "conceptIds": [
+        "fe-rendering-delivery"
+      ],
+      "sourceRefs": [
+        "https://nextjs.org/docs",
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ]
+    },
+    {
+      "id": "q-147",
+      "sourceNumber": 147,
+      "categoryId": "frontend-engineering",
+      "title": "CORS 오류를 해결한 경험은 어떻게 설명할까?",
+      "kind": "experience",
+      "answer": "실제로 겪은 요청의 원본·메서드·자격 증명 여부와 브라우저 오류를 먼저 설명한다. 네트워크 도구에서 사전 요청과 실제 응답을 구분하고 서버 허용 헤더나 프록시 설정 중 무엇을 바꿨는지 밝힌다. 개발 환경만 우회했는지 운영 정책도 수정했는지 구분하고 검증 근거를 남긴다. 경험이 없다면 개념과 재현 실습으로 확인한 범위를 정직하게 말한다.",
+      "reasoning": [
+        "CORS는 서버의 응답 허용과 브라우저의 읽기 정책을 함께 봐야 한다.",
+        "인증·서버 오류가 CORS 메시지로 가려지는 경우도 있어 원인을 분리한다."
+      ],
+      "pitfall": "no-cors나 브라우저 보안 해제를 운영 해결책으로 제시하지 않는다.",
+      "conceptIds": [
+        "fe-api-boundaries"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      ]
+    },
+    {
+      "id": "q-148",
+      "sourceNumber": 148,
+      "categoryId": "frontend-engineering",
+      "title": "번들 크기를 줄이려면 무엇부터 확인하는가?",
+      "kind": "concept",
+      "answer": "프로덕션 산출물의 모듈 구성을 분석해 큰 의존성과 중복·불필요한 코드를 찾는다. 경로별 코드 분할과 동적 import, 사용하지 않는 export 제거, 더 작은 대안과 필요한 locale만 포함하는 설정을 검토한다. 전송 압축은 전송 바이트를 줄이지만 파싱·실행할 코드량과는 별개다. 초기 경로와 후속 이동의 요청 폭포를 함께 비교한다.",
+      "reasoning": [
+        "어떤 모듈이 차지하는지 알아야 효과가 큰 변경을 선택할 수 있다.",
+        "분할을 과하게 하면 요청 수와 순차 로딩 비용이 늘 수 있다."
+      ],
+      "pitfall": "소스 파일 크기 감소와 실제 초기 전송·실행 비용 감소를 같은 수치로 보고하지 않는다.",
+      "conceptIds": [
+        "fe-build-quality"
+      ],
+      "sourceRefs": [
+        "https://webpack.js.org/concepts/"
+      ]
+    },
+    {
+      "id": "q-149",
+      "sourceNumber": 149,
+      "categoryId": "frontend-engineering",
+      "title": "쿠키·서버 세션·웹 저장소와 탭 수명은 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "쿠키는 조건에 맞는 요청에 자동 전송될 수 있고 서버 세션은 보통 쿠키 식별자에 연결된 서버 측 상태다. localStorage는 원본별로 지속되고 sessionStorage는 원본과 탭의 페이지 세션에 묶인다. 같은 탭의 이동·새로고침에서는 유지되지만 탭 종료로 세션이 끝나면 제거된다. 탭 전환만으로 사라지지 않으며 새 탭의 초기 복사와 브라우저 복원 동작도 구분한다.",
+      "reasoning": [
+        "전송 방식과 저장 수명은 서로 다른 비교 축이다.",
+        "웹 저장소는 문자열 기반 동기 API이고 쿠키처럼 자동 첨부되지 않는다."
+      ],
+      "pitfall": "sessionStorage를 서버 세션이나 모든 탭이 공유하는 저장소로 설명하지 않는다.",
+      "conceptIds": [
+        "fe-storage-security"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage"
+      ]
+    },
+    {
+      "id": "q-150",
+      "sourceNumber": 150,
+      "categoryId": "frontend-engineering",
+      "title": "쿠키와 서버 세션을 이용한 로그인은 어떻게 설계하는가?",
+      "kind": "concept",
+      "answer": "서버는 자격 증명을 검증한 뒤 예측하기 어려운 세션 식별자를 발급하고 보통 HttpOnly·Secure 등 속성의 쿠키로 전달한다. 이후 요청에서 식별자와 세션 만료·권한을 확인한다. 로그인 시 회전, 로그아웃 시 무효화, CSRF 방어도 설계한다. 쿠키에 비밀번호나 사용자 입력만 넣는 것으로 인증이 성립하지 않으며 클라이언트 화면 상태는 보조 표현이다.",
+      "reasoning": [
+        "쿠키는 전달 수단이고 서버 세션은 신뢰와 수명 관리의 주체다.",
+        "인증 후에도 자원별 인가 검증은 매 요청 필요하다."
+      ],
+      "pitfall": "HttpOnly 쿠키 하나로 모든 XSS·CSRF 위험이 사라진다고 생각하지 않는다.",
+      "conceptIds": [
+        "fe-storage-security"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
+      ]
+    },
+    {
+      "id": "q-151",
+      "sourceNumber": 151,
+      "categoryId": "frontend-engineering",
+      "title": "토큰 인증과 JWT를 쿠키에 저장할 때의 위험은 무엇인가?",
+      "kind": "concept",
+      "answer": "토큰 인증은 요청에 제시된 토큰의 유효성과 권한을 서버가 검증하는 방식이다. JWT는 클레임을 표현하는 형식이며 일반적인 서명 JWT의 내용은 암호화되어 있지 않다. 쿠키에 저장하면 자동 전송 특성으로 CSRF를 고려해야 하고 HttpOnly는 JavaScript의 토큰 읽기를 제한한다. 만료·발급자·대상·서명 검증과 폐기·회전 정책을 함께 설계한다.",
+      "reasoning": [
+        "저장 위치는 토큰 형식과 별개로 공격면을 바꾼다.",
+        "XSS가 실행되면 토큰을 읽지 못해도 인증된 요청을 유발할 수 있다."
+      ],
+      "pitfall": "JWT를 쓰면 서버 검증이나 로그아웃 정책이 필요 없다고 주장하지 않는다.",
+      "conceptIds": [
+        "fe-storage-security"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+        "https://www.rfc-editor.org/info/rfc7519/"
+      ]
+    },
+    {
+      "id": "q-152",
+      "sourceNumber": 152,
+      "categoryId": "frontend-engineering",
+      "title": "크로스 브라우징은 어떤 기준으로 검증하는가?",
+      "kind": "concept",
+      "answer": "지원할 브라우저·버전·기기와 핵심 사용자 과제를 먼저 정한다. 기능 탐지와 점진적 향상을 기본으로 하고 필요한 문법 변환·polyfill·대체 UI를 선택한다. 실제 대상 환경에서 레이아웃·입력·네트워크·접근성을 검증하며 자동 테스트와 수동 확인을 조합한다. 모든 환경의 픽셀을 완전히 같게 만드는 것보다 합의한 기능과 사용성을 보장하는 것이 목적이다.",
+      "reasoning": [
+        "지원 범위가 있어야 호환성 비용과 실패 우선순위를 판단할 수 있다.",
+        "브라우저 이름보다 기능 지원과 실제 동작이 중요하다."
+      ],
+      "pitfall": "사용자 에이전트 문자열만으로 기능 지원을 확정하지 않는다.",
+      "conceptIds": [
+        "fe-engineering-process"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Feature_detection",
+        "https://playwright.dev/docs/browsers"
+      ]
+    },
+    {
+      "id": "q-153",
+      "sourceNumber": 153,
+      "categoryId": "frontend-engineering",
+      "title": "웹 성능 최적화는 어떤 영역을 나누어 진행하는가?",
+      "kind": "concept",
+      "answer": "사용자 과제를 정하고 로딩·상호작용·시각적 안정성의 문제를 측정한다. 네트워크에서는 이미지·폰트·캐시·요청 순서, 실행에서는 번들·긴 작업·계산량, 렌더링에서는 레이아웃과 불필요한 화면 작업을 확인한다. 실제 병목에 맞는 가설 하나씩 수정하고 같은 조건의 반복 측정과 실제 사용자 지표로 회귀를 확인한다.",
+      "reasoning": [
+        "한 영역의 개선이 다른 영역의 비용을 늘릴 수 있다.",
+        "우선순위는 총점이 아니라 사용자가 실패하거나 기다리는 구간에서 정한다."
+      ],
+      "pitfall": "실제 측정하지 않은 개선율을 결과로 제시하지 않는다.",
+      "conceptIds": [
+        "fe-performance-observability"
+      ],
+      "sourceRefs": [
+        "https://web.dev/articles/vitals",
+        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring"
+      ]
+    },
+    {
+      "id": "q-154",
+      "sourceNumber": 154,
+      "categoryId": "frontend-engineering",
+      "title": "객체 지향의 특징과 설계상 비용은 무엇인가?",
+      "kind": "concept",
+      "answer": "객체 지향은 상태와 행동을 객체의 책임으로 묶고 캡슐화·추상화·다형성 등을 통해 변경 영향을 관리하는 접근이다. 상속은 공통 동작을 재사용할 수 있지만 강한 결합과 복잡한 계층을 만들 수 있다. 구성과 의존성 주입이 더 적절한 경우도 있다. 클래스 개수보다 도메인 책임과 테스트 가능한 경계를 설계했는지가 중요하다.",
+      "reasoning": [
+        "정보 은닉은 외부가 내부 표현에 의존하는 범위를 줄인다.",
+        "다형성은 분기 로직 대신 공통 계약으로 구현을 바꿀 수 있게 한다."
+      ],
+      "pitfall": "클래스를 사용하거나 상속을 많이 한다고 좋은 객체 지향 설계가 되는 것은 아니다.",
+      "conceptIds": [
+        "fe-engineering-process"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+      ]
+    },
+    {
+      "id": "q-155",
+      "sourceNumber": 155,
+      "categoryId": "frontend-engineering",
+      "title": "REST API를 설명할 때 어떤 제약과 계약을 구분하는가?",
+      "kind": "concept",
+      "answer": "REST는 자원을 표현으로 주고받고 클라이언트·서버 분리, 무상태성, 캐시와 통일된 인터페이스 등을 강조하는 아키텍처 스타일이다. HTTP API에서는 자원 URI와 메서드 의미, 상태 코드, 오류 형식과 캐시 정책을 일관되게 설계한다. JSON을 반환하거나 URL에 명사를 쓰는 것만으로 REST 제약 전체를 만족하는 것은 아니다.",
+      "reasoning": [
+        "무상태성은 서버가 데이터를 저장하지 않는다는 뜻이 아니라 요청 이해에 필요한 정보를 요청이 담는다는 뜻이다.",
+        "HTTP 의미와 애플리케이션의 실제 재시도·권한 보장을 분리해야 한다."
+      ],
+      "pitfall": "POST를 쓰면 REST가 아니거나 REST는 반드시 JSON이라는 식으로 설명하지 않는다.",
+      "conceptIds": [
+        "fe-api-boundaries"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+      ]
+    },
+    {
+      "id": "q-156",
+      "sourceNumber": 156,
+      "categoryId": "frontend-engineering",
+      "title": "Git Flow는 어떤 브랜치 운영 전략인가?",
+      "kind": "concept",
+      "answer": "Git Flow는 일반적으로 main·develop과 feature·release·hotfix 브랜치의 역할을 나누는 운영 관례다. 기능 개발과 릴리스 안정화·긴급 수정을 분리할 수 있지만 오래 유지되는 브랜치와 병합의 비용이 생긴다. Git 자체가 강제하는 규칙은 아니며 배포 빈도·버전 지원·팀 크기에 맞춰 짧은 브랜치나 트렁크 기반 방식과 비교한다.",
+      "reasoning": [
+        "릴리스 주기가 길고 여러 버전을 지원하면 분리가 도움이 될 수 있다.",
+        "통합 간격이 길어질수록 충돌과 검증 부담이 커진다."
+      ],
+      "pitfall": "팀의 실제 전략을 확인하지 않고 Git Flow가 유일한 표준이라고 말하지 않는다.",
+      "conceptIds": [
+        "fe-engineering-process"
+      ],
+      "sourceRefs": [
+        "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows",
+        "https://nvie.com/posts/a-successful-git-branching-model/"
+      ]
+    },
+    {
+      "id": "q-157",
+      "sourceNumber": 157,
+      "categoryId": "frontend-engineering",
+      "title": "SEO에는 어떤 기술적 요소가 필요한가?",
+      "kind": "concept",
+      "answer": "SEO는 검색 엔진이 콘텐츠를 발견·이해하고 사용자에게 유용한 결과로 제공하도록 개선하는 활동이다. 크롤 가능한 링크, 설명적인 제목과 본문, 정상 상태 코드, 메타 정보와 필요한 구조화 데이터를 관리한다. JavaScript 렌더링에 의존하는 경우 검색 엔진이 최종 콘텐츠를 얻는지 확인한다. SSR만 도입하면 순위가 보장되는 것은 아니며 콘텐츠 품질과 접근 가능성도 중요하다.",
+      "reasoning": [
+        "발견 가능성과 내용 이해는 구분해서 점검해야 한다.",
+        "사람이 사용하는 의미 있는 콘텐츠와 명확한 구조가 기본이다."
+      ],
+      "pitfall": "메타 키워드 추가나 Lighthouse SEO 점수만으로 검색 성과를 보장하지 않는다.",
+      "conceptIds": [
+        "fe-rendering-delivery"
+      ],
+      "sourceRefs": [
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ]
+    },
+    {
+      "id": "q-158",
+      "sourceNumber": 158,
+      "categoryId": "frontend-engineering",
+      "title": "DOM과 BOM은 어떤 대상을 다루는가?",
+      "kind": "concept",
+      "answer": "DOM은 문서를 노드 트리와 API로 표현하여 요소·텍스트·속성과 이벤트를 다루게 한다. BOM은 window·location·history·navigator 등 브라우저 환경 객체를 통칭하는 관용적 표현이다. DOM은 화면 픽셀 그 자체가 아니며 브라우저 환경 API가 없는 서버 실행에서는 window 사용을 가정할 수 없다. 문서 상태와 탐색·환경 제어를 나눠 이해한다.",
+      "reasoning": [
+        "문서 조작과 브라우저 환경 기능은 책임이 다르다.",
+        "서버 렌더링과 테스트 환경은 실제 브라우저 기능을 모두 제공하지 않을 수 있다."
+      ],
+      "pitfall": "BOM을 모든 브라우저가 동일하게 구현한 하나의 단일 표준 규격으로 설명하지 않는다.",
+      "conceptIds": [
+        "fe-browser-pipeline"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+      ]
+    },
+    {
+      "id": "q-159",
+      "sourceNumber": 159,
+      "categoryId": "frontend-engineering",
+      "title": "리플로우와 리페인트는 무엇이 다른가?",
+      "kind": "concept",
+      "answer": "리플로우는 보통 요소의 크기·위치 등 레이아웃 재계산을, 리페인트는 색이나 시각 표현을 다시 그리는 작업을 뜻한다. 너비 변경은 레이아웃과 페인트에 영향을 줄 수 있고 색 변경은 기하를 바꾸지 않을 수 있다. 스타일 쓰기 뒤 geometry 읽기를 반복하면 강제 동기 레이아웃이 생길 수 있으므로 읽기·쓰기를 모으고 트레이스로 확인한다.",
+      "reasoning": [
+        "변경 속성과 주변 레이아웃 의존성이 영향 범위를 결정한다.",
+        "합성만으로 처리 가능한 변경도 환경과 레이어 상황에 따라 비용이 달라진다."
+      ],
+      "pitfall": "transform이나 opacity는 언제나 비용이 없다고 단정하지 않는다.",
+      "conceptIds": [
+        "fe-browser-pipeline"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      ]
+    },
+    {
+      "id": "q-160",
+      "sourceNumber": 160,
+      "categoryId": "frontend-engineering",
+      "title": "애자일은 어떤 개발 원칙을 뜻하는가?",
+      "kind": "concept",
+      "answer": "애자일은 작동하는 소프트웨어와 사람의 협력, 고객과의 피드백, 변화에 대한 적응을 중시하는 가치와 원칙이다. 짧은 주기로 결과를 검증하고 우선순위를 조정하는 방식으로 구현할 수 있다. 특정 회의나 Scrum 의식의 유무만으로 판단하지 않는다. 문서와 계획을 없애는 것이 아니라 필요한 만큼 작성하고 실제 배움에 따라 바꾸는 접근이다.",
+      "reasoning": [
+        "작은 피드백 주기는 잘못된 가정의 비용을 줄일 수 있다.",
+        "팀과 제품의 제약에 맞는 검증 주기가 있어야 의식만 남지 않는다."
+      ],
+      "pitfall": "애자일을 일정·품질·설계를 고려하지 않아도 된다는 허가로 해석하지 않는다.",
+      "conceptIds": [
+        "fe-engineering-process"
+      ],
+      "sourceRefs": [
+        "https://agilemanifesto.org/iso/ko/manifesto.html"
+      ]
+    },
+    {
+      "id": "q-161",
+      "sourceNumber": 161,
+      "categoryId": "frontend-engineering",
+      "title": "dependencies와 devDependencies는 어떤 기준으로 나누는가?",
+      "kind": "concept",
+      "answer": "dependencies는 패키지를 사용하는 실행 환경에 필요한 의존성이고 devDependencies는 개발·빌드·테스트 도구를 위한 구분이다. 설치 옵션에 따라 개발 의존성이 제외될 수 있으므로 배포 단계의 빌드 요구를 확인한다. 프론트 애플리케이션에서는 브라우저 번들 포함 여부가 이 필드만으로 결정되지 않고 실제 import 그래프와 번들러 설정에 달려 있다.",
+      "reasoning": [
+        "소비자가 패키지를 실행하는 상황과 소스에서 빌드하는 상황이 다르다.",
+        "빌드 도구를 제외한 환경에서 빌드를 실행하면 실패할 수 있다."
+      ],
+      "pitfall": "devDependencies로 옮기면 이미 import한 코드가 번들에서 사라진다고 생각하지 않는다.",
+      "conceptIds": [
+        "fe-build-quality"
+      ],
+      "sourceRefs": [
+        "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
+        "https://webpack.js.org/concepts/"
+      ]
+    },
+    {
+      "id": "q-162",
+      "sourceNumber": 162,
+      "categoryId": "frontend-engineering",
+      "title": "XSS와 CSRF의 공격 원리와 방어는 어떻게 다른가?",
+      "kind": "concept",
+      "answer": "XSS는 공격자 코드가 신뢰된 사이트의 문맥에서 실행되는 문제이고 CSRF는 사용자의 인증정보가 자동 첨부되는 특성을 악용해 원치 않는 요청을 보내는 문제다. XSS에는 문맥별 출력 처리·안전한 DOM API·CSP 등을, CSRF에는 토큰·SameSite·Origin 검증 등을 적용한다. 한 방어로 두 문제를 모두 해결할 수 없으며 서버의 검증이 함께 필요하다.",
+      "reasoning": [
+        "코드 실행과 인증된 요청 위조는 공격의 능력과 진입점이 다르다.",
+        "HttpOnly는 토큰 읽기를 제한하지만 XSS의 모든 행위를 막지는 않는다."
+      ],
+      "pitfall": "CORS 허용 목록만 있으면 CSRF가 완전히 차단된다고 설명하지 않는다.",
+      "conceptIds": [
+        "fe-storage-security"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
+      ]
+    },
+    {
+      "id": "q-163",
+      "sourceNumber": 163,
+      "categoryId": "frontend-engineering",
+      "title": "인증과 인가는 무엇이 다르고 어디에서 검증하는가?",
+      "kind": "concept",
+      "answer": "인증은 요청 주체가 누구인지 확인하는 과정이고 인가는 그 주체가 해당 자원과 행동을 허용받았는지 판단하는 과정이다. 로그인 성공 뒤에도 다른 사용자의 주문 조회나 관리자 기능에는 별도의 서버 권한 검사가 필요하다. 클라이언트의 메뉴 숨김과 라우트 가드는 사용자 경험을 위한 표현이며 신뢰 경계가 아니다. 요청 입력과 토큰을 서버에서 검증한다.",
+      "reasoning": [
+        "유효한 신원을 가진 사용자도 모든 자원에 권한을 갖지는 않는다.",
+        "자원 식별자를 바꾼 요청에도 같은 인가 규칙이 적용되어야 한다."
+      ],
+      "pitfall": "프론트엔드가 보낸 role이나 숨긴 버튼만 신뢰해 접근을 허용하지 않는다.",
+      "conceptIds": [
+        "fe-storage-security"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication"
+      ]
+    },
+    {
+      "id": "q-164",
+      "sourceNumber": 164,
+      "categoryId": "frontend-engineering",
+      "title": "package.json의 private는 무엇을 막는가?",
+      "kind": "concept",
+      "answer": "private: true는 npm이 해당 패키지의 게시를 거부하도록 하는 설정이다. 애플리케이션이나 내부 루트 패키지를 실수로 공개 레지스트리에 올리지 않도록 돕는다. Git 저장소를 비공개로 바꾸거나 배포 사이트에 인증을 추가하지는 않는다. 배포 파일의 비밀정보 검토와 레지스트리 접근 권한은 별도로 관리해야 한다.",
+      "reasoning": [
+        "게시 차단과 접근 제어는 다른 계층의 기능이다.",
+        "모노레포의 각 패키지는 자신의 게시 정책을 확인해야 한다."
+      ],
+      "pitfall": "private 설정만으로 소스·번들·환경 변수가 비밀이 된다고 생각하지 않는다.",
+      "conceptIds": [
+        "fe-build-quality"
+      ],
+      "sourceRefs": [
+        "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
+      ]
+    },
+    {
+      "id": "q-165",
+      "sourceNumber": 165,
+      "categoryId": "frontend-engineering",
+      "title": "npm 패키지를 게시하기 전에 어떤 설정과 산출물을 확인하는가?",
+      "kind": "concept",
+      "answer": "패키지 이름·버전·라이선스와 진입점·exports·타입 선언, 포함할 files를 설정하고 private 여부와 scoped 패키지의 공개 범위를 확인한다. 빌드 뒤 npm pack으로 실제 tarball을 검토하여 비밀정보와 불필요한 파일을 제외한다. 테스트·호환성·README와 인증된 계정·레지스트리를 확인한 후 게시한다. 게시 자체는 별도 권한이 필요한 외부 작업이다.",
+      "reasoning": [
+        "소스 저장소 내용과 소비자가 받는 패키지 내용은 다를 수 있다.",
+        "exports와 타입 진입점이 잘못되면 설치가 성공해도 import가 실패할 수 있다."
+      ],
+      "pitfall": "버전 번호만 바꾸면 모든 게시 준비가 끝났다고 생각하지 않는다.",
+      "conceptIds": [
+        "fe-build-quality"
+      ],
+      "sourceRefs": [
+        "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
+      ]
+    },
+    {
+      "id": "q-166",
+      "sourceNumber": 166,
+      "categoryId": "frontend-engineering",
+      "title": "애플리케이션 성능을 어떤 조건과 지표로 측정하는가?",
+      "kind": "concept",
+      "answer": "사용자 과제와 시작·종료 경계를 정하고 실제 사용자 측정과 재현 가능한 실험실 측정을 나눈다. LCP·INP·CLS 등의 경험 지표와 네트워크·메인 스레드·렌더 프로파일을 연결한다. 기기·네트워크·빌드·캐시를 기록하고 반복 결과의 분포를 비교한다. 커스텀 측정은 단위와 포함 작업, 취소·관찰 불가 상태를 밝혀 표준 지표와 구별한다.",
+      "reasoning": [
+        "실제 사용자 분포와 통제 실험은 서로 다른 질문에 답한다.",
+        "측정 경계가 다르면 같은 ms라도 직접 비교할 수 없다."
+      ],
+      "pitfall": "커스텀 입력 지연을 INP나 Long Task 합계를 TBT로 이름 붙이지 않는다.",
+      "conceptIds": [
+        "fe-performance-observability"
+      ],
+      "sourceRefs": [
+        "https://web.dev/articles/vitals",
+        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring"
+      ]
+    },
+    {
+      "id": "q-167",
+      "sourceNumber": 167,
+      "categoryId": "frontend-engineering",
+      "title": "Lighthouse 결과가 나쁠 때 병목을 어떻게 좁히는가?",
+      "kind": "concept",
+      "answer": "점수의 세부 지표와 진단에서 느린 사용자 구간을 고르고 네트워크 폭포·성능 트레이스로 원인을 확인한다. LCP 자원 지연, 초기 스크립트, 긴 작업이나 레이아웃 이동 중 어느 것이 실제 병목인지 가설을 세운다. 변경은 하나씩 적용하고 같은 조건에서 반복 비교하며 실제 사용자 영향도 확인한다. 한 번의 점수나 권고 목록만으로 원인을 확정하지 않는다.",
+      "reasoning": [
+        "점수는 결과 요약이고 트레이스는 원인 판단의 증거다.",
+        "동일 조건과 변동성 확인 없이 전후를 비교하면 우연을 개선으로 오해할 수 있다."
+      ],
+      "pitfall": "실행하지 않은 Lighthouse 결과나 벤치마크 수치를 만들어 보고하지 않는다.",
+      "conceptIds": [
+        "fe-performance-observability"
+      ],
+      "sourceRefs": [
+        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring",
+        "https://web.dev/articles/vitals"
+      ]
+    },
+    {
+      "id": "q-168",
+      "sourceNumber": 168,
+      "categoryId": "frontend-engineering",
+      "title": "주소창에 URL을 입력하면 어떤 일이 일어나는가?",
+      "kind": "concept",
+      "answer": "브라우저는 URL을 해석하고 탐색 정책과 캐시 등을 확인한 뒤 필요한 경우 DNS 조회와 서버 연결, HTTPS의 TLS 협상을 진행한다. HTTP 응답을 받아 HTML을 파싱하고 필요한 CSS·스크립트·이미지를 요청하며 DOM·스타일·레이아웃·페인트를 구성한다. 연결 재사용·리다이렉트·서비스 워커·캐시에 따라 경로가 달라져 모든 단계가 매번 새로 실행되지는 않는다.",
+      "reasoning": [
+        "네트워크 왕복과 문서 렌더는 이어지지만 겹쳐 진행될 수 있다.",
+        "초기 표시와 상호작용 준비 완료는 서로 다른 시점이다."
+      ],
+      "pitfall": "사용자 입력부터 화면 표시까지 하나의 고정 순서만 존재한다고 단정하지 않는다.",
+      "conceptIds": [
+        "fe-browser-pipeline"
+      ],
+      "sourceRefs": [
+        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "react-render-model",
+      "categoryId": "react",
+      "title": "React의 선언적 UI와 Render·Commit",
+      "summary": "React는 입력으로 UI를 계산하고 커밋에서 필요한 호스트 변경을 반영한다.",
+      "why": "컴포넌트 호출 횟수와 실제 DOM 변경을 구별해야 렌더링 버그와 성능을 정확히 설명할 수 있다.",
+      "explanation": [
+        "컴포넌트는 props와 state를 받아 UI를 기술한다. JSX는 HTML 문자열이 아니라 엘리먼트 생성으로 변환되는 문법이다. 컴포넌트는 재사용할 계산 단위이고 엘리먼트는 특정 시점의 UI를 설명하는 값이다.",
+        "업데이트가 요청되면 React가 컴포넌트를 호출해 다음 트리를 계산한다. 이 렌더 단계는 순수해야 한다. 비교 결과를 DOM 등 호스트에 적용하는 커밋과 브라우저가 화면을 그리는 페인트는 서로 다른 단계다.",
+        "가상 DOM은 UI를 메모리상의 설명으로 다루는 통상적 표현이다. 직접 DOM 조작보다 항상 빠르다는 보장은 없다. 실제 이점은 상태와 화면 사이의 관계를 선언하고 변경 처리를 일관되게 위임하는 데 있다. 중단되거나 다시 시도되는 렌더에 외부 부작용을 넣으면 중복 작업이 생길 수 있다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "function Greeting({ name }) {\n  return <h1>안녕하세요, {name}</h1>;\n}\nconst element = <Greeting name=\"수진\" />;",
+        "explanation": "설명용 예제다. Greeting은 컴포넌트이며 element는 그 컴포넌트를 사용할 UI 설명이다. 선언만으로 DOM이 생성되는 것은 아니다."
+      },
+      "pitfalls": [
+        "렌더 로그가 두 번 찍혔다고 DOM이 두 번 변경되었다고 결론 내리지 않는다.",
+        "렌더 중 API 변경 요청이나 전역 변수 변경을 실행하지 않는다."
+      ],
+      "checkQuestion": "같은 UI를 반환한 재렌더에서 DOM 변경이 없을 수 있는 이유는 무엇인가?",
+      "relatedConceptIds": [
+        "react-state-snapshot",
+        "react-identity"
+      ],
+      "references": [
+        {
+          "title": "React: Render and Commit",
+          "url": "https://react.dev/learn/render-and-commit"
+        },
+        {
+          "title": "React: Writing Markup with JSX",
+          "url": "https://react.dev/learn/writing-markup-with-jsx"
+        }
+      ]
+    },
+    {
+      "id": "react-component-hooks",
+      "categoryId": "react",
+      "title": "함수·클래스 컴포넌트와 Hook 규칙",
+      "summary": "함수 컴포넌트는 Hook으로 상태와 재사용 로직을 구성하며 클래스와 실행 모델이 다르다.",
+      "why": "기존 클래스 코드를 읽고 새 함수 코드를 작성할 때 수명과 값의 캡처를 혼동하지 않도록 돕는다.",
+      "explanation": [
+        "함수 컴포넌트는 렌더마다 호출되고 그 호출의 props와 state를 캡처한다. 클래스는 인스턴스의 this와 메서드를 통해 상태를 다룬다. 두 방식 모두 컴포넌트이므로 함수형과 컴포넌트형을 대립시키는 표현은 부정확하다.",
+        "useState, useReducer 같은 Hook은 React가 관리하는 상태와 연결된다. 일반적인 Hook은 조건문·반복문·중첩 함수가 아니라 컴포넌트나 custom Hook의 최상위에서 호출한다. use API에는 별도의 규칙이 있으므로 모든 React API를 동일하게 일반화하지 않는다.",
+        "custom Hook은 상태 자체를 전역으로 공유하는 장치가 아니라 상태를 사용하는 로직을 재사용한다. 클래스 수명주기 메서드를 Hook 이름에 일대일로 대응시키기보다 외부 자원과의 동기화 단위를 기준으로 Effect를 나눈다. 신규 코드에는 함수가 권장되지만 기존 클래스가 자동으로 잘못된 코드는 아니다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "function useCounter() {\n  const [count, setCount] = useState(0);\n  return [count, () => setCount(c => c + 1)];\n}",
+        "explanation": "설명용 예제다. 이 Hook을 서로 다른 두 컴포넌트가 호출하면 각자의 독립적인 count를 가진다."
+      },
+      "pitfalls": [
+        "조건에 따라 useState 호출 순서를 바꾸지 않는다.",
+        "함수 컴포넌트가 본질적으로 클래스보다 항상 빠르다고 주장하지 않는다."
+      ],
+      "checkQuestion": "같은 custom Hook을 두 곳에서 사용하면 상태가 공유되는가?",
+      "relatedConceptIds": [
+        "react-effects",
+        "react-state-snapshot"
+      ],
+      "references": [
+        {
+          "title": "React: Rules of Hooks",
+          "url": "https://react.dev/reference/rules/rules-of-hooks"
+        },
+        {
+          "title": "React: Component",
+          "url": "https://react.dev/reference/react/Component"
+        }
+      ]
+    },
+    {
+      "id": "react-state-snapshot",
+      "categoryId": "react",
+      "title": "상태 스냅샷·업데이트 큐·불변성",
+      "summary": "상태 setter는 현재 변수를 수정하지 않고 다음 렌더에 사용할 업데이트를 요청한다.",
+      "why": "연속 업데이트 누락과 객체 변경 후 화면이 갱신되지 않는 문제의 원인을 이해한다.",
+      "explanation": [
+        "각 렌더의 state는 그 렌더에서 고정된 스냅샷이다. setter 호출 직후 같은 핸들러에서 읽는 값은 기존 값이다. 이는 단순히 비동기 함수가 늦게 끝난다는 설명보다 정확하며 setter가 완료 Promise를 돌려준다는 뜻도 아니다.",
+        "이전 값에 의존하는 업데이트는 setCount(c => c + 1)처럼 업데이터를 전달한다. React는 큐를 처리하고 여러 업데이트를 묶어 불필요한 중간 렌더를 줄인다. 배칭 범위는 React 버전과 루트 API의 영향을 받는다.",
+        "객체나 배열은 변경된 경로에 새 참조를 만들어 전달한다. 얕은 전개는 중첩 객체까지 복사하지 않으므로 필요한 단계마다 복사한다. 불변성은 이전 스냅샷을 보존하고 참조 기반 비교가 의미 있게 작동하도록 한다. 불필요한 전체 깊은 복사도 비용이므로 구조적 공유를 활용한다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "setProfile(previous => ({\n  ...previous,\n  address: { ...previous.address, city: '서울' }\n}));\nsetCount(c => c + 1);\nsetCount(c => c + 1);",
+        "explanation": "설명용 예제다. address만 새 객체로 교체하면서 다른 필드는 공유하고 count는 큐의 이전 결과를 이어받아 두 번 증가한다."
+      },
+      "pitfalls": [
+        "state 객체를 직접 바꾼 뒤 같은 객체를 setter에 전달하지 않는다.",
+        "await setState()가 커밋 완료를 기다린다고 생각하지 않는다."
+      ],
+      "checkQuestion": "setCount(count + 1)을 세 번 호출한 경우와 업데이터를 세 번 전달한 경우는 어떻게 다른가?",
+      "relatedConceptIds": [
+        "react-render-model",
+        "react-data-flow"
+      ],
+      "references": [
+        {
+          "title": "React: State as a Snapshot",
+          "url": "https://react.dev/learn/state-as-a-snapshot"
+        },
+        {
+          "title": "React: Queueing a Series of State Updates",
+          "url": "https://react.dev/learn/queueing-a-series-of-state-updates"
+        },
+        {
+          "title": "React: Updating Objects in State",
+          "url": "https://react.dev/learn/updating-objects-in-state"
+        }
+      ]
+    },
+    {
+      "id": "react-data-flow",
+      "categoryId": "react",
+      "title": "Props·상태 소유권·Context와 조합",
+      "summary": "공유 데이터는 필요한 공통 소유자에 두고 props나 Context로 전달한다.",
+      "why": "중복 상태와 불필요한 전역화를 줄이고 컴포넌트 간 계약을 명확히 만든다.",
+      "explanation": [
+        "props는 부모가 전달하는 읽기 전용 입력이고 state는 컴포넌트가 기억하는 값이다. 자식은 부모가 준 콜백을 호출해 변경 의도를 알릴 수 있지만 부모의 state를 직접 수정하지 않는다. 같은 데이터를 여러 state에 복제하면 동기화 부담이 늘어난다.",
+        "여러 자식이 공유하는 상태는 가장 가까운 공통 부모로 끌어올린다. 중간 컴포넌트가 전달만 하는 props drilling이 부담이면 children을 활용한 조합, 컴포넌트 경계 재설계, Context를 검토한다. 전달 단계가 있다는 사실만으로 설계 결함은 아니다.",
+        "Context는 하위 트리에 값을 공급하는 전달 메커니즘이다. reducer, 구독 최적화, 서버 캐시를 모두 제공하는 상태 관리 제품은 아니다. 자주 변하는 값을 하나의 큰 Context에 몰면 소비자의 렌더 범위가 넓어질 수 있으므로 변경 빈도와 관심사를 나눈다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "function Parent() {\n  const [name, setName] = useState('');\n  return <NameInput value={name} onChange={setName} />;\n}\nfunction NameInput({ value, onChange }) {\n  return <input value={value} onChange={e => onChange(e.target.value)} />;\n}",
+        "explanation": "설명용 예제다. 자식은 이벤트에서 새 값을 알리고 상태의 소유권은 부모에 남아 있다."
+      },
+      "pitfalls": [
+        "props 객체를 직접 수정하지 않는다.",
+        "모든 지역 입력 상태를 전역 저장소로 올리지 않는다."
+      ],
+      "checkQuestion": "Context 도입 전에 컴포넌트 조합으로 props 전달을 줄일 수 있는가?",
+      "relatedConceptIds": [
+        "react-state-snapshot",
+        "react-state-libraries"
+      ],
+      "references": [
+        {
+          "title": "React: Passing Props to a Component",
+          "url": "https://react.dev/learn/passing-props-to-a-component"
+        },
+        {
+          "title": "React: createContext",
+          "url": "https://react.dev/reference/react/createContext"
+        }
+      ]
+    },
+    {
+      "id": "react-effects",
+      "categoryId": "react",
+      "title": "Effect의 동기화와 자원 정리",
+      "summary": "Effect는 외부 시스템과 UI 상태를 동기화하며 cleanup으로 이전 연결을 정리한다.",
+      "why": "구독 누수, 오래된 응답 반영, 화면 깜빡임과 개발 모드 중복 실행을 설명한다.",
+      "explanation": [
+        "Effect는 렌더 결과로부터 외부 연결을 맞추는 작업이다. 사용자의 구매 버튼 클릭은 이벤트 핸들러에서 처리하고, 이미 가진 데이터에서 계산 가능한 값은 렌더에서 계산하는 편이 자연스럽다. 모든 로직을 Effect에 넣으면 불필요한 추가 렌더와 의존성 문제가 생긴다.",
+        "의존성이 바뀌면 이전 cleanup 이후 새 setup이 실행되고 언마운트 때도 정리한다. 개발 Strict Mode의 추가 setup·cleanup은 정리가 대칭인지 확인하는 데 쓰인다. 빈 의존성 배열을 애플리케이션 전체에서 정확히 한 번 실행된다는 보장으로 해석하지 않는다.",
+        "useLayoutEffect는 브라우저 페인트 전에 레이아웃을 측정하고 조정해야 할 때 사용하지만 페인트를 막을 수 있다. useEffect는 일반적인 외부 동기화에 적합하다. 네트워크 요청은 AbortController와 오래된 응답 무시를 구분하고, 취소가 서버의 이미 완료된 변경까지 되돌리지는 않음을 설명한다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "useEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, [roomId]);",
+        "explanation": "설명용 의사 코드다. connect는 별도 구현이 필요하며 roomId가 바뀔 때 이전 연결을 닫고 새 연결을 연다."
+      },
+      "pitfalls": [
+        "Effect를 componentDidMount의 정확한 별명이라고 설명하지 않는다.",
+        "의존성 경고를 숨겨 오래된 값을 사용하는 문제를 남기지 않는다."
+      ],
+      "checkQuestion": "방 ID가 A에서 B로 바뀔 때 어떤 연결을 언제 정리해야 하는가?",
+      "relatedConceptIds": [
+        "react-component-hooks",
+        "react-identity"
+      ],
+      "references": [
+        {
+          "title": "React: Synchronizing with Effects",
+          "url": "https://react.dev/learn/synchronizing-with-effects"
+        },
+        {
+          "title": "React: useLayoutEffect",
+          "url": "https://react.dev/reference/react/useLayoutEffect"
+        }
+      ]
+    },
+    {
+      "id": "react-identity",
+      "categoryId": "react",
+      "title": "Key·Ref·폼과 트리의 정체성",
+      "summary": "트리 위치·타입·key는 상태의 정체성을 정하고 ref는 렌더를 유발하지 않는 값을 보관한다.",
+      "why": "목록 순서 변경 시 입력 상태가 섞이는 문제와 폼 소유권을 다룬다.",
+      "explanation": [
+        "React는 트리에서의 위치와 컴포넌트 타입, 형제 사이의 key를 통해 상태를 연결한다. 목록의 key는 데이터의 안정적인 ID가 적합하다. 정렬·삽입·삭제가 있는 목록에 index를 쓰면 데이터와 컴포넌트 상태의 대응이 어긋날 수 있다.",
+        "ref의 current는 렌더 사이 유지되지만 변경 자체가 렌더를 요청하지 않는다. DOM에 포커스를 주거나 타이머 ID를 저장할 때 적합하다. 화면을 결정하는 값을 ref에만 저장하면 UI가 업데이트되지 않으며 렌더 중 임의의 읽기·쓰기도 피한다.",
+        "제어 입력은 value 또는 checked를 state에서 받고 이벤트에서 갱신한다. 비제어 입력은 defaultValue로 초기값을 주고 DOM이 현재 값을 소유하며 필요할 때 ref나 FormData로 읽는다. Fragment는 추가 DOM 없이 묶고 Portal은 DOM 배치 위치를 바꾸지만 React 트리의 Context와 이벤트 관계는 유지한다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "items.map(item => (\n  <Row key={item.id} item={item} />\n));\n// 사용자가 바뀌면 폼 상태를 의도적으로 초기화\n<ProfileForm key={user.id} user={user} />;",
+        "explanation": "설명용 JSX 조각이다. 안정적인 ID는 재정렬에도 행 상태를 보존하고 user.id 교체는 폼의 정체성을 바꾼다."
+      },
+      "pitfalls": [
+        "매 렌더마다 무작위 key를 만들지 않는다.",
+        "Portal 모달은 포커스 관리와 접근성을 자동으로 완성해 주지 않는다."
+      ],
+      "checkQuestion": "같은 위치의 폼을 다른 사용자 데이터로 바꿀 때 입력 상태를 초기화하려면 어떻게 할까?",
+      "relatedConceptIds": [
+        "react-data-flow",
+        "react-render-model"
+      ],
+      "references": [
+        {
+          "title": "React: Preserving and Resetting State",
+          "url": "https://react.dev/learn/preserving-and-resetting-state"
+        },
+        {
+          "title": "React: Referencing Values with Refs",
+          "url": "https://react.dev/learn/referencing-values-with-refs"
+        },
+        {
+          "title": "React: input",
+          "url": "https://react.dev/reference/react-dom/components/input"
+        },
+        {
+          "title": "React: createPortal",
+          "url": "https://react.dev/reference/react-dom/createPortal"
+        },
+        {
+          "title": "React: Fragment",
+          "url": "https://react.dev/reference/react/Fragment"
+        }
+      ]
+    },
+    {
+      "id": "react-performance",
+      "categoryId": "react",
+      "title": "메모이제이션과 렌더 비용 진단",
+      "summary": "메모이제이션은 관찰된 반복 비용을 줄이는 최적화이며 정확성의 조건이 아니다.",
+      "why": "캐시 비용보다 이득이 큰 지점을 찾고 오래된 클로저를 만드는 잘못된 최적화를 피한다.",
+      "explanation": [
+        "memo는 부모 재렌더 시 props가 같으면 컴포넌트 계산을 건너뛸 기회를 준다. 자신의 state나 소비하는 Context가 바뀌면 재렌더될 수 있다. PureComponent는 클래스의 props와 state를 얕게 비교하고 shouldComponentUpdate는 수동 비교 지점을 제공한다.",
+        "useMemo는 계산 결과를, useCallback은 함수 참조를 의존성에 따라 재사용한다. 새 객체를 매번 의존성에 넣으면 효과가 없어질 수 있다. 캐시는 React가 버릴 수 있으므로 프로그램이 동작하는 데 반드시 필요한 저장소로 쓰지 않는다.",
+        "우선 사용자 상호작용과 프로파일을 통해 느린 원인이 긴 계산인지, 불필요한 트리 렌더인지, DOM·레이아웃인지 나눈다. 상태를 가까이 두고 큰 목록을 가상화하거나 작업을 분할한 뒤 메모이제이션을 검토한다. React Compiler 사용 여부와 환경에 따라 수동 최적화의 필요도 달라진다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "const visible = useMemo(\n  () => items.filter(item => item.name.includes(query)),\n  [items, query]\n);\nconst List = memo(function List({ items }) {\n  return items.map(item => <div key={item.id}>{item.name}</div>);\n});",
+        "explanation": "설명용 예제다. 필터 계산이나 자식 렌더가 실제로 비쌀 때 비교해 볼 수 있으며 작은 목록에서는 캐시 비용이 더 클 수 있다."
+      },
+      "pitfalls": [
+        "빈 의존성 배열로 최신 props를 캡처하는 함수를 고정하지 않는다.",
+        "memo가 렌더를 절대 막거나 모든 페이지를 빠르게 한다고 보장하지 않는다."
+      ],
+      "checkQuestion": "useCallback으로 함수를 고정해도 자식 렌더 비용이 줄지 않을 수 있는 이유는 무엇인가?",
+      "relatedConceptIds": [
+        "react-render-model",
+        "fe-performance-observability"
+      ],
+      "references": [
+        {
+          "title": "React: memo",
+          "url": "https://react.dev/reference/react/memo"
+        },
+        {
+          "title": "React: useMemo",
+          "url": "https://react.dev/reference/react/useMemo"
+        },
+        {
+          "title": "React: useCallback",
+          "url": "https://react.dev/reference/react/useCallback"
+        },
+        {
+          "title": "React: PureComponent",
+          "url": "https://react.dev/reference/react/PureComponent"
+        }
+      ]
+    },
+    {
+      "id": "react-state-libraries",
+      "categoryId": "react",
+      "title": "클라이언트 상태·서버 캐시와 상태 관리 도구",
+      "summary": "상태의 소유자와 수명에 따라 Redux·Context·서버 캐시 도구를 구분한다.",
+      "why": "한 도구로 모든 데이터를 다루다 생기는 동기화·추적·구독 문제를 줄인다.",
+      "explanation": [
+        "Redux는 액션을 통해 순수 reducer가 다음 상태를 만드는 단방향 흐름을 갖는다. 단일 store, 읽기 전용 상태, 순수 함수 변경이라는 원칙은 추적과 재현을 돕는다. 실무에서는 Redux Toolkit을 우선 검토하고 필요한 상태만 store에 둔다.",
+        "TanStack Query는 서버가 소유한 데이터의 캐시·로딩·오류·재요청·무효화를 관리한다. query key는 캐시 식별의 일부이고 stale 정책은 최신성 요구에 맞춘다. 서버 응답을 저장한다는 점만으로 장바구니 편집 상태나 UI 토글과 같은 문제를 해결하는 것은 아니다.",
+        "Recoil은 atom과 selector 의존 그래프로 상태와 파생 값을 다루며 Loadable은 loading·hasValue·hasError를 표현한다. 기존 코드를 이해할 가치는 있지만 공식 저장소가 아카이브되어 있으므로 신규 도입은 유지보수·React 호환성 위험을 검토한다. 어떤 도구든 원격 상태 갱신 경쟁과 오류 UX를 별도로 설계해야 한다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "// 설명용 reducer: 기존 상태를 바꾸지 않고 다음 상태 반환\nfunction reducer(state, action) {\n  if (action.type === 'itemAdded') {\n    return { ...state, items: [...state.items, action.payload] };\n  }\n  return state;\n}",
+        "explanation": "라이브러리 설정을 생략한 설명용 코드다. 같은 상태와 액션에 같은 결과를 반환하고 네트워크 요청은 reducer 밖에서 다룬다."
+      },
+      "pitfalls": [
+        "Context와 Redux를 동일한 기능 목록을 가진 대체품으로 취급하지 않는다.",
+        "서버 캐시의 stale 상태를 무조건 오류나 만료 삭제로 해석하지 않는다."
+      ],
+      "checkQuestion": "서버에서 가져온 상품 목록과 사용자가 작성 중인 폼은 각각 어디에서 관리하는 것이 적절한가?",
+      "relatedConceptIds": [
+        "react-data-flow",
+        "fe-rendering-delivery"
+      ],
+      "references": [
+        {
+          "title": "Redux: Three Principles",
+          "url": "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+        },
+        {
+          "title": "TanStack Query: Overview",
+          "url": "https://tanstack.com/query/latest/docs/framework/react/overview"
+        },
+        {
+          "title": "Recoil: Loadable",
+          "url": "https://recoiljs.org/docs/api-reference/core/Loadable/"
+        },
+        {
+          "title": "Recoil 공식 저장소 및 유지 상태",
+          "url": "https://github.com/facebookexperimental/Recoil"
+        }
+      ]
+    },
+    {
+      "id": "fe-browser-pipeline",
+      "categoryId": "frontend-engineering",
+      "title": "탐색·DOM·레이아웃과 페인트",
+      "summary": "탐색과 자원 로딩 이후 브라우저는 구조·스타일·기하·픽셀을 단계적으로 계산한다.",
+      "why": "네트워크 병목과 렌더링 병목을 나눠 진단하고 강제 동기 레이아웃을 피한다.",
+      "explanation": [
+        "주소 입력 후 브라우저는 URL을 해석하고 캐시·서비스 워커 등의 경로를 확인하며 필요하면 DNS와 연결, TLS, HTTP 교환을 진행한다. 연결 재사용이나 캐시 적중 때문에 모든 탐색이 같은 단계를 새로 거치는 것은 아니다.",
+        "HTML 파싱은 DOM을 만들고 CSS는 스타일 계산에 쓰인다. 레이아웃은 요소의 크기와 위치를 결정하고 페인트는 그릴 내용을 만들며 합성은 레이어를 조합한다. 스크립트 실행과 자원 의존성에 따라 작업이 지연될 수 있으며 실제 브라우저 구현은 최적화를 적용한다.",
+        "리플로우는 보통 레이아웃 재계산을, 리페인트는 픽셀 표현 변경을 뜻한다. 스타일 쓰기 직후 geometry를 읽는 반복은 강제 레이아웃을 일으킬 수 있다. transform·opacity도 항상 공짜라고 단정하지 말고 레이어 수와 실제 트레이스를 확인한다. DOM은 문서 모델이고 BOM은 window·location·history 등 브라우저 환경 API를 통칭하는 표현이다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "// 설명용: 먼저 읽고, 이후 쓰기를 모은다.\nconst widths = elements.map(el => el.getBoundingClientRect().width);\nelements.forEach((el, i) => { el.style.width = `${widths[i] + 10}px`; });",
+        "explanation": "elements가 주어진 상황을 가정한다. 읽기와 쓰기 교차를 줄이는 패턴이며 실제 레이아웃 발생 여부는 브라우저 도구로 확인해야 한다."
+      },
+      "pitfalls": [
+        "DNS·TLS가 매번 발생한다고 단정하지 않는다.",
+        "React 렌더 시간과 브라우저 레이아웃 시간을 합쳐 같은 작업으로 설명하지 않는다."
+      ],
+      "checkQuestion": "배경색 변경과 너비 변경은 왜 서로 다른 렌더링 비용을 낼 수 있는가?",
+      "relatedConceptIds": [
+        "react-render-model",
+        "fe-performance-observability"
+      ],
+      "references": [
+        {
+          "title": "MDN: How browsers work",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+        }
+      ]
+    },
+    {
+      "id": "fe-rendering-delivery",
+      "categoryId": "frontend-engineering",
+      "title": "라우팅·CSR·SSR·SEO와 전달 전략",
+      "summary": "문서 탐색 방식과 HTML 생성 위치는 서로 다른 설계 축이다.",
+      "why": "초기 표시·상호작용·검색 노출·운영 복잡도의 균형을 잡는다.",
+      "explanation": [
+        "SPA는 주로 클라이언트 라우팅으로 문서 전체 교체 없이 화면을 바꾸고 MPA는 경로 이동 시 새 문서를 받는 구조다. CSR과 SSR은 UI HTML을 주로 어디에서 생성하느냐의 구분이므로 SPA는 무조건 CSR이라는 등식은 성립하지 않는다.",
+        "SSR은 서버가 HTML을 먼저 보내 초기 콘텐츠를 제공할 수 있지만 응답 지연·서버 비용과 hydration 비용을 함께 고려한다. CSR은 클라이언트 코드가 UI를 구성하므로 번들 다운로드·실행과 데이터 요청 순서가 중요하다. 정적 생성·스트리밍·선택적 클라이언트 경계 등 혼합 전략도 있다.",
+        "Next.js는 라우팅·서버 렌더링 등 React 애플리케이션 구성을 제공하는 프레임워크다. SEO는 서버 렌더링 하나로 끝나지 않고 크롤 가능한 링크, 고유한 제목·메타 정보, 의미 있는 콘텐츠와 정상 상태 코드를 포함한다. 클라이언트 라우팅에는 새 URL 직접 진입, 뒤로 가기, 포커스와 오류 상태도 설계한다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "// React Router 설정의 설명용 조각\n<Routes>\n  <Route path=\"/products\" element={<ProductList />} />\n  <Route path=\"/products/:id\" element={<ProductDetail />} />\n</Routes>",
+        "explanation": "라우터 설치와 BrowserRouter는 생략했다. 서버도 /products/123 직접 요청에 올바른 문서를 제공하도록 설정해야 한다."
+      },
+      "pitfalls": [
+        "SSR이면 JavaScript 실행 비용이나 hydration이 사라진다고 생각하지 않는다.",
+        "SPA 경로마다 서버가 404를 반환하는 배포 설정을 놓치지 않는다."
+      ],
+      "checkQuestion": "검색이 필요한 상품 상세와 로그인 후 편집 화면의 전달 전략을 다르게 고를 근거는 무엇인가?",
+      "relatedConceptIds": [
+        "fe-browser-pipeline",
+        "react-state-libraries"
+      ],
+      "references": [
+        {
+          "title": "React Router: Routing",
+          "url": "https://reactrouter.com/start/declarative/routing"
+        },
+        {
+          "title": "Next.js Documentation",
+          "url": "https://nextjs.org/docs"
+        },
+        {
+          "title": "Google Search: SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+        }
+      ]
+    },
+    {
+      "id": "fe-build-quality",
+      "categoryId": "frontend-engineering",
+      "title": "빌드·번들·정적 검사와 패키지 배포",
+      "summary": "변환·번들링·호환성 보완·정적 검사는 서로 다른 책임을 가진다.",
+      "why": "불필요한 번들을 줄이고 재현 가능한 도구 체인과 배포 경계를 만든다.",
+      "explanation": [
+        "webpack은 의존 그래프를 기반으로 모듈과 자산을 번들링하고 Babel은 문법을 목표 환경에 맞게 변환한다. 문법 변환만으로 누락된 런타임 API가 생기지는 않으므로 필요한 polyfill을 별도로 선택한다. 타깃 브라우저와 도구 설정을 함께 관리한다.",
+        "ESLint는 규칙으로 오류 가능성과 코드 규약을 검사하고 Prettier는 표현 형식을 정리한다. 역할이 겹치는 스타일 규칙은 충돌을 줄인다. 번들은 사용하지 않는 코드 제거, 경로별 분할, 동적 import, 의존성 대체로 줄이되 압축 전후 바이트와 실제 로딩 비용을 구분한다.",
+        "package.json의 dependencies는 소비자가 실행에 필요로 하는 패키지, devDependencies는 개발·빌드·테스트 도구다. 프론트 번들에 포함되는지는 import 그래프와 번들 설정에 달려 있다. private: true는 npm 게시를 막는 표식이며 저장소 공개 범위나 보안 접근 제어가 아니다. 게시 전에는 이름·버전·라이선스·exports와 포함 파일을 확인하고 npm pack으로 실제 산출물을 검토한다."
+      ],
+      "example": {
+        "language": "json",
+        "code": "{\n  \"name\": \"example-ui\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": { \"lint\": \"eslint .\" }\n}",
+        "explanation": "설명용 package.json 조각이다. private를 켠 애플리케이션 패키지는 실수로 npm에 게시되지 않도록 방지할 수 있다."
+      },
+      "pitfalls": [
+        "devDependencies에 넣기만 하면 브라우저 번들에서 빠진다고 생각하지 않는다.",
+        "Babel이 모든 표준 API와 브라우저 동작을 자동으로 호환시킨다고 설명하지 않는다."
+      ],
+      "checkQuestion": "문법은 실행되지만 Promise API가 없는 환경에서 번들러와 polyfill은 각각 어떤 역할을 하는가?",
+      "relatedConceptIds": [
+        "fe-rendering-delivery",
+        "fe-engineering-process"
+      ],
+      "references": [
+        {
+          "title": "webpack: Concepts",
+          "url": "https://webpack.js.org/concepts/"
+        },
+        {
+          "title": "Babel: What is Babel?",
+          "url": "https://babeljs.io/docs/"
+        },
+        {
+          "title": "ESLint: Core Concepts",
+          "url": "https://eslint.org/docs/latest/use/core-concepts/"
+        },
+        {
+          "title": "Prettier vs. Linters",
+          "url": "https://prettier.io/docs/comparison"
+        },
+        {
+          "title": "npm: package.json",
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
+        }
+      ]
+    },
+    {
+      "id": "fe-storage-security",
+      "categoryId": "frontend-engineering",
+      "title": "쿠키·웹 저장소·인증과 브라우저 보안",
+      "summary": "저장 위치와 자동 전송 특성을 구분하고 서버에서 인증·인가를 검증한다.",
+      "why": "로그인 구현에서 XSS·CSRF·수명 관리와 권한 검증의 경계를 이해한다.",
+      "explanation": [
+        "쿠키는 조건에 맞는 HTTP 요청에 자동 첨부될 수 있고 HttpOnly·Secure·SameSite 등의 속성이 있다. localStorage와 sessionStorage는 JavaScript가 읽고 쓰는 동기식 원본별 저장소이며 자동 전송되지 않는다. sessionStorage는 원본과 탭의 페이지 세션에 묶이고 같은 탭의 새로고침에는 유지된다.",
+        "서버 세션 방식은 보통 쿠키의 불투명 식별자와 서버의 세션 레코드를 연결한다. 토큰 방식은 제시된 토큰을 검증하며 JWT는 형식일 뿐 암호화나 자동 폐기 기능이 아니다. 인증은 신원 확인이고 인가는 해당 자원에 대한 행동 허용이다. 클라이언트의 버튼 숨김은 서버 권한 검사를 대체하지 못한다.",
+        "XSS는 공격자 코드가 신뢰된 원본의 문맥에서 실행되는 문제이고 CSRF는 자동 첨부 인증정보를 악용해 원치 않는 요청을 보내는 문제다. 문맥에 맞는 출력 인코딩·안전한 DOM API·CSP와 SameSite·CSRF 토큰·Origin 검증 등은 서로 다른 방어를 제공한다. CORS는 응답 읽기 권한의 브라우저 정책이며 인증이나 CSRF 방어 전체를 대신하지 않는다."
+      ],
+      "example": {
+        "language": "http",
+        "code": "Set-Cookie: session=opaque-id; Path=/; HttpOnly; Secure; SameSite=Lax",
+        "explanation": "설명용 HTTP 응답 헤더다. 실제 서비스는 HTTPS와 서버 세션 검증, 만료·회전·로그아웃 정책을 함께 구현해야 한다."
+      },
+      "pitfalls": [
+        "HttpOnly가 XSS 자체나 공격자의 인증된 요청 실행을 막는다고 단정하지 않는다.",
+        "쿠키·서버 세션·sessionStorage를 같은 저장 장치로 설명하지 않는다."
+      ],
+      "checkQuestion": "토큰을 localStorage에서 HttpOnly 쿠키로 옮기면 어떤 위험이 줄고 어떤 방어가 여전히 필요한가?",
+      "relatedConceptIds": [
+        "fe-api-boundaries",
+        "fe-rendering-delivery"
+      ],
+      "references": [
+        {
+          "title": "MDN: Using HTTP cookies",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+        },
+        {
+          "title": "MDN: Web Storage API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+        },
+        {
+          "title": "MDN: Cross-site scripting",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
+        },
+        {
+          "title": "MDN: Cross-site request forgery",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
+        },
+        {
+          "title": "MDN: Cross-Origin Resource Sharing",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "title": "MDN: Authentication",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication"
+        },
+        {
+          "title": "RFC 7519: JSON Web Token",
+          "url": "https://www.rfc-editor.org/info/rfc7519/"
+        }
+      ]
+    },
+    {
+      "id": "fe-api-boundaries",
+      "categoryId": "frontend-engineering",
+      "title": "HTTP API와 CORS의 책임 경계",
+      "summary": "API 계약은 자원·메서드·오류를 정의하고 CORS는 브라우저의 교차 출처 읽기를 통제한다.",
+      "why": "서버 응답 정책과 클라이언트 우회 설정을 혼동하지 않고 실패 원인을 좁힌다.",
+      "explanation": [
+        "REST는 자원을 중심으로 표현을 교환하고 통일된 인터페이스와 무상태 요청 같은 제약을 따르는 아키텍처 스타일이다. JSON을 사용하거나 URL에 명사를 쓰는 것만으로 모든 REST 제약을 만족하는 것은 아니다. 실제 API는 상태 코드, 페이지네이션, 오류 형식과 재시도 가능성을 함께 계약한다.",
+        "브라우저의 동일 출처 정책은 스킴·호스트·포트가 다른 원본의 읽기를 제한한다. CORS는 서버가 허용 원본 등을 응답 헤더로 명시하는 메커니즘이다. 요청의 메서드·헤더 등에 따라 사전 OPTIONS 요청이 필요하며 실패 위치를 네트워크 도구에서 구분한다.",
+        "자격 증명을 포함한 요청은 클라이언트의 credentials 설정과 서버의 명시적인 허용 원본·자격 증명 응답을 함께 맞춘다. 와일드카드 원본과 자격 증명 허용을 임의로 결합할 수 없다. no-cors는 일반 API 응답을 읽을 수 있게 만드는 해결책이 아니며 개발 프록시의 성공이 운영 서버 정책의 정확성을 증명하지 않는다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "fetch('https://api.example.com/profile', { credentials: 'include' });\n// 서버는 실제 허용 원본을 검증하여 CORS 응답 헤더를 구성해야 한다.",
+        "explanation": "설명용 코드이며 example.com API는 실제 구현 대상이 아니다. 쿠키 속성·브라우저 정책도 함께 충족해야 인증 쿠키가 전달된다."
+      },
+      "pitfalls": [
+        "CORS 오류를 프론트 요청 헤더에 Access-Control-Allow-Origin을 추가해 해결하려 하지 않는다.",
+        "API가 CORS를 허용했다고 모든 사용자가 해당 데이터에 접근할 권한이 있다고 판단하지 않는다."
+      ],
+      "checkQuestion": "OPTIONS는 성공하지만 실제 응답을 읽지 못한다면 어떤 헤더와 자격 증명 설정을 확인할까?",
+      "relatedConceptIds": [
+        "fe-storage-security",
+        "fe-engineering-process"
+      ],
+      "references": [
+        {
+          "title": "MDN: Cross-Origin Resource Sharing",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "title": "MDN: REST",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+        }
+      ]
+    },
+    {
+      "id": "fe-performance-observability",
+      "categoryId": "frontend-engineering",
+      "title": "성능 측정과 병목 검증",
+      "summary": "사용자 경험 지표와 원인 분석 도구를 연결하고 같은 조건에서 개선을 검증한다.",
+      "why": "점수만 높이는 변경보다 실제 로딩·응답·안정성 문제를 해결한다.",
+      "explanation": [
+        "먼저 사용자 과제와 측정 경계를 정의한다. 실제 사용자 데이터는 다양한 기기와 네트워크를 반영하고 실험실 측정은 재현 가능한 비교에 적합하다. LCP는 주요 콘텐츠 표시, INP는 상호작용 반응성, CLS는 예상치 못한 레이아웃 이동을 다루며 각각 단위와 수집 조건이 다르다.",
+        "Lighthouse는 정해진 조건에서 진단과 점수를 제공하지만 단일 점수가 전체 사용자 경험을 대표하지는 않는다. 같은 URL·기기·네트워크·캐시·빌드 조건으로 반복하고 분포와 변동성을 본다. Long Task 시간 합계를 TBT라 부르거나 직접 만든 응답 지연을 INP로 부르지 않는다.",
+        "원인은 네트워크 폭포, 메인 스레드 트레이스, 렌더 프로파일에서 찾는다. 이미지·폰트·초기 JS·긴 작업·데이터 요청 직렬화 등 가설을 하나씩 수정하고 전후의 해당 지표와 회귀를 확인한다. 커스텀 User Timing은 시작·끝·취소 상태를 명시하고 관찰되지 않은 값은 0으로 채우지 않는다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "performance.mark('filter:start');\nconst result = runFilter(items);\nperformance.mark('filter:end');\nperformance.measure('filter:compute', 'filter:start', 'filter:end');",
+        "explanation": "runFilter와 items를 가정한 설명용 예제다. 이 측정의 단위는 ms이고 동기 계산만 포함하므로 화면 표시 완료나 INP 측정으로 해석하지 않는다."
+      },
+      "pitfalls": [
+        "개발 모드 한 번의 결과를 배포 성능의 증거로 쓰지 않는다.",
+        "Lighthouse 총점을 개선했다고 모든 사용자 상호작용이 빨라졌다고 주장하지 않는다."
+      ],
+      "checkQuestion": "필터 계산은 빨라졌는데 사용자가 느끼는 응답이 느리다면 어떤 추가 경계를 측정할까?",
+      "relatedConceptIds": [
+        "react-performance",
+        "fe-browser-pipeline"
+      ],
+      "references": [
+        {
+          "title": "web.dev: Web Vitals",
+          "url": "https://web.dev/articles/vitals"
+        },
+        {
+          "title": "Chrome: Lighthouse performance scoring",
+          "url": "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring"
+        }
+      ]
+    },
+    {
+      "id": "fe-engineering-process",
+      "categoryId": "frontend-engineering",
+      "title": "설계·호환성·테스트와 협업 절차",
+      "summary": "추상화와 작업 절차는 변경 위험을 낮추는 데 필요한 만큼 선택한다.",
+      "why": "객체 지향·브랜치·애자일을 유행어가 아니라 변경과 검증의 도구로 적용한다.",
+      "explanation": [
+        "객체 지향은 상태와 행동을 객체의 책임으로 묶고 캡슐화·다형성·추상화 등으로 변경 영향을 관리한다. 상속은 관계를 고정할 수 있어 구성과 인터페이스가 더 적합한 경우가 있다. 모든 프론트 코드를 클래스로 만드는 것이 객체 지향의 목표는 아니다.",
+        "Git Flow는 보통 develop·main과 feature·release·hotfix 흐름을 나누는 브랜치 운영 관례다. Git의 필수 규칙이 아니며 배포 빈도와 팀 크기에 따라 짧은 브랜치나 트렁크 기반 방식이 더 적합할 수 있다. 애자일은 짧은 피드백과 적응을 중시하며 계획·문서를 없애는 뜻이 아니다.",
+        "크로스 브라우징은 모든 환경에서 픽셀을 같게 만드는 것보다 합의한 지원 환경에서 핵심 과제가 작동하게 하는 일이다. 기능 탐지, 점진적 향상, 타깃에 맞는 변환과 실제 브라우저 검증을 조합한다. 테스트는 순수 로직·컴포넌트 동작·핵심 사용자 흐름에 나누고 실패 시 어느 계약이 깨졌는지 진단할 수 있게 만든다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "function createCart(storage) {\n  return { save(items) { storage.write(items); } };\n}\n// 테스트에서는 기록 가능한 가짜 storage를 주입한다.",
+        "explanation": "설명용 의사 코드다. 저장소 의존성을 주입하면 UI나 실제 브라우저 저장소 없이 저장 요청을 검증할 수 있다."
+      },
+      "pitfalls": [
+        "추상화 계층이 많을수록 좋은 설계라고 생각하지 않는다.",
+        "브라우저 이름만 검사해 기능 지원 여부를 단정하지 않는다."
+      ],
+      "checkQuestion": "팀이 매일 배포한다면 긴 release 브랜치를 유지하는 비용과 이득은 무엇인가?",
+      "relatedConceptIds": [
+        "fe-build-quality",
+        "fe-api-boundaries"
+      ],
+      "references": [
+        {
+          "title": "MDN: Object-oriented programming",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+        },
+        {
+          "title": "Pro Git: Branching Workflows",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows"
+        },
+        {
+          "title": "애자일 소프트웨어 개발 선언",
+          "url": "https://agilemanifesto.org/iso/ko/manifesto.html"
+        },
+        {
+          "title": "Git Flow 원저자: A successful Git branching model",
+          "url": "https://nvie.com/posts/a-successful-git-branching-model/"
+        },
+        {
+          "title": "MDN: Implementing feature detection",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Feature_detection"
+        },
+        {
+          "title": "Playwright: Browsers",
+          "url": "https://playwright.dev/docs/browsers"
+        }
+      ]
+    }
+  ]
+}
