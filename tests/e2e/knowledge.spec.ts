@@ -41,3 +41,32 @@ test("모바일 학습 화면과 실제 SQLite 배포 파일", async ({ page, re
   expect(response.ok()).toBe(true);
   expect((await response.body()).subarray(0, 16).toString()).toBe("SQLite format 3\u0000");
 });
+
+
+test("기본 설명 뒤 실습으로 이동하고 심화는 선택해서 읽는다", async ({ page }) => {
+  for (const concept of ["react-state-snapshot", "react-render-model", "js-promises", "js-event-loop"]) {
+    await page.goto(`/notes/${concept}`);
+    const connections = page.getByRole("region", { name: "직접 실행해 보기" });
+    const link = connections.locator(`a[href="${concept.startsWith("react-") ? "/practice/react-state" : "/learn/microtasks"}"]`);
+    await expect(link).toBeVisible();
+    const more = page.locator(".study-more");
+    await expect(more).not.toHaveAttribute("open");
+    expect(await connections.evaluate((element) => !!(element.compareDocumentPosition(document.querySelector('.study-more')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+    await more.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(more).toHaveAttribute("open", "");
+    if (concept === "js-promises" || concept === "react-state-snapshot") {
+      await page.setViewportSize({ width: 390, height: 844 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.screenshot({ path: `test-results/note-${concept}-mobile.png`, fullPage: true });
+    }
+    await link.click();
+    if (concept.startsWith("react-")) {
+      await page.getByTestId("counter-updater").getByRole("button").click();
+      await expect(page.getByTestId("counter-updater").getByTestId("count")).toHaveText("3");
+    } else {
+      await page.getByRole("button", { name: "실행하고 확인" }).click();
+      await expect(page.getByTestId("quiz-observed-output")).toHaveText("A → C → B");
+    }
+  }
+});
