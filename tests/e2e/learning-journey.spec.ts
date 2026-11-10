@@ -89,7 +89,7 @@ test("같은 소주제의 이력 여러 개에서도 적용 질문 답은 독립
   await expect(checks.nth(2).getByRole("radio").first()).not.toBeChecked();
   expect(new Set(await checks.locator("input").evaluateAll((elements) => elements.map((element) => (element as HTMLInputElement).name))).size).toBe(3);
   await expect(page.locator("#lesson-reflection")).toHaveCount(0);
-  await page.getByRole("link", { name: "같은 조건으로 학습 다시 시작" }).first().click();
+  await page.getByRole("link", { name: "데이터·반복 조건으로 학습 다시 시작" }).first().click();
   await expect(page).toHaveURL(/\/learn\/microtasks\?/);
   await expect(page.getByTestId("run-result")).toHaveCount(0);
 });

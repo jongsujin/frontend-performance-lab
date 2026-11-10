@@ -162,7 +162,7 @@
       "categoryId": "javascript",
       "title": "async/await는 어떻게 사용하고 오류를 처리하는가?",
       "kind": "concept",
-      "answer": "async 함수는 반환값을 이행값으로 하는 Promise를 반환하며 본문에서 던진 예외는 거부로 전달된다. await는 Promise나 thenable의 결과가 준비된 뒤 해당 함수의 나머지를 이어서 실행하게 한다. try/catch로 await한 작업의 거부를 다루고 finally에서 정리할 수 있다. await는 현재 함수의 진행을 나눌 뿐 메인 스레드 전체를 대기시키지 않는다.",
+      "answer": "async 함수는 항상 Promise를 반환한다. 일반 값을 반환하면 그 값으로 이행하고, Promise나 thenable을 반환하면 그 최종 상태를 따르므로 거부될 수도 있다. 본문에서 던진 예외도 거부로 전달된다. await는 결과를 기다린 뒤 해당 함수의 나머지를 이어 실행하게 하며, try/catch로 await한 작업의 거부를 다룬다. await는 현재 함수의 진행을 나눌 뿐 메인 스레드 전체를 멈추지 않는다.",
       "reasoning": [
         "동기 값도 await할 수 있지만 이후 실행은 비동기적으로 이어진다.",
         "독립 작업을 차례로 await하면 불필요한 순차 시작이 될 수 있다."
@@ -219,17 +219,18 @@
       "categoryId": "javascript",
       "title": "var·let·const와 TDZ는 어떻게 다른가?",
       "kind": "concept",
-      "answer": "var는 함수 또는 전역 범위의 바인딩이며 선언 처리 때 undefined로 초기화된다. let과 const는 블록 범위로, 범위 진입부터 선언의 초기화 전까지 TDZ에 있어 접근하면 ReferenceError가 발생한다. let은 재할당 가능하고 const는 선언 시 초기값이 필요하며 재할당할 수 없다. const가 참조하는 객체의 내부 변경까지 막는 것은 아니다.",
+      "answer": "var는 함수 본문에서는 함수 범위, 모듈 최상위에서는 모듈 범위, 일반 스크립트 최상위에서는 전역 범위에 속하며 선언 처리 때 undefined로 초기화된다. let과 const는 블록 범위이고 선언의 초기화 전까지 TDZ에 있어 접근하면 ReferenceError가 발생한다. let은 재할당 가능하고 const는 재할당할 수 없다. const가 참조하는 객체의 내부 변경까지 막는 것은 아니다.",
       "reasoning": [
         "반복문의 let은 반복별 바인딩을 만들어 비동기 콜백에서 차이를 보인다.",
         "같은 범위의 var 재선언 허용과 let/const 중복 선언 오류를 구분한다."
       ],
-      "pitfall": "let과 const는 호이스팅이 전혀 없다고 설명하기보다 초기화 전 접근이 금지된다고 설명한다.",
+      "pitfall": "일반 블록은 var의 범위를 만들지 않지만 클래스 정적 초기화 블록은 예외로 자체 var 범위를 갖는다. let/const의 초기화 전 접근과 var의 undefined를 구분한다.",
       "conceptIds": [
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
       ]
     },
     {
@@ -1060,7 +1061,7 @@
       "why": "외부 입력과 조건식을 다룰 때 암묵적 변환에 의존한 오류를 줄인다.",
       "explanation": [
         "JavaScript는 ECMAScript를 기반으로 하는 동적 타입 언어다. 원시값은 undefined, null, boolean, number, bigint, string, symbol이며 그 밖에는 객체다. 함수도 호출 가능한 객체이고 배열도 객체다. 변수의 타입을 영구 고정하지 않는다는 뜻이지 타입 규칙이 없다는 뜻은 아니다.",
-        "선언은 이름과 바인딩을 만들고, 초기화는 처음 값을 정하며, 할당은 값을 지정하는 연산이다. 선언되지 않은 이름과 값이 undefined인 변수는 다르다. null은 보통 값이 의도적으로 없음을 나타내도록 선택하고 undefined는 미제공·미초기화 결과 등에서 나타난다. typeof null이 object인 것은 역사적 동작이다.",
+        "선언은 이름과 바인딩을 만들고, 초기화는 처음 값을 정하며, 할당은 값을 지정합니다. let value;가 실행된 뒤 value는 undefined입니다. 하지만 let/const의 초기화 전 TDZ는 undefined라는 값을 가진 상태가 아니며 읽으면 ReferenceError가 납니다. 선언되지 않은 이름도 별개입니다. null은 의도적으로 값이 없음을 나타내도록 선택할 수 있고, undefined는 미제공 인자·없는 속성·반환값 생략 등에서 나타납니다. typeof null이 object인 것은 역사적 동작입니다.",
         "연산자는 각자의 변환 규칙을 적용한다. +는 문자열 연결과 숫자 덧셈을 모두 수행하므로 입력 검증이 중요하다. 명시적으로 Number를 사용해도 NaN이나 빈 문자열 처리까지 검증한 것은 아니다. 비교에는 대체로 ===를 사용하고 nullish coalescing은 null과 undefined만 기본값으로 바꾼다."
       ],
       "example": {
@@ -1091,19 +1092,20 @@
       "why": "반복문 콜백, 상태 캡슐화, 초기화 순서의 오류를 설명하는 공통 기반이다.",
       "explanation": [
         "함수 호출은 실행 컨텍스트를 만들고, 현재 실행과 식별자 탐색에 필요한 상태를 관리한다. 렉시컬 환경은 바인딩을 기록하는 환경 레코드와 바깥 환경의 연결로 이해할 수 있다. 이름은 가장 가까운 환경부터 탐색하므로 호출한 위치가 아니라 함수를 정의한 위치가 기준이다.",
-        "var는 함수 또는 전역 범위에 속하고 선언 처리 때 undefined로 초기화된다. let과 const는 블록 범위이며 선언의 초기화가 실행되기 전까지 TDZ에 있다. 함수 선언은 일반적인 함수 본문에서 호출 전에 사용할 수 있지만 함수 표현식은 그 값을 변수에 할당한 뒤 사용할 수 있다. 호이스팅은 소스 코드가 물리적으로 이동한다는 뜻이 아니다.",
+        "var는 함수 안에서는 함수 범위, 모듈 최상위에서는 모듈 범위, 일반 스크립트 최상위에서는 전역 범위에 속하며 선언 처리 때 undefined로 초기화됩니다. let과 const는 블록 범위이고 선언의 초기화 전까지 TDZ에 있어 접근하면 오류가 납니다. 호이스팅은 코드가 물리적으로 이동한다는 뜻이 아닙니다.",
         "클로저는 함수와 그 함수가 만들어질 때의 환경에 대한 접근의 결합이다. 바깥 호출이 끝나도 참조가 남으면 필요한 바인딩이 유지된다. IIFE는 함수를 만들자마자 호출해 별도 범위를 만들지만, 현대 코드에서는 블록과 모듈도 범위 격리에 활용한다. 유지되는 것은 일반적으로 값의 사진이 아니라 바인딩 접근이다."
       ],
       "example": {
         "language": "javascript",
         "code": "function counter() {\n  let value = 0;\n  return () => ++value;\n}\nconst next = counter();\nconsole.log(next(), next()); // 1 2",
-        "explanation": "반환된 함수 둘의 호출이 같은 value 바인딩을 갱신한다. counter를 다시 호출하면 독립된 환경이 생긴다."
+        "explanation": "같은 반환 함수 next를 두 번 호출하므로 같은 value 바인딩이 1, 2로 바뀝니다. counter()를 다시 호출해 얻은 함수는 별도 환경에서 0부터 시작합니다."
       },
       "pitfalls": [
         "const는 객체 내부의 변경을 막는 선언이 아니다.",
-        "클로저가 존재한다는 이유만으로 누수는 아니며 불필요한 도달 가능성이 남는지 확인한다."
+        "클로저가 존재한다는 이유만으로 누수는 아니며 불필요한 도달 가능성이 남는지 확인한다.",
+        "심화: 일반 블록과 달리 클래스 정적 초기화 블록은 자체 var 범위를 갖습니다. 모듈 최상위 var도 전역 객체의 속성이 아닙니다."
       ],
-      "checkQuestion": "var 반복문과 let 반복문에서 나중에 실행하는 콜백이 다른 값을 보는 이유는?",
+      "checkQuestion": "예제에서 next()를 한 번 더 호출하면 무엇이 나오고, counter()로 새로 만든 함수를 호출하면 무엇이 나올까요?",
       "relatedConceptIds": [
         "js-memory",
         "js-values"
@@ -1116,8 +1118,20 @@
         {
           "title": "values 공식 문서",
           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        },
+        {
+          "title": "MDN · var의 선언 범위",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
         }
-      ]
+      ],
+      "selfCheck": {
+        "hint": "next가 읽는 value가 어디에 남아 있는지, counter 호출마다 환경이 같은지 생각해 보세요.",
+        "keyPoints": [
+          "같은 next는 같은 바인딩을 계속 갱신한다",
+          "counter를 다시 호출하면 별도의 환경을 만든다"
+        ],
+        "exampleAnswer": "기존 next를 세 번째 호출하면 3입니다. counter()로 새로 만든 함수를 처음 호출하면 1입니다. 두 함수가 같은 코드여도 생성된 환경은 다릅니다."
+      }
     },
     {
       "id": "js-objects",
@@ -1194,7 +1208,16 @@
           "title": "promise 공식 문서",
           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
         }
-      ]
+      ],
+      "selfCheck": {
+        "hint": "결과를 합치는 Promise와 이미 시작한 작업의 수명은 별개입니다.",
+        "keyPoints": [
+          "Promise.all은 하나가 거부되면 거부된다",
+          "나머지 작업은 자동 취소되지 않는다",
+          "실제 작업이 지원하는 취소 방법이 필요하다"
+        ],
+        "exampleAnswer": "Promise.all의 거부는 묶음 결과를 받지 못했다는 뜻입니다. 이미 시작한 나머지 요청은 계속될 수 있습니다. 취소하려면 각 요청이 AbortSignal 같은 계약을 지원해야 하고 그 신호를 실제로 전달해야 합니다."
+      }
     },
     {
       "id": "js-event-loop",
@@ -1231,7 +1254,16 @@
           "title": "promise 공식 문서",
           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
         }
-      ]
+      ],
+      "selfCheck": {
+        "hint": "콜백을 예약한 뒤 그 계산을 실제로 수행하는 실행 환경을 확인하세요.",
+        "keyPoints": [
+          "Promise 콜백도 같은 메인 스레드에서 실행된다",
+          "Microtask가 길면 입력과 렌더링 기회가 기다린다",
+          "비동기 예약이 별도 스레드 실행을 뜻하지 않는다"
+        ],
+        "exampleAnswer": "then은 정렬을 나중에 실행하도록 예약하지만 계산을 다른 스레드로 옮기지 않습니다. 긴 정렬이 실행되는 동안 같은 메인 스레드의 입력 처리가 기다릴 수 있습니다. 단순한 Promise 포장만으로 화면 반응이 보장되지 않습니다."
+      }
     },
     {
       "id": "js-network",
@@ -1468,8 +1500,8 @@
       ],
       "example": {
         "language": "typescript",
-        "code": "function first<T>(items: readonly T[]): T | undefined {\n  return items[0];\n}\nfunction assertNever(value: never): never {\n  throw new Error(`예상하지 못한 값: ${value}`);\n}\nasync function count(): Promise<number> { return 3; }",
-        "explanation": "빈 배열 가능성을 반환 타입에 포함한다. assertNever는 판별 union의 모든 분기를 처리했는지 확인할 때 사용한다."
+        "code": "function first<T>(items: readonly T[]): T | undefined {\n  return items[0];\n}\nfunction assertNever(value: never): never {\n  throw new Error(`예상하지 못한 값: ${JSON.stringify(value)}`);\n}\ntype Result =\n  | { kind: \"loading\" }\n  | { kind: \"ready\"; count: number }\n  | { kind: \"error\"; message: string };\nfunction describe(result: Result): string {\n  switch (result.kind) {\n    case \"loading\": return \"불러오는 중\";\n    case \"ready\": return `${result.count}개`;\n    case \"error\": return result.message;\n    default: return assertNever(result);\n  }\n}",
+        "explanation": "first는 입력 요소의 타입과 빈 배열 가능성을 보존합니다. describe는 kind로 타입을 좁힙니다. error case를 지우면 default의 result가 never가 아니므로 타입 오류가 발생합니다. 새 union 멤버를 추가해도 해당 case를 빠뜨리면 같은 방식으로 찾을 수 있습니다."
       },
       "pitfalls": [
         "제네릭은 타입 정보를 보존해야 하며 이름만 T로 바꾼 any가 아니다.",
@@ -1493,7 +1525,15 @@
           "title": "narrow 공식 문서",
           "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
         }
-      ]
+      ],
+      "selfCheck": {
+        "hint": "모든 case를 처리한 뒤 result에 가능한 타입이 남는지 살펴보세요.",
+        "keyPoints": [
+          "판별 필드 kind로 각 멤버를 좁힌다",
+          "누락된 멤버가 있으면 assertNever의 인자 타입이 맞지 않는다"
+        ],
+        "exampleAnswer": "default에서 assertNever(result)를 호출합니다. error case를 생략하면 result에 error 멤버가 남아 never에 전달할 수 없습니다. 따라서 새 멤버를 추가할 때 처리 누락을 컴파일 단계에서 찾습니다."
+      }
     },
     {
       "id": "ts-classes",

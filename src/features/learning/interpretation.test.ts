@@ -56,3 +56,16 @@ describe("learning interpretations", () => {
     expect(retryLessonHref(runFixture(), 100_000)).toBeNull();
   });
 });
+
+describe("retry repetition settings", () => {
+  it("restores UI-supported repetition counts without leaking manual environment", () => {
+    const lesson = getLesson("main-thread")!;
+    const base = runFixture();
+    for (const repetitions of [5, 10, 1]) {
+      const record = { ...base, learningContext: { lessonId: lesson.id, lessonVersion: lesson.version, prediction: null }, conditions: { ...base.conditions, repetitionsPerTarget: repetitions }, environment: { ...base.environment, deviceDescription: "PRIVATE-DEVICE", osDescription: "PRIVATE-OS" } };
+      const href = retryLessonHref(record, 10_000)!;
+      expect(new URL(href, "https://example.test").searchParams.get("repetitions")).toBe(String(repetitions === 10 ? 10 : 5));
+      expect(href).not.toContain("PRIVATE");
+    }
+  });
+});

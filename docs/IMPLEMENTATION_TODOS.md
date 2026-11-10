@@ -482,3 +482,23 @@ T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기�
 경계: 실제 실행과 설명용 숫자 대입·단계 모형을 구분한다. 실행 소스·예상 인덱스·해설 버전·runner·측정·저장 계약과 의존성을 바꾸지 않는다. React 실습은 시간이나 렌더 횟수를 측정하지 않는다. 배포·새 성능 측정·블로그 발행은 포함하지 않는다.
 
 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(75건), `npm run content:build`, `npm run content:check`(197/49/4), `npm run test:content`(4건), `npm run build`(268개 정적 경로), `npm run test:e2e -- tests/e2e/react-state.spec.ts tests/e2e/quiz.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/learning-journey.spec.ts`(14건), 최종 UI 빌드의 `npm run test:e2e`(production Chromium 전체 46건), `git diff --check` 통과. 네 노트→실습 진입·선택 없는 실제 출력·오답/정답 피드백·재생/초기화·두 상태 반복/예상 snapshot·패널 코드/실제 소스 일치와 실행 이전값 대입을 확인했다. JSON 이전 버전과 비교해 질문 전체 및 나머지 45개 노트가 바뀌지 않았음을 확인했다. 실제 생성된 React 데스크톱/390px·Promise 390px·상태/Promise 노트 390px 스크린샷을 열어 읽기 순서·코드 영역·가로 넘침을 확인했다. 전체 E2E의 trace 검증은 기존 측정 회귀 확인이며 새 공개 성능 결과가 아니다.
+
+## T27. 홍보 전 학습·재실행 검토 수정 (2026-11-10)
+
+선행: T26 및 공개 전 읽기 전용 검토. 별도 Orca 작업 공간 `fix-publish-learning-review`에서 구현했다.
+
+- [x] 결과에 실행 당시 규모·seed·정렬·대상·반복 횟수와 기록 환경 표시. 다음 반복/환경/예상 설정을 바꿔도 이전 RunRecord·차트는 유지하고 변경 안내·실행 버튼 문구로 구분
+- [x] URL에 검증된 5/10회 반복만 보존. 반복 변경·뒤로/앞으로 이동은 다음 설정에 반영하고 실행기는 유지. 이력 재시작에서 10회→10회 복원
+- [x] 개인 기기·OS·throttling·DevTools·캐시를 URL에 넣지 않고 재확인·재입력 안내. UI 미지원 반복 기록은 기본 5회로 시작한다는 한계 명시. runner의 1~100회 허용 범위와 기록 계약은 유지
+- [x] 가상화의 일부만 보이는 마지막 행과 클램프, 모듈 범위 memo 자식·부모 useMemo·visible 전달, var의 모듈/정적 초기화 블록 범위, undefined/TDZ, async 반환의 thenable 상태 채택, 공유 클로저 설명 수정
+- [x] 제네릭 기본 예제를 유지하면서 실제 판별 union switch/default assertNever 추가. LRU 예제와 기본 확인 질문 정렬. 제공하지 않은 FIFO 이상 반례는 기본 문제에서 제거
+- [x] 검토한 9개 노트에 선택적 힌트·핵심 포인트·예시 답변 제공. 키보드/390px 가독성 확인. SQLite `metadata.selfChecks`로 원본과 동등한 가이드 내보내기
+- [x] 홈 추천에 출력 순서 퀴즈→선택적 긴 계산 비교 순서 명시. 현재 실험 1.2.0과 보존 baseline 1.1.0을 문서에서 구분
+- [ ] `algo-structures`의 큰 개념 묶음 분리 및 별도 예제 설계
+- [ ] 나머지 40개 노트의 자기 설명 가이드와 전체 질문 본문의 추가 검토
+
+검증: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run test -- --run`(16파일 81건), `npm run content:build`, `npm run content:check`(질문 197/개념 49/상황 4), `npm run test:content`(5건), `npm run build`(268개 정적 경로), `npm run test:e2e -- tests/e2e/publish-review.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/scenario.spec.ts tests/e2e/url-state.spec.ts tests/e2e/runs.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/worker.spec.ts --grep-invert 'Chrome trace'`(production Chromium 25건), `git diff --check` 통과. 마지막으로 수동 환경 편집 snapshot 보존 검증과 스크린샷을 추가한 `npm run test:e2e -- tests/e2e/publish-review.spec.ts`(2건)도 통과했다.
+
+예제 검증은 실제 JSON 코드를 읽어 부분 행 경계·범위, 같은/새 클로저 호출 결과, React SSR의 필터된 목록 결과, 완전한 union 컴파일 및 case 누락 시 타입 오류를 확인한다. 브라우저는 기록 10회/다음 5회 구분·runId 유지·뒤로/앞으로·환경 편집·이력 링크·새 10회 실행과 9개 노트 disclosure를 확인했다. 기존 학습 여정·스토리지 실패·JSON/CSV·Worker 일치/미지원/중단/가시성 오염 경로도 통과했다. `publish-review-record-snapshot-desktop.png`와 `publish-review-self-check-mobile.png`를 열어 읽기 순서와 가로 넘침을 확인했다.
+
+경계: 시간 계측·정렬 실행·통계·취소·저장 스키마·실험/해설 버전·기존 baseline은 변경하지 않는다. 이번 브라우저 실행값은 정확성 검증이며 공개 성능 결과가 아니다. 전체 E2E와 Chrome trace는 재실행하지 않았다. 전체 커리큘럼 완료·새 실험·배포·접근 범위 전환·블로그/LinkedIn 발행을 포함하지 않는다. 커밋·PR·원격 반영은 통합 담당자의 후속 작업이다.

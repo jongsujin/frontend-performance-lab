@@ -16,7 +16,7 @@ test("상황을 이해하고 새 데이터 조건을 준비한 뒤 정렬을 비
   await expect(run).toHaveText("10만 건 정렬 비교하기");
   await run.click();
   await expect(page.getByTestId("run-state")).toHaveText("측정 완료");
-  await expect(run).toHaveText("같은 조건으로 다시 비교");
+  await expect(run).toHaveText("같은 설정으로 다시 비교");
   await expect(page.getByText("결과를 읽는 순서", { exact: true })).toBeVisible();
   const record = JSON.parse(await page.getByTestId("run-record").textContent() || "null");
   expect(record.conditions.dataset.count).toBe(100000);
