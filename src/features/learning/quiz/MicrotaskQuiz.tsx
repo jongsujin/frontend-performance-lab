@@ -64,7 +64,7 @@ export function MicrotaskQuiz({ source, children }: { source: string; children: 
       </section>
       <section className="quiz-check" aria-labelledby="quiz-check-title"><p className="eyebrow">04 · 이해 확인</p><h2 id="quiz-check-title">B 대신 아주 긴 계산을 넣는다면?</h2><p>Promise 콜백 안에서 많은 데이터를 정렬하면, 그 계산은 어디에서 실행될까요?</p><div className="quiz-actions"><button aria-pressed={checkAnswer === false} onClick={() => setCheckAnswer(false)}>다른 스레드로 자동 이동한다</button><button aria-pressed={checkAnswer === true} onClick={() => setCheckAnswer(true)}>같은 메인 스레드에서 실행된다</button></div>
         {checkAnswer !== null && <p className="quiz-feedback" data-testid="quiz-check-feedback" role="status">{checkAnswer ? "맞아요. " : "자동으로 이동하지는 않아요. "}예약 시점과 실행 위치는 다릅니다. 이 페이지의 Promise 콜백은 같은 메인 스레드에서 실행되므로 긴 계산 중에는 입력 처리가 기다릴 수 있습니다. 계산을 다른 실행 환경으로 옮기는 방법은 다음 주제의 Web Worker에서 다룹니다.</p>}
-        <div className="quiz-reading"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide" target="_blank" rel="noreferrer">MDN에서 개념 더 읽기 ↗</a><Link href="/learn/web-workers">다음 소주제 · Web Worker →</Link></div>
+        <div className="quiz-reading"><a href="https://developer.mozilla.org/ko/docs/Web/API/HTML_DOM_API/Microtask_guide" target="_blank" rel="noreferrer">MDN에서 개념 더 읽기 ↗</a><Link href="/learn/web-workers">다음 소주제 · Web Worker →</Link></div>
       </section>
     </>}
 

@@ -24,7 +24,7 @@ export default function ReactStatePage() {
     <StatePractice sources={sources} />
     <details className="practice-more"><summary>더 알아보기 · React가 요청을 모아 처리하는 방법</summary><p>React는 이 버튼 함수가 끝난 뒤 모아 둔 업데이트를 처리합니다(배칭). 화면의 다음 모습을 계산하는 렌더와 변경을 화면에 반영하는 커밋은 별도 단계입니다. 위 결과는 반영된 수량이며 실행 시간이나 렌더 횟수를 측정하지 않습니다.</p><p>업데이터는 입력으로 다음 값만 계산하는 순수 함수여야 합니다. 개발 모드에서는 순수성을 확인하려고 다시 호출될 수 있으므로 그 안에서 통신하거나 다른 상태를 바꾸지 마세요.</p><p>이 실습은 실행 이력에 저장하지 않으며 새로고침하면 초기화됩니다.</p></details>
     <details className="experiment-source"><summary>실제로 실행하는 코드 보기</summary><p>각 버튼은 아래 파일의 replaceThree 또는 updateThree를 호출합니다. 이 빌드의 실행 소스를 그대로 읽어 표시합니다.</p><CodeWindow filename="updates.ts" source={source} testId="state-practice-source" /></details>
-    <aside className="practice-references"><h2>공식 문서로 더 알아보기</h2><a href="https://react.dev/learn/state-as-a-snapshot">React · State as a Snapshot ↗</a><a href="https://react.dev/learn/queueing-a-series-of-state-updates">React · Queueing a Series of State Updates ↗</a></aside>
+    <aside className="practice-references"><h2>공식 문서로 더 알아보기</h2><a href="https://ko.react.dev/learn/state-as-a-snapshot">React · 스냅샷으로서의 State ↗</a><a href="https://ko.react.dev/learn/queueing-a-series-of-state-updates">React · state 업데이트 큐 ↗</a></aside>
     <footer><Link href="/topics/react">← React 소주제</Link><span>개념 → 상황 → 실행 → 설명과 재도전</span></footer>
   </main>;
 }

@@ -29,7 +29,7 @@
       ],
       "references": [
         {
-          "title": "Stripe · 멱등 요청",
+          "title": "Stripe · 멱등 요청 (영문)",
           "url": "https://docs.stripe.com/api/idempotent_requests"
         }
       ]
@@ -63,7 +63,7 @@
       "references": [
         {
           "title": "web.dev · 긴 목록의 가상화",
-          "url": "https://web.dev/articles/virtualize-long-lists-react-window"
+          "url": "https://web.dev/articles/virtualize-long-lists-react-window?hl=ko"
         }
       ],
       "selfCheck": {

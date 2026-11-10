@@ -16,7 +16,7 @@
         "react-render-model"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/render-and-commit"
+        "https://ko.react.dev/learn/render-and-commit"
       ]
     },
     {
@@ -35,7 +35,7 @@
         "react-render-model"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/render-and-commit"
+        "https://ko.react.dev/learn/render-and-commit"
       ]
     },
     {
@@ -54,7 +54,7 @@
         "react-render-model"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/render-and-commit"
+        "https://ko.react.dev/learn/render-and-commit"
       ]
     },
     {
@@ -73,8 +73,8 @@
         "react-render-model"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/render-and-commit",
-        "https://react.dev/learn/preserving-and-resetting-state"
+        "https://ko.react.dev/learn/render-and-commit",
+        "https://ko.react.dev/learn/preserving-and-resetting-state"
       ]
     },
     {
@@ -93,7 +93,7 @@
         "react-render-model"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/writing-markup-with-jsx"
+        "https://ko.react.dev/learn/writing-markup-with-jsx"
       ]
     },
     {
@@ -112,8 +112,8 @@
         "react-render-model"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/writing-markup-with-jsx",
-        "https://react.dev/learn/preserving-and-resetting-state"
+        "https://ko.react.dev/learn/writing-markup-with-jsx",
+        "https://ko.react.dev/learn/preserving-and-resetting-state"
       ]
     },
     {
@@ -132,9 +132,9 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/writing-markup-with-jsx",
-        "https://react.dev/reference/rules/rules-of-hooks",
-        "https://react.dev/learn/preserving-and-resetting-state"
+        "https://ko.react.dev/learn/writing-markup-with-jsx",
+        "https://ko.react.dev/reference/rules/rules-of-hooks",
+        "https://ko.react.dev/learn/preserving-and-resetting-state"
       ]
     },
     {
@@ -153,7 +153,7 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Component"
+        "https://ko.react.dev/reference/react/Component"
       ]
     },
     {
@@ -172,8 +172,8 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Component",
-        "https://react.dev/reference/rules/rules-of-hooks"
+        "https://ko.react.dev/reference/react/Component",
+        "https://ko.react.dev/reference/rules/rules-of-hooks"
       ]
     },
     {
@@ -192,8 +192,8 @@
         "react-effects"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Component",
-        "https://react.dev/learn/synchronizing-with-effects"
+        "https://ko.react.dev/reference/react/Component",
+        "https://ko.react.dev/learn/synchronizing-with-effects"
       ]
     },
     {
@@ -212,7 +212,7 @@
         "react-effects"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Component"
+        "https://ko.react.dev/reference/react/Component"
       ]
     },
     {
@@ -231,8 +231,8 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/rules/rules-of-hooks",
-        "https://react.dev/reference/react/Component"
+        "https://ko.react.dev/reference/rules/rules-of-hooks",
+        "https://ko.react.dev/reference/react/Component"
       ]
     },
     {
@@ -251,7 +251,7 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/rules/rules-of-hooks"
+        "https://ko.react.dev/reference/rules/rules-of-hooks"
       ]
     },
     {
@@ -270,7 +270,7 @@
         "react-effects"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/synchronizing-with-effects"
+        "https://ko.react.dev/learn/synchronizing-with-effects"
       ]
     },
     {
@@ -289,8 +289,8 @@
         "react-effects"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/useLayoutEffect",
-        "https://react.dev/learn/synchronizing-with-effects"
+        "https://ko.react.dev/reference/react/useLayoutEffect",
+        "https://ko.react.dev/learn/synchronizing-with-effects"
       ]
     },
     {
@@ -309,7 +309,7 @@
         "react-performance"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/PureComponent"
+        "https://ko.react.dev/reference/react/PureComponent"
       ]
     },
     {
@@ -328,8 +328,8 @@
         "react-performance"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Component",
-        "https://react.dev/reference/react/PureComponent"
+        "https://ko.react.dev/reference/react/Component",
+        "https://ko.react.dev/reference/react/PureComponent"
       ]
     },
     {
@@ -348,8 +348,8 @@
         "react-state-snapshot"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/state-as-a-snapshot",
-        "https://react.dev/learn/referencing-values-with-refs"
+        "https://ko.react.dev/learn/state-as-a-snapshot",
+        "https://ko.react.dev/learn/referencing-values-with-refs"
       ]
     },
     {
@@ -368,10 +368,10 @@
         "react-data-flow"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/state-as-a-snapshot",
-        "https://react.dev/reference/react/createContext",
+        "https://ko.react.dev/learn/state-as-a-snapshot",
+        "https://ko.react.dev/reference/react/createContext",
         "https://tanstack.com/query/latest/docs/framework/react/overview",
-        "https://react.dev/reference/react/useReducer"
+        "https://ko.react.dev/reference/react/useReducer"
       ]
     },
     {
@@ -390,8 +390,8 @@
         "react-data-flow"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/passing-props-to-a-component",
-        "https://react.dev/reference/react/createContext"
+        "https://ko.react.dev/learn/passing-props-to-a-component",
+        "https://ko.react.dev/reference/react/createContext"
       ]
     },
     {
@@ -410,8 +410,8 @@
         "react-data-flow"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/passing-props-to-a-component",
-        "https://react.dev/learn/responding-to-events"
+        "https://ko.react.dev/learn/passing-props-to-a-component",
+        "https://ko.react.dev/learn/responding-to-events"
       ]
     },
     {
@@ -430,8 +430,8 @@
         "react-data-flow"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/passing-props-to-a-component",
-        "https://react.dev/learn/state-as-a-snapshot"
+        "https://ko.react.dev/learn/passing-props-to-a-component",
+        "https://ko.react.dev/learn/state-as-a-snapshot"
       ]
     },
     {
@@ -450,8 +450,8 @@
         "react-state-snapshot"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/updating-objects-in-state",
-        "https://react.dev/learn/queueing-a-series-of-state-updates"
+        "https://ko.react.dev/learn/updating-objects-in-state",
+        "https://ko.react.dev/learn/queueing-a-series-of-state-updates"
       ]
     },
     {
@@ -470,10 +470,10 @@
         "react-state-snapshot"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/state-as-a-snapshot",
-        "https://react.dev/learn/updating-objects-in-state",
-        "https://react.dev/learn/render-and-commit",
-        "https://react.dev/reference/react/useState"
+        "https://ko.react.dev/learn/state-as-a-snapshot",
+        "https://ko.react.dev/learn/updating-objects-in-state",
+        "https://ko.react.dev/learn/render-and-commit",
+        "https://ko.react.dev/reference/react/useState"
       ]
     },
     {
@@ -492,7 +492,7 @@
         "react-state-snapshot"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/updating-objects-in-state"
+        "https://ko.react.dev/learn/updating-objects-in-state"
       ]
     },
     {
@@ -511,8 +511,8 @@
         "react-state-snapshot"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/queueing-a-series-of-state-updates",
-        "https://react.dev/learn/state-as-a-snapshot"
+        "https://ko.react.dev/learn/queueing-a-series-of-state-updates",
+        "https://ko.react.dev/learn/state-as-a-snapshot"
       ]
     },
     {
@@ -531,7 +531,7 @@
         "react-identity"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/responding-to-events"
+        "https://ko.react.dev/learn/responding-to-events"
       ]
     },
     {
@@ -550,7 +550,7 @@
         "react-identity"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/preserving-and-resetting-state"
+        "https://ko.react.dev/learn/preserving-and-resetting-state"
       ]
     },
     {
@@ -569,7 +569,7 @@
         "react-identity"
       ],
       "sourceRefs": [
-        "https://react.dev/learn/referencing-values-with-refs"
+        "https://ko.react.dev/learn/referencing-values-with-refs"
       ]
     },
     {
@@ -588,7 +588,7 @@
         "react-identity"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react-dom/components/input"
+        "https://ko.react.dev/reference/react-dom/components/input"
       ]
     },
     {
@@ -607,9 +607,9 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/rules/rules-of-hooks",
-        "https://react.dev/learn/preserving-and-resetting-state",
-        "https://legacy.reactjs.org/docs/higher-order-components.html"
+        "https://ko.react.dev/reference/rules/rules-of-hooks",
+        "https://ko.react.dev/learn/preserving-and-resetting-state",
+        "https://ko.legacy.reactjs.org/docs/higher-order-components.html"
       ]
     },
     {
@@ -628,7 +628,7 @@
         "react-data-flow"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/createContext"
+        "https://ko.react.dev/reference/react/createContext"
       ]
     },
     {
@@ -647,7 +647,7 @@
         "react-identity"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Fragment"
+        "https://ko.react.dev/reference/react/Fragment"
       ]
     },
     {
@@ -666,7 +666,7 @@
         "react-identity"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react-dom/createPortal"
+        "https://ko.react.dev/reference/react-dom/createPortal"
       ]
     },
     {
@@ -685,7 +685,7 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Component"
+        "https://ko.react.dev/reference/react/Component"
       ]
     },
     {
@@ -704,8 +704,8 @@
         "react-performance"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/useMemo",
-        "https://react.dev/reference/react/memo"
+        "https://ko.react.dev/reference/react/useMemo",
+        "https://ko.react.dev/reference/react/memo"
       ]
     },
     {
@@ -724,9 +724,9 @@
         "react-performance"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/memo",
-        "https://react.dev/reference/react/useMemo",
-        "https://react.dev/reference/react/useCallback"
+        "https://ko.react.dev/reference/react/memo",
+        "https://ko.react.dev/reference/react/useMemo",
+        "https://ko.react.dev/reference/react/useCallback"
       ]
     },
     {
@@ -762,8 +762,8 @@
         "react-performance"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/memo",
-        "https://web.dev/articles/vitals"
+        "https://ko.react.dev/reference/react/memo",
+        "https://web.dev/articles/vitals?hl=ko"
       ]
     },
     {
@@ -782,7 +782,7 @@
         "react-render-model"
       ],
       "sourceRefs": [
-        "https://react.dev/blog/2022/03/29/react-v18"
+        "https://ko.react.dev/blog/2022/03/29/react-v18"
       ]
     },
     {
@@ -840,7 +840,7 @@
       ],
       "sourceRefs": [
         "https://react-hook-form.com/get-started",
-        "https://react.dev/reference/react-dom/components/input"
+        "https://ko.react.dev/reference/react-dom/components/input"
       ]
     },
     {
@@ -879,7 +879,7 @@
         "react-state-libraries"
       ],
       "sourceRefs": [
-        "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+        "https://ko.redux.js.org/understanding/thinking-in-redux/three-principles/"
       ]
     },
     {
@@ -898,7 +898,7 @@
         "react-state-libraries"
       ],
       "sourceRefs": [
-        "https://redux.js.org/understanding/thinking-in-redux/three-principles",
+        "https://ko.redux.js.org/understanding/thinking-in-redux/three-principles/",
         "https://github.com/facebookarchive/flux"
       ]
     },
@@ -918,8 +918,8 @@
         "react-state-libraries"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/createContext",
-        "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+        "https://ko.react.dev/reference/react/createContext",
+        "https://ko.redux.js.org/understanding/thinking-in-redux/three-principles/"
       ]
     },
     {
@@ -938,7 +938,7 @@
         "react-state-libraries"
       ],
       "sourceRefs": [
-        "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+        "https://ko.redux.js.org/understanding/thinking-in-redux/three-principles/"
       ]
     },
     {
@@ -976,7 +976,7 @@
         "react-state-libraries"
       ],
       "sourceRefs": [
-        "https://recoiljs.org/docs/api-reference/core/Loadable/",
+        "https://recoiljs.org/ko/docs/api-reference/core/Loadable/",
         "https://github.com/facebookexperimental/Recoil"
       ]
     },
@@ -996,7 +996,7 @@
         "react-state-libraries"
       ],
       "sourceRefs": [
-        "https://recoiljs.org/docs/api-reference/core/Loadable/"
+        "https://recoiljs.org/ko/docs/api-reference/core/Loadable/"
       ]
     },
     {
@@ -1015,7 +1015,7 @@
         "react-state-libraries"
       ],
       "sourceRefs": [
-        "https://redux.js.org/understanding/thinking-in-redux/three-principles",
+        "https://ko.redux.js.org/understanding/thinking-in-redux/three-principles/",
         "https://github.com/facebookexperimental/Recoil"
       ]
     },
@@ -1035,8 +1035,8 @@
         "react-component-hooks"
       ],
       "sourceRefs": [
-        "https://react.dev/reference/react/Component",
-        "https://react.dev/reference/rules/rules-of-hooks"
+        "https://ko.react.dev/reference/react/Component",
+        "https://ko.react.dev/reference/rules/rules-of-hooks"
       ]
     },
     {
@@ -1055,7 +1055,7 @@
         "fe-browser-pipeline"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+        "https://developer.mozilla.org/ko/docs/Web/Performance/Guides/How_browsers_work"
       ]
     },
     {
@@ -1074,7 +1074,7 @@
         "fe-browser-pipeline"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+        "https://developer.mozilla.org/ko/docs/Web/Performance/Guides/How_browsers_work"
       ]
     },
     {
@@ -1154,7 +1154,7 @@
       ],
       "sourceRefs": [
         "https://nextjs.org/docs",
-        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko"
       ]
     },
     {
@@ -1173,7 +1173,7 @@
         "fe-api-boundaries"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/CORS"
       ]
     },
     {
@@ -1211,9 +1211,9 @@
         "fe-storage-security"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
-        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
-        "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage"
+        "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/ko/docs/Web/API/Web_Storage_API",
+        "https://developer.mozilla.org/ko/docs/Web/API/Window/sessionStorage"
       ]
     },
     {
@@ -1232,7 +1232,7 @@
         "fe-storage-security"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Cookies",
         "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
       ]
     },
@@ -1252,7 +1252,7 @@
         "fe-storage-security"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Cookies",
         "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
         "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
         "https://www.rfc-editor.org/info/rfc7519/"
@@ -1294,8 +1294,8 @@
         "fe-performance-observability"
       ],
       "sourceRefs": [
-        "https://web.dev/articles/vitals",
-        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring"
+        "https://web.dev/articles/vitals?hl=ko",
+        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring?hl=ko"
       ]
     },
     {
@@ -1314,7 +1314,7 @@
         "fe-engineering-process"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+        "https://developer.mozilla.org/ko/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
       ]
     },
     {
@@ -1333,7 +1333,7 @@
         "fe-api-boundaries"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+        "https://developer.mozilla.org/ko/docs/Glossary/REST"
       ]
     },
     {
@@ -1352,7 +1352,7 @@
         "fe-engineering-process"
       ],
       "sourceRefs": [
-        "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows",
+        "https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C",
         "https://nvie.com/posts/a-successful-git-branching-model/"
       ]
     },
@@ -1372,7 +1372,7 @@
         "fe-rendering-delivery"
       ],
       "sourceRefs": [
-        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko"
       ]
     },
     {
@@ -1391,8 +1391,8 @@
         "fe-browser-pipeline"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
-        "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+        "https://developer.mozilla.org/ko/docs/Web/Performance/Guides/How_browsers_work",
+        "https://developer.mozilla.org/ko/docs/Web/API/Document_Object_Model"
       ]
     },
     {
@@ -1411,7 +1411,7 @@
         "fe-browser-pipeline"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+        "https://developer.mozilla.org/ko/docs/Web/Performance/Guides/How_browsers_work"
       ]
     },
     {
@@ -1489,7 +1489,7 @@
         "fe-storage-security"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Cookies",
         "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
         "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication"
       ]
@@ -1548,8 +1548,8 @@
         "fe-performance-observability"
       ],
       "sourceRefs": [
-        "https://web.dev/articles/vitals",
-        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring"
+        "https://web.dev/articles/vitals?hl=ko",
+        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring?hl=ko"
       ]
     },
     {
@@ -1568,8 +1568,8 @@
         "fe-performance-observability"
       ],
       "sourceRefs": [
-        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring",
-        "https://web.dev/articles/vitals"
+        "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring?hl=ko",
+        "https://web.dev/articles/vitals?hl=ko"
       ]
     },
     {
@@ -1588,7 +1588,7 @@
         "fe-browser-pipeline"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+        "https://developer.mozilla.org/ko/docs/Web/Performance/Guides/How_browsers_work"
       ]
     }
   ],
@@ -1621,12 +1621,12 @@
       ],
       "references": [
         {
-          "title": "React: Render and Commit",
-          "url": "https://react.dev/learn/render-and-commit"
+          "title": "React · 렌더링 그리고 커밋",
+          "url": "https://ko.react.dev/learn/render-and-commit"
         },
         {
-          "title": "React: Writing Markup with JSX",
-          "url": "https://react.dev/learn/writing-markup-with-jsx"
+          "title": "React · JSX로 마크업 작성하기",
+          "url": "https://ko.react.dev/learn/writing-markup-with-jsx"
         }
       ],
       "selfCheck": {
@@ -1666,12 +1666,12 @@
       ],
       "references": [
         {
-          "title": "React: Rules of Hooks",
-          "url": "https://react.dev/reference/rules/rules-of-hooks"
+          "title": "React · Hook의 규칙",
+          "url": "https://ko.react.dev/reference/rules/rules-of-hooks"
         },
         {
-          "title": "React: Component",
-          "url": "https://react.dev/reference/react/Component"
+          "title": "React · Component",
+          "url": "https://ko.react.dev/reference/react/Component"
         }
       ]
     },
@@ -1703,16 +1703,16 @@
       ],
       "references": [
         {
-          "title": "React: State as a Snapshot",
-          "url": "https://react.dev/learn/state-as-a-snapshot"
+          "title": "React · 스냅샷으로서의 State",
+          "url": "https://ko.react.dev/learn/state-as-a-snapshot"
         },
         {
-          "title": "React: Queueing a Series of State Updates",
-          "url": "https://react.dev/learn/queueing-a-series-of-state-updates"
+          "title": "React · state 업데이트 큐",
+          "url": "https://ko.react.dev/learn/queueing-a-series-of-state-updates"
         },
         {
-          "title": "React: Updating Objects in State",
-          "url": "https://react.dev/learn/updating-objects-in-state"
+          "title": "React · 객체 State 업데이트하기",
+          "url": "https://ko.react.dev/learn/updating-objects-in-state"
         }
       ],
       "selfCheck": {
@@ -1752,12 +1752,12 @@
       ],
       "references": [
         {
-          "title": "React: Passing Props to a Component",
-          "url": "https://react.dev/learn/passing-props-to-a-component"
+          "title": "React · 컴포넌트에 props 전달하기",
+          "url": "https://ko.react.dev/learn/passing-props-to-a-component"
         },
         {
-          "title": "React: createContext",
-          "url": "https://react.dev/reference/react/createContext"
+          "title": "React · createContext",
+          "url": "https://ko.react.dev/reference/react/createContext"
         }
       ]
     },
@@ -1788,12 +1788,12 @@
       ],
       "references": [
         {
-          "title": "React: Synchronizing with Effects",
-          "url": "https://react.dev/learn/synchronizing-with-effects"
+          "title": "React · Effect로 동기화하기",
+          "url": "https://ko.react.dev/learn/synchronizing-with-effects"
         },
         {
-          "title": "React: useLayoutEffect",
-          "url": "https://react.dev/reference/react/useLayoutEffect"
+          "title": "React · useLayoutEffect",
+          "url": "https://ko.react.dev/reference/react/useLayoutEffect"
         }
       ]
     },
@@ -1824,24 +1824,24 @@
       ],
       "references": [
         {
-          "title": "React: Preserving and Resetting State",
-          "url": "https://react.dev/learn/preserving-and-resetting-state"
+          "title": "React · State를 보존하고 초기화하기",
+          "url": "https://ko.react.dev/learn/preserving-and-resetting-state"
         },
         {
-          "title": "React: Referencing Values with Refs",
-          "url": "https://react.dev/learn/referencing-values-with-refs"
+          "title": "React · Ref로 값 참조하기",
+          "url": "https://ko.react.dev/learn/referencing-values-with-refs"
         },
         {
-          "title": "React: input",
-          "url": "https://react.dev/reference/react-dom/components/input"
+          "title": "React · <input>",
+          "url": "https://ko.react.dev/reference/react-dom/components/input"
         },
         {
-          "title": "React: createPortal",
-          "url": "https://react.dev/reference/react-dom/createPortal"
+          "title": "React · createPortal",
+          "url": "https://ko.react.dev/reference/react-dom/createPortal"
         },
         {
-          "title": "React: Fragment",
-          "url": "https://react.dev/reference/react/Fragment"
+          "title": "React · <Fragment> (<>...</>) (일부 영문)",
+          "url": "https://ko.react.dev/reference/react/Fragment"
         }
       ]
     },
@@ -1872,20 +1872,20 @@
       ],
       "references": [
         {
-          "title": "React: memo",
-          "url": "https://react.dev/reference/react/memo"
+          "title": "React · memo",
+          "url": "https://ko.react.dev/reference/react/memo"
         },
         {
-          "title": "React: useMemo",
-          "url": "https://react.dev/reference/react/useMemo"
+          "title": "React · useMemo",
+          "url": "https://ko.react.dev/reference/react/useMemo"
         },
         {
-          "title": "React: useCallback",
-          "url": "https://react.dev/reference/react/useCallback"
+          "title": "React · useCallback",
+          "url": "https://ko.react.dev/reference/react/useCallback"
         },
         {
-          "title": "React: PureComponent",
-          "url": "https://react.dev/reference/react/PureComponent"
+          "title": "React · PureComponent",
+          "url": "https://ko.react.dev/reference/react/PureComponent"
         }
       ],
       "selfCheck": {
@@ -1925,19 +1925,19 @@
       ],
       "references": [
         {
-          "title": "Redux: Three Principles",
-          "url": "https://redux.js.org/understanding/thinking-in-redux/three-principles"
+          "title": "Redux · 3가지 원칙",
+          "url": "https://ko.redux.js.org/understanding/thinking-in-redux/three-principles/"
         },
         {
-          "title": "TanStack Query: Overview",
+          "title": "TanStack Query: Overview (영문)",
           "url": "https://tanstack.com/query/latest/docs/framework/react/overview"
         },
         {
           "title": "Recoil: Loadable",
-          "url": "https://recoiljs.org/docs/api-reference/core/Loadable/"
+          "url": "https://recoiljs.org/ko/docs/api-reference/core/Loadable/"
         },
         {
-          "title": "Recoil 공식 저장소 및 유지 상태",
+          "title": "Recoil 공식 저장소 및 유지 상태 (영문)",
           "url": "https://github.com/facebookexperimental/Recoil"
         }
       ]
@@ -1970,7 +1970,7 @@
       "references": [
         {
           "title": "MDN: How browsers work",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+          "url": "https://developer.mozilla.org/ko/docs/Web/Performance/Guides/How_browsers_work"
         }
       ]
     },
@@ -2001,16 +2001,16 @@
       ],
       "references": [
         {
-          "title": "React Router: Routing",
+          "title": "React Router: Routing (영문)",
           "url": "https://reactrouter.com/start/declarative/routing"
         },
         {
-          "title": "Next.js Documentation",
+          "title": "Next.js Documentation (영문)",
           "url": "https://nextjs.org/docs"
         },
         {
           "title": "Google Search: SEO Starter Guide",
-          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko"
         }
       ]
     },
@@ -2041,23 +2041,23 @@
       ],
       "references": [
         {
-          "title": "webpack: Concepts",
+          "title": "webpack: Concepts (영문)",
           "url": "https://webpack.js.org/concepts/"
         },
         {
-          "title": "Babel: What is Babel?",
+          "title": "Babel: What is Babel? (영문)",
           "url": "https://babeljs.io/docs/"
         },
         {
-          "title": "ESLint: Core Concepts",
+          "title": "ESLint: Core Concepts (영문)",
           "url": "https://eslint.org/docs/latest/use/core-concepts/"
         },
         {
-          "title": "Prettier vs. Linters",
+          "title": "Prettier vs. Linters (영문)",
           "url": "https://prettier.io/docs/comparison"
         },
         {
-          "title": "npm: package.json",
+          "title": "npm: package.json (영문)",
           "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
         }
       ]
@@ -2090,30 +2090,30 @@
       "references": [
         {
           "title": "MDN: Using HTTP cookies",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+          "url": "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Cookies"
         },
         {
           "title": "MDN: Web Storage API",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+          "url": "https://developer.mozilla.org/ko/docs/Web/API/Web_Storage_API"
         },
         {
-          "title": "MDN: Cross-site scripting",
+          "title": "MDN: Cross-site scripting (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
         },
         {
-          "title": "MDN: Cross-site request forgery",
+          "title": "MDN: Cross-site request forgery (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
         },
         {
           "title": "MDN: Cross-Origin Resource Sharing",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+          "url": "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/CORS"
         },
         {
-          "title": "MDN: Authentication",
+          "title": "MDN: Authentication (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication"
         },
         {
-          "title": "RFC 7519: JSON Web Token",
+          "title": "RFC 7519: JSON Web Token (영문)",
           "url": "https://www.rfc-editor.org/info/rfc7519/"
         }
       ]
@@ -2146,11 +2146,11 @@
       "references": [
         {
           "title": "MDN: Cross-Origin Resource Sharing",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+          "url": "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/CORS"
         },
         {
           "title": "MDN: REST",
-          "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+          "url": "https://developer.mozilla.org/ko/docs/Glossary/REST"
         }
       ]
     },
@@ -2182,11 +2182,11 @@
       "references": [
         {
           "title": "web.dev: Web Vitals",
-          "url": "https://web.dev/articles/vitals"
+          "url": "https://web.dev/articles/vitals?hl=ko"
         },
         {
           "title": "Chrome: Lighthouse performance scoring",
-          "url": "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring"
+          "url": "https://developer.chrome.com/docs/lighthouse/performance/performance-scoring?hl=ko"
         }
       ]
     },
@@ -2218,26 +2218,26 @@
       "references": [
         {
           "title": "MDN: Object-oriented programming",
-          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+          "url": "https://developer.mozilla.org/ko/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
         },
         {
           "title": "Pro Git: Branching Workflows",
-          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows"
+          "url": "https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C"
         },
         {
           "title": "애자일 소프트웨어 개발 선언",
           "url": "https://agilemanifesto.org/iso/ko/manifesto.html"
         },
         {
-          "title": "Git Flow 원저자: A successful Git branching model",
+          "title": "Git Flow 원저자: A successful Git branching model (영문)",
           "url": "https://nvie.com/posts/a-successful-git-branching-model/"
         },
         {
-          "title": "MDN: Implementing feature detection",
+          "title": "MDN: Implementing feature detection (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Feature_detection"
         },
         {
-          "title": "Playwright: Browsers",
+          "title": "Playwright: Browsers (영문)",
           "url": "https://playwright.dev/docs/browsers"
         }
       ]
