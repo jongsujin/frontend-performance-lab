@@ -467,3 +467,18 @@ T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기�
 검증: 최신 T25 라이브러리/퀴즈와 통합한 뒤 `npm run typecheck`, `npm run lint`, `npm run test -- --run`(75건), `npm run content:check`(질문 197/개념 49/상황 4), `npm run build`(268개 정적 경로), `npm run test:e2e -- tests/e2e/react-state.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/quiz.spec.ts`(production Chromium 13건), `git diff --check` 통과. 신규 E2E는 홈부터 진입, 예상 없이 실행, 두 상태 독립성, 실제 1/3→2/6→초기화 후 1/3, 예상 snapshot 보존, 해설·적용 답 초기화, 전체 실행 소스 일치, 직접 경로·새로고침과 모바일 키보드를 확인한다. 추가로 `/notes/react-state-snapshot`의 읽기 전용 예제에서 별도 동작 실습으로 이동하여 실제 1/3 업데이트를 검증했다. `test-results/react-state-desktop.png` 및 `react-state-mobile.png` 전체 화면을 시각 확인했고 가로 넘침이 없었다.
 
 경계: 작은 동작 실습이며 시간 측정·성능 주장·RunRecord·저장·내보내기는 없다. 기존 네 측정 소주제·runner·측정 및 저장 계약·의존성·기준 결과는 변경하지 않는다. 배포·새 성능 측정·블로그 발행을 수행하지 않았다. 최신 라이브러리·퀴즈와 함께 통합 검증하며, rebase 완료·원격 반영은 coordinator가 진행한다.
+
+## T26. 쉬운 설명과 실행을 연결하는 참조 경로 (2026-11-10)
+
+선행: T24·T25. React 상태 실습과 Promise 퀴즈를 참조 경로로 다듬고 네 개념 노트의 본문을 개선했다.
+
+- [x] 기본 사전 지식 → 쉬운 개념 → 구체적 상황 → 선택적 예상 → 실제 실행 → 값과 코드 대입 → 설명·용어 → 재시도 흐름
+- [x] React 실제 세 호출을 같은 빌드 소스에서 추출해 패널에 표시. 실제 1/3·반복 2/6과 실행 전 값 대입 해설, 독립 상태·예상 snapshot·초기화 유지
+- [x] Promise 예상 없이 실제 A/C/B 실행, 선택한 예상의 피드백, 6단계 재생·소스 강조·선택적 심화 유지
+- [x] 네 노트(`js-promises`, `js-event-loop`, `react-state-snapshot`, `react-render-model`)의 쉬운 본문·예제·문단 제목과 기본/심화 분리. React 렌더 노트도 상태 실습으로 연결
+- [x] 전체 노트 읽기 폭·본문 크기·간격과 기본 예제 뒤의 실습 연결 개선. 질문 197개·개념 49개·상황 4개와 SQLite 재생성·참조 보존
+- [ ] 나머지 45개 노트와 질문 본문의 쉬운 설명 전환은 별도 검토
+
+경계: 실제 실행과 설명용 숫자 대입·단계 모형을 구분한다. 실행 소스·예상 인덱스·해설 버전·runner·측정·저장 계약과 의존성을 바꾸지 않는다. React 실습은 시간이나 렌더 횟수를 측정하지 않는다. 배포·새 성능 측정·블로그 발행은 포함하지 않는다.
+
+검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(75건), `npm run content:build`, `npm run content:check`(197/49/4), `npm run test:content`(4건), `npm run build`(268개 정적 경로), `npm run test:e2e -- tests/e2e/react-state.spec.ts tests/e2e/quiz.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/learning-journey.spec.ts`(14건), 최종 UI 빌드의 `npm run test:e2e`(production Chromium 전체 46건), `git diff --check` 통과. 네 노트→실습 진입·선택 없는 실제 출력·오답/정답 피드백·재생/초기화·두 상태 반복/예상 snapshot·패널 코드/실제 소스 일치와 실행 이전값 대입을 확인했다. JSON 이전 버전과 비교해 질문 전체 및 나머지 45개 노트가 바뀌지 않았음을 확인했다. 실제 생성된 React 데스크톱/390px·Promise 390px·상태/Promise 노트 390px 스크린샷을 열어 읽기 순서·코드 영역·가로 넘침을 확인했다. 전체 E2E의 trace 검증은 기존 측정 회귀 확인이며 새 공개 성능 결과가 아니다.
