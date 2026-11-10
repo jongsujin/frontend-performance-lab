@@ -45,6 +45,7 @@ type Concept = {
   example: { language: string; code: string; explanation: string };
   pitfalls: string[]; // 2개 이상
   checkQuestion: string; // 스스로 설명해 볼 질문
+  selfCheck?: { hint: string; keyPoints: string[]; exampleAnswer: string }; // 작성한 노트에만 제공
   relatedConceptIds: string[]; // 존재하는 ID. 다른 묶음과의 연결은 통합 시 보완
   references: { title: string; url: string }[]; // 직접 확인한 공식 문서 1개 이상
 };
@@ -73,3 +74,14 @@ categoryId는 `javascript`, `html-css`, `react`, `typescript`, `network`, `front
 기본 함수·useState 등 필요한 사전 지식은 짧게 먼저 안내한다. 상황에서 일어나는 현상 → 코드와 실제 값 → 쉬운 말로 이유 → 정확한 용어 순서로 연결한다. 한 문단에 여러 새 용어를 소개하지 않는다. 객체 불변성·배칭·동시 작업 실패와 같은 확장 설명은 기본 예제와 실습 연결 이후에 제공한다. 실행·저장 인프라의 경계는 필요한 위치나 ‘더 알아보기’에서 설명하며 첫 안내를 채우지 않는다.
 
 이번 본문 검토 범위는 `js-promises`, `js-event-loop`, `react-state-snapshot`, `react-render-model` 네 노트다. 나머지 45개 노트와 질문 197개의 본문은 이 작업에서 다시 쓰지 않았다. 전체 노트의 읽기 폭·글자 크기·문단 간격과 실습 연결 위치는 공통 개선한다. `reading-guides.ts`는 문단 제목·사전 지식·기본/심화 경계만 담으며 본문 원본은 JSON이다. SQLite는 같은 JSON에서 다시 생성한다.
+
+
+## T27: 선택적 자기 설명 가이드와 검토 범위
+
+`selfCheck`는 질문과 연결한 힌트·핵심 포인트 2개 이상·예시 답변을 직접 집필한 경우에만 넣는다. 화면은 키보드로 펼칠 수 있는 두 details로 힌트와 예시를 분리한다. 이 답변은 자동 채점이나 실제 실험 결과가 아니다. 미작성 노트에는 빈 정답 영역을 표시하지 않는다.
+
+이번 범위는 `js-scope`, `ts-generics`, `os-paging`, `fe-windowing`, `react-performance`와 T26 참조 노트 `js-promises`, `js-event-loop`, `react-state-snapshot`, `react-render-model`의 9개 가이드다. 전체 49개 노트의 답변 집필이나 전체 197문항의 사실 검토를 완료했다고 주장하지 않는다. `algo-structures`의 큰 개념 묶음 분리와 나머지 설명/연습 정리는 후속 작업이다.
+
+SQLite 테이블 스키마는 유지한다. 선택적 가이드는 `metadata`의 `selfChecks` 키에 `{ conceptId: { hint, keyPoints, exampleAnswer } }` JSON으로 내보내며 원본 전체가 content hash에 반영된다. 예: `SELECT value FROM metadata WHERE key = 'selfChecks';`. 생성기 검증은 빈 힌트·답변·핵심 포인트를 거부하고 DB 테스트는 JSON 원본과 내보낸 가이드 전체의 동등성을 확인한다.
+
+수정한 예제는 고정 높이 목록의 일부만 보이는 마지막 행, 모듈 범위 memo 자식과 부모 내부 useMemo, 실제 판별 union의 exhaustive switch, 공유/새 클로저 환경을 검증한다. LRU 기본 문제는 A B A C의 예제와 맞추며 FIFO 이상 현상의 미제공 반례를 기본 확인 문제로 요구하지 않는다.

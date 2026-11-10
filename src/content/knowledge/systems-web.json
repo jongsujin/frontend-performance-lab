@@ -1780,7 +1780,7 @@
         "페이지 폴트가 항상 버그이거나 항상 디스크 I/O라고 보지 않는다.",
         "교과서 LRU와 실제 커널 구현을 동일시하지 않는다."
       ],
-      "checkQuestion": "메모리를 늘리면 FIFO 부재 수가 항상 줄어드는가? 그 가정의 반례는 무엇인가?",
+      "checkQuestion": "프레임 2개에서 A B A C를 참조할 때 LRU는 왜 A가 아니라 B를 내보내나요? 페이지 폴트가 항상 디스크 읽기일까요?",
       "relatedConceptIds": [
         "os-memory"
       ],
@@ -1793,7 +1793,16 @@
           "title": "OSTEP: 페이지 교체 정책",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
         }
-      ]
+      ],
+      "selfCheck": {
+        "hint": "C가 오기 직전 A와 B 중 마지막으로 참조된 것을 찾아보세요.",
+        "keyPoints": [
+          "마지막 A 참조로 A가 더 최근 사용된다",
+          "LRU는 B를 교체한다",
+          "페이지 폴트와 디스크 I/O는 같은 뜻이 아니다"
+        ],
+        "exampleAnswer": "A B A 뒤에는 A가 가장 최근 사용됐으므로 C를 넣을 때 B를 내보냅니다. 페이지 폴트는 아직 매핑되지 않은 페이지나 복사 지연 처리 등에서도 발생하므로 언제나 디스크 읽기를 뜻하지 않습니다."
+      }
     },
     {
       "id": "algo-analysis",

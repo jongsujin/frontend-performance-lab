@@ -9,6 +9,7 @@ export interface KnowledgeQuestion {
 export interface ConceptNote {
   id: string; categoryId: string; title: string; summary: string; why: string;
   explanation: string[]; example: { language: string; code: string; explanation: string };
+  selfCheck?: { hint: string; keyPoints: string[]; exampleAnswer: string };
   pitfalls: string[]; checkQuestion: string; relatedConceptIds: string[]; references: Reference[];
 }
 export interface ScenarioOption {

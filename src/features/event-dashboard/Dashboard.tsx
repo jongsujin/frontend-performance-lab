@@ -37,7 +37,7 @@ function PreparedDataset({ conditions, onBusy, view, lesson, prediction, pending
   if (dataset.status === "failed") return <div className="empty-state"><p role="alert">{dataset.error}</p><button type="button" onClick={dataset.retry}>데이터 준비 재시도</button></div>;
   return <section aria-label="데이터 탐색 결과">
     <p className="dataset-status" role="status">데이터 준비 완료 · {conditions.dataset.count.toLocaleString("ko-KR")}건 · {view === "compare" ? "아래 정렬 비교 버튼을 누르면 시작합니다." : "기록을 탐색하거나 조건을 바꿔 보세요."}</p>
-    <div hidden={view !== "compare"}><ExperimentPanel key={serializeConditions(conditions)} events={dataset.events} conditions={conditions} onBusy={onBusy} lesson={lesson} prediction={prediction} pendingConditions={pendingConditions} /></div>
+    <div hidden={view !== "compare"}><ExperimentPanel key={serializeConditions({ ...conditions, repetitions: 5 })} events={dataset.events} conditions={conditions} onBusy={onBusy} lesson={lesson} prediction={prediction} pendingConditions={pendingConditions} /></div>
     <div hidden={view !== "explore"} className="exploration-panel">
     <Summary summary={summary} totalCount={dataset.events.length} />
     <PagedResults key={serializeConditions(conditions)} events={sorted} /></div>
