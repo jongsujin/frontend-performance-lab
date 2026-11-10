@@ -502,3 +502,19 @@ T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기�
 예제 검증은 실제 JSON 코드를 읽어 부분 행 경계·범위, 같은/새 클로저 호출 결과, React SSR의 필터된 목록 결과, 완전한 union 컴파일 및 case 누락 시 타입 오류를 확인한다. 브라우저는 기록 10회/다음 5회 구분·runId 유지·뒤로/앞으로·환경 편집·이력 링크·새 10회 실행과 9개 노트 disclosure를 확인했다. 기존 학습 여정·스토리지 실패·JSON/CSV·Worker 일치/미지원/중단/가시성 오염 경로도 통과했다. `publish-review-record-snapshot-desktop.png`와 `publish-review-self-check-mobile.png`를 열어 읽기 순서와 가로 넘침을 확인했다.
 
 경계: 시간 계측·정렬 실행·통계·취소·저장 스키마·실험/해설 버전·기존 baseline은 변경하지 않는다. 이번 브라우저 실행값은 정확성 검증이며 공개 성능 결과가 아니다. 전체 E2E와 Chrome trace는 재실행하지 않았다. 전체 커리큘럼 완료·새 실험·배포·접근 범위 전환·블로그/LinkedIn 발행을 포함하지 않는다. 커밋·PR·원격 반영은 통합 담당자의 후속 작업이다.
+
+## T28. 한국어 우선 공식 참고 링크 (2026-11-10)
+
+선행: T27. 사용자에게 보이는 콘텐츠·학습·실습의 공식 참고 링크를 점검했다.
+
+- [x] 리다이렉트를 따르는 제한된 동시 GET과 실제 본문 단락으로 한국어 문서 확인. 자동 본문 확인 75문서와 직접 읽어 확인한 Git/Recoil 2문서를 적용
+- [x] 77문서의 고유 기존 URL 78개(기존 유효 fragment 포함), 소스 내 281곳을 한국어 공식 링크로 변경. 기존 한국어 1개는 유지하고 영문 원문 58개는 유지
+- [x] React 실습 링크에 실제 한국어 제목 ‘스냅샷으로서의 State’, ‘state 업데이트 큐’ 사용. 부분 번역 Fragment는 ‘일부 영문’, 유지한 참고 자료는 필요한 곳에 ‘영문’ 표시
+- [x] 한국어 절 ID를 확인하고 기존 `run-to-completion` 유지. 이번 변경에서 제거한 fragment 없음. 번역 경로 404나 본문 대부분 영문인 페이지로 치환하지 않음
+- [x] JSON→SQLite 재생성, 한국어 우선/원문 유지/fragment 검증 지침을 콘텐츠 계약에 기록
+
+영문 유지 예: MDN Worker 사용·데이터 전달, 보안 공격/일부 CSS·DOM 문서, TypeScript classes/narrowing/modules/tsconfig, Next.js·RFC·대학 자료. TypeScript 5개 대응 문서는 본문 한국어를 확인하고 적용했으나 tsconfig는 한국어 경로에서도 본문 대부분 영문이라 원문을 유지했다. OSTEP 저자 호스트에 한국어 구판도 있으나 판본 차이와 개별 대응 확인 범위 때문에 인용 중인 원문은 유지했다. 공식 원문을 비공식 번역으로 대체하지 않았다.
+
+검증: `npm run content:build`, `npm run content:check`(질문 197/개념 49/상황 4), `npm run test:content`(5건), `npm run typecheck`, `npm run lint`, `npm run test -- --run src/content/knowledge`(기존 7건), `npm run build`(268개 정적 경로), `git diff --check` 통과. GET 언어 후보 90개와 보존 원문 61개를 확인했고, 적용한 최종 한국어 링크는 HTTP 200, 확인한 보존 원문은 200/206이었다. 번역 메뉴만으로 판단하지 않고 MDN 실행 모델·React 상태·TypeScript 기본 타입/제네릭 등의 실제 한국어 문단을 읽었다. Git은 한국어 장 slug와 본문, Recoil은 짧은 본문을 별도로 확인했다.
+
+네트워크 검사/적용 스크립트와 임시 증거는 `/tmp/t28-verify.py`, `/tmp/t28-extra.py`, `/tmp/t28-apply.py`, `/tmp/t28-urls.json`, `/tmp/t28-evidence.json`, `/tmp/t28-extra-evidence.json`, `/tmp/t28-retained-check.json`, `/tmp/t28-applied.json`, `/tmp/t28-summary.json`에 있다. 임시 파일은 저장소 산출물이나 영구 증거로 커밋하지 않는다. 변경은 참고 URL·제목 및 지침에 한정하며 질문 본문·학습 실행·측정·저장 계약·의존성은 바꾸지 않는다. 링크 수정용 신규 테스트·전체 E2E·배포·병합은 수행하지 않았다.
