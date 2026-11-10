@@ -58,7 +58,7 @@ export const lessons: readonly Lesson[] = [
     flow: ["입력 이벤트", "긴 정렬 작업", "다음 입력·화면 갱신 기회"],
     takeaway: "총 실행 시간뿐 아니라 메인 스레드를 오래 점유하는 작업이 있는지도 살펴보세요. Long Task는 입력 지연 자체를 측정한 값은 아닙니다.",
     nextQuestion: "그렇다면 Promise로 감싸면 이 기다림이 사라질까요?", nextLessonId: "microtasks",
-    reference: { title: "MDN · JavaScript 실행 모델", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#run-to-completion" },
+    reference: { title: "MDN · JavaScript 실행 모델", url: "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model#run-to-completion" },
   },
   {
     id: "microtasks", version: "1.0.0", categoryId: "javascript-runtime", title: "이벤트 루프와 Microtask",
@@ -75,7 +75,7 @@ export const lessons: readonly Lesson[] = [
     flow: ["현재 작업", "Microtask의 정렬", "렌더링 기회·다음 작업"],
     takeaway: "비동기라는 이름만으로 CPU 작업의 병렬 실행을 기대하지 마세요. 실제 실행 위치와 메인 스레드 점유 구간을 확인해야 합니다.",
     nextQuestion: "계산 자체를 별도 스레드로 옮기면 무엇이 달라질까요?", nextLessonId: "web-workers",
-    reference: { title: "MDN · Microtask 가이드", url: "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide" },
+    reference: { title: "MDN · Microtask 가이드", url: "https://developer.mozilla.org/ko/docs/Web/API/HTML_DOM_API/Microtask_guide" },
   },
   {
     id: "web-workers", version: "1.0.0", categoryId: "parallelism", title: "Web Worker와 실행 위치",
@@ -92,7 +92,7 @@ export const lessons: readonly Lesson[] = [
     flow: ["메인 스레드에서 전송", "Worker에서 계산", "결과 수신"],
     takeaway: "Worker는 CPU 작업의 실행 위치를 바꾸는 도구입니다. 전체 완료 시간과 입력 체험을 함께 보고 선택하세요. 여기서는 입력 지연의 정량 개선율을 측정하지 않습니다.",
     nextQuestion: "Worker 내부 계산보다 전체 완료 시간이 긴 이유는 무엇일까요?", nextLessonId: "worker-transfer",
-    reference: { title: "MDN · Web Worker 사용하기", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers" },
+    reference: { title: "MDN · Web Worker 사용하기 (영문)", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers" },
   },
   {
     id: "worker-transfer", version: "1.0.0", categoryId: "parallelism", title: "데이터 전달과 Worker 수명",
@@ -109,7 +109,7 @@ export const lessons: readonly Lesson[] = [
     flow: ["생성·준비 (cold)", "입력 전달 → 계산", "결과 전달·수신"],
     takeaway: "같은 측정 경계끼리 비교하세요. warm도 메시지 전달 비용은 남고, 한 번의 실행에서 더 짧았다고 모든 환경에서 같은 결과를 보장하지 않습니다.",
     nextQuestion: "실행 위치가 달라지면 화면 반응은 어떻게 달라졌나요?", nextLessonId: "web-workers",
-    reference: { title: "MDN · Worker 데이터 전달", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers#transferring_data_to_and_from_workers_further_details" },
+    reference: { title: "MDN · Worker 데이터 전달 (영문)", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers#transferring_data_to_and_from_workers_further_details" },
   },
 ];
 export const getCategory = (id: string) => learningCategories.find((category) => category.id === id);
