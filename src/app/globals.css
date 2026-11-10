@@ -546,3 +546,16 @@ input[type="radio"],input[type="checkbox"] { accent-color:var(--ink); }
 .transfer-feedback:not(:empty) { padding:14px; margin-top:12px; border-left:3px solid var(--accent); background:white; }
 .transfer-feedback p { margin:8px 0 12px; }.transfer-feedback button { font-size:12px; }
 @media(max-width:760px) { .lesson-concept,.lesson-scenario { padding:22px 0; font-size:13px; }.lesson-concept h2,.lesson-scenario h2 { font-size:20px; }.scenario-controls > div { grid-template-columns:1fr; gap:5px; }.scenario-situation { font-size:14px; }.concept-example { padding:12px 14px; }.lesson-journey a { align-items:start; gap:7px; } }
+
+/* Independent React behavior practice, outside the measurement runner. */
+.state-counter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:24px 0; }
+.state-counter { min-width:0; border:1px solid var(--line); padding:24px; background:#fafafa; }
+.state-counter h3 { font-size:18px; }.state-counter > .muted { font-size:12px; overflow-wrap:anywhere; }
+.state-count { display:flex; align-items:baseline; gap:10px; }.state-count strong { font-size:48px; font-weight:500; font-variant-numeric:tabular-nums; }.state-count span { color:var(--muted); }
+.practice-prediction { display:grid; gap:8px; margin:20px 0 16px; font-size:12px; }.practice-prediction input { width:100%; min-width:0; }
+.state-counter > button { width:100%; white-space:normal; }.practice-observation { font-size:13px; border-top:1px solid var(--line); margin-top:20px; padding-top:12px; font-variant-numeric:tabular-nums; }
+.practice-explanation { border-top:1px solid var(--line); padding-top:14px; font-size:13px; line-height:1.85; }.practice-explanation h4 { margin:0 0 10px; }
+.practice-execution { border-top:1px solid var(--line); padding:28px 0; }.practice-execution h2 { font-size:23px; }.practice-transfer { min-width:0; padding:0; border:0; margin-top:24px; }.practice-transfer legend { margin-bottom:14px; line-height:1.8; }.practice-transfer span { overflow-wrap:anywhere; word-break:normal; }
+.practice-reset { border-top:1px solid var(--line); margin-top:24px; padding-top:20px; }.practice-reset p { font-size:12px; margin-top:12px; }.practice-references { border-top:1px solid var(--line); padding:24px 0; }.practice-references h2 { font-size:16px; }.practice-references a { display:block; margin:12px 0; font-size:12px; overflow-wrap:anywhere; }
+#state-concept,#state-scenario,#state-execution { scroll-margin-top:24px; }
+@media(max-width:760px) { .state-counter-grid { grid-template-columns:1fr; gap:16px; }.state-counter { padding:18px; }.practice-execution h2 { font-size:20px; } }
