@@ -34,6 +34,7 @@ const mainTargets: readonly ExecutionTarget[] = [{ strategy: "sync", workerMode:
 const workerTargets: readonly ExecutionTarget[] = [{ strategy: "sync", workerMode: null }, { strategy: "worker", workerMode: "cold" }, { strategy: "worker", workerMode: "warm" }];
 
 export const learningCategories: readonly LearningCategory[] = [
+  { id: "react", title: "React 상태와 렌더링", description: "렌더마다 고정된 상태와 업데이트 대기열을 작은 동작 실습으로 이해합니다.", symbol: "R", planned: [] },
   { id: "javascript-runtime", title: "JavaScript 실행 모델", description: "코드는 언제, 어디에서 실행될까요? 화면이 멈추는 이유부터 알아봅니다.", symbol: "JS", planned: [] },
   { id: "parallelism", title: "병렬 처리와 데이터 전달", description: "계산을 다른 스레드로 옮길 때 얻는 것과 필요한 비용을 비교합니다.", symbol: "↗", planned: [] },
   { id: "algorithms", title: "알고리즘과 자료구조", description: "데이터 규모와 접근 방식이 작업량을 어떻게 바꾸는지 탐구합니다.", symbol: "O(n)", planned: ["정렬과 시간 복잡도", "배열 탐색과 인덱스"] },
