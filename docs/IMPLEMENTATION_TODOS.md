@@ -449,3 +449,21 @@ T13 → T17; T10, T13, T15 → T18 → T19 → T20 → T21
 검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(75건), `npm run content:check`(197/49/4), `npm run test:content`(4건), `npm run build`(266개 정적 경로), `npm run test:e2e`(production Chromium 42건), `git diff --check` 통과. 전체 E2E에서 발견한 신규 학습 여정의 탐색 경쟁은 카테고리 URL 확인과 소주제 목록 범위 지정으로 수정했다. 마지막 표시 단계 번호/배경 설명 접기 수정 뒤 production build 및 `npm run test:e2e -- tests/e2e/learning.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/quiz.spec.ts tests/e2e/scenario.spec.ts`(17건)을 다시 검증했다. 최종 데스크톱·390px 학습 화면 및 모바일 퀴즈 스크린샷을 확인했다.
 
 T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기록이며, T25에서 라이브러리가 통합된다. React 상태 실습·새 기준 성능 수치·배포·블로그 발행은 이번 통합에 포함하지 않는다. Git 병합 커밋·원격 PR 반영은 통합 담당자의 후속 작업이다.
+
+
+## T24. React 상태 스냅샷 작은 실습 (2026-11-10)
+
+선행: T23·T25. 최신 개념 학습·퀴즈·상황·지식 라이브러리 위에 추가한 독립 동작 실습이다.
+
+- [x] 홈의 직접 링크 또는 React 카테고리 → 소주제 → `/practice/react-state` 독립 실습 경로
+- [x] 상태 스냅샷 개념 노트의 ‘직접 실행해 보기’에서 실제 실습 연결. 읽기 전용 예제와 실행 화면 구분
+- [x] 실행 전 상태 스냅샷·대기열 설명, 구체적인 장바구니 +3 상황과 선택적 예상
+- [x] 두 독립 React 상태에서 값 전달 세 번 / 순수 업데이터 전달 세 번 실제 실행. 이벤트 이전 값·예상 snapshot과 commit된 이후 수량 표시
+- [x] 0→1 / 0→3, 재실행 1→2 / 3→6, 실행 후 패널별 해설·적용 질문·선택별 피드백
+- [x] 전체 초기화 시 두 수량·예상·관찰·실행 횟수·해설·적용 답 제거. 새로고침 초기화. 이후 예상 수정이 이전 실행 예상에 영향 없음
+- [x] 같은 실행 소스 `updates.ts`를 서버에서 읽어 표시, 공식 React 문서 두 개 링크
+- [x] 키보드 단계 이동·버튼 실행·초기화와 390px 화면 검증
+
+검증: 최신 T25 라이브러리/퀴즈와 통합한 뒤 `npm run typecheck`, `npm run lint`, `npm run test -- --run`(75건), `npm run content:check`(질문 197/개념 49/상황 4), `npm run build`(268개 정적 경로), `npm run test:e2e -- tests/e2e/react-state.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/quiz.spec.ts`(production Chromium 13건), `git diff --check` 통과. 신규 E2E는 홈부터 진입, 예상 없이 실행, 두 상태 독립성, 실제 1/3→2/6→초기화 후 1/3, 예상 snapshot 보존, 해설·적용 답 초기화, 전체 실행 소스 일치, 직접 경로·새로고침과 모바일 키보드를 확인한다. 추가로 `/notes/react-state-snapshot`의 읽기 전용 예제에서 별도 동작 실습으로 이동하여 실제 1/3 업데이트를 검증했다. `test-results/react-state-desktop.png` 및 `react-state-mobile.png` 전체 화면을 시각 확인했고 가로 넘침이 없었다.
+
+경계: 작은 동작 실습이며 시간 측정·성능 주장·RunRecord·저장·내보내기는 없다. 기존 네 측정 소주제·runner·측정 및 저장 계약·의존성·기준 결과는 변경하지 않는다. 배포·새 성능 측정·블로그 발행을 수행하지 않았다. 최신 라이브러리·퀴즈와 함께 통합 검증하며, rebase 완료·원격 반영은 coordinator가 진행한다.
