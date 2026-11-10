@@ -559,3 +559,39 @@ input[type="radio"],input[type="checkbox"] { accent-color:var(--ink); }
 .practice-reset { border-top:1px solid var(--line); margin-top:24px; padding-top:20px; }.practice-reset p { font-size:12px; margin-top:12px; }.practice-references { border-top:1px solid var(--line); padding:24px 0; }.practice-references h2 { font-size:16px; }.practice-references a { display:block; margin:12px 0; font-size:12px; overflow-wrap:anywhere; }
 #state-concept,#state-scenario,#state-execution { scroll-margin-top:24px; }
 @media(max-width:760px) { .state-counter-grid { grid-template-columns:1fr; gap:16px; }.state-counter { padding:18px; }.practice-execution h2 { font-size:20px; } }
+
+/* Friendly reading: prose first, compact metadata, contained source blocks. */
+.study-article { max-width:740px; }
+.study-intro { padding:32px 0 24px; }
+.study-intro .lead,.study-section p,.study-section li { font-size:16px; line-height:1.8; }
+.study-section { padding:26px 0; }
+.study-reading-step + .study-reading-step { margin-top:28px; }
+.study-reading-step h3 { font-size:18px; margin:0 0 10px; }
+.study-section .muted { font-size:13px; }
+.study-connections a { font-size:15px; line-height:1.7; }
+.study-practice-links { border-left:3px solid var(--ink); padding:20px; background:#fafafa; }
+.study-practice-links p { font-size:15px; }
+.study-more summary,.practice-more summary { cursor:pointer; font-size:16px; line-height:1.7; }
+.study-more .study-reading-step { margin-top:24px; }
+.learning-prerequisite { font-size:13px; line-height:1.7; color:var(--muted); }
+.quiz-concepts p,.quiz-question > p:not(.eyebrow),.quiz-step-explanation p,.quiz-takeaway,.quiz-check > p:not(.eyebrow) { font-size:16px; line-height:1.8; max-width:740px; }
+.quiz-concepts h2 { font-size:20px; margin-bottom:14px; }
+.quiz-concepts .learning-prerequisite { font-size:13px; }
+.lesson-introduction .lead,.lesson-concept,.lesson-scenario,.practice-explanation,.practice-observation { font-size:16px; line-height:1.8; }
+.concept-teaching { max-width:740px; }
+.state-counter h3 { font-size:20px; }
+.practice-code { overflow-x:auto; max-width:100%; padding:14px; border:1px solid var(--line); background:white; font-size:13px; line-height:1.8; }
+.practice-prediction { font-size:14px; }
+.state-counter > button { font-size:15px; }
+.practice-more { border-top:1px solid var(--line); padding:24px 0; max-width:740px; }
+.practice-more p { font-size:15px; line-height:1.8; }
+@media(max-width:760px) {
+ .study-intro { padding:24px 0 20px; }
+ .study-intro .lead,.study-section p,.study-section li,.lesson-introduction .lead,.lesson-concept,.lesson-scenario,.practice-explanation,.practice-observation { font-size:15px; line-height:1.8; }
+ .quiz-concepts p,.quiz-question > p:not(.eyebrow),.quiz-step-explanation p,.quiz-takeaway,.quiz-check > p:not(.eyebrow) { font-size:15px; }
+ .study-section h3 { font-size:17px; }
+ .study-practice-links { padding:16px; }
+}
+
+.practice-execution .learning-interpretation { font-size:15px; line-height:1.8; }
+.practice-execution .learning-interpretation > p { font-size:15px; }

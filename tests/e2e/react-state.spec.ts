@@ -11,6 +11,11 @@ test("홈에서 React 실습: 실제 독립 업데이트, 반복, 선택 예상�
   await expect(page.getByTestId("explanation")).toHaveCount(0);
   const replace = page.getByTestId("counter-replace");
   const updater = page.getByTestId("counter-updater");
+  const actualSource = readFileSync("src/features/learning/state-practice/updates.ts", "utf8");
+  for (const [panel, name] of [[replace, "replaceThree"], [updater, "updateThree"]] as const) {
+    const body = actualSource.split(`export function ${name}`)[1].split("{\n")[1].split("\n}")[0];
+    await expect(panel.getByTestId("panel-source")).toHaveText(body.trim().split("\n").map((line) => line.trim()).join("\n"));
+  }
   // No prediction is required; the other counter must stay unchanged.
   await replace.getByRole("button").click();
   await expect(replace.getByTestId("count")).toHaveText("1");
@@ -21,6 +26,8 @@ test("홈에서 React 실습: 실제 독립 업데이트, 반복, 선택 예상�
   await expect(updater.getByTestId("count")).toHaveText("3");
   await expect(replace.getByTestId("observation")).toContainText("이전 0개 → 이후 1개");
   await expect(updater.getByTestId("observation")).toContainText("이전 0개 → 이후 3개");
+  await expect(replace.getByTestId("substitution")).toHaveText(Array(3).fill("setCount(0 + 1); // 1로 바꾸기").join("\n"));
+  await expect(updater.getByTestId("substitution")).toHaveText("0 + 1 → 1\n1 + 1 → 2\n2 + 1 → 3");
   await replace.getByRole("spinbutton").fill("4");
   await updater.getByRole("spinbutton").fill("6");
   await replace.getByRole("button").click();
@@ -31,6 +38,8 @@ test("홈에서 React 실습: 실제 독립 업데이트, 반복, 선택 예상�
   await expect(updater.getByTestId("observation")).toContainText("2회 실행 · 이전 3개 → 이후 6개");
   await expect(replace.getByRole("status")).toContainText("관측과 달라요");
   await expect(updater.getByRole("status")).toContainText("관측과 같아요");
+  await expect(replace.getByTestId("substitution")).toHaveText(Array(3).fill("setCount(1 + 1); // 2로 바꾸기").join("\n"));
+  await expect(updater.getByTestId("substitution")).toHaveText("3 + 1 → 4\n4 + 1 → 5\n5 + 1 → 6");
   // Editing a future prediction must not rewrite the observed attempt.
   await updater.getByRole("spinbutton").fill("99");
   await expect(updater.getByRole("status")).toContainText("실행 당시 예상: 6개");
