@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { practices } from "../../../content/learning/practices";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { categoryTitle, concepts, experimentsForConcept, getConcept, questionsForConcept, scenariosForConcept } from "../../../content/knowledge/catalog";
@@ -13,11 +14,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> { r
 export default async function ConceptPage({ params }: Props) {
   const note = getConcept((await params).concept); if (!note) notFound();
   const questions = questionsForConcept(note.id), scenarios = scenariosForConcept(note.id), experiments = experimentsForConcept(note.id);
+  const relatedPractices = practices.filter((practice) => practice.relatedConceptIds.some((id) => id === note.id));
   const extension = ({ typescript: "ts", javascript: "js", tsx: "tsx", jsx: "jsx", css: "css", html: "html" } as Record<string, string>)[note.example.language.toLowerCase()] ?? "txt";
   return <main id="main"><LearningHeader /><article className="study-article"><nav className="breadcrumbs" aria-label="현재 위치"><Link href="/notes">개념 노트</Link><span>/</span><span>{categoryTitle(note.categoryId)}</span></nav><section className="study-intro"><p className="eyebrow">{categoryTitle(note.categoryId)}</p><h1>{note.title}</h1><p className="lead">{note.summary}</p></section>
     <section className="study-section"><h2>왜 필요한가요?</h2><p>{note.why}</p></section>
     <section className="study-section"><h2>어떻게 동작하나요?</h2>{note.explanation.map((text, index) => <p key={index}>{text}</p>)}</section>
     <section className="study-section"><h2>작은 예제로 연결하기</h2><p className="muted">동작을 설명하는 읽기 전용 예제입니다.</p><CodeWindow filename={`example.${extension}`} source={note.example.code} language={note.example.language} /><p>{note.example.explanation}</p></section>
+    {!!relatedPractices.length && <section className="study-section study-connections" aria-label="직접 실행해 보기"><h2>직접 실행해 보기</h2>{relatedPractices.map((practice) => <div key={practice.id}><Link href={practice.path}>{practice.title} · 동작 실습 →</Link><p className="muted">{practice.goal} 읽기 전용 예제와 연결된 별도 실습 화면에서 실제 버튼을 누릅니다.</p></div>)}</section>}
     <section className="study-section"><h2>헷갈리기 쉬운 경계</h2><ul>{note.pitfalls.map((text) => <li key={text}>{text}</li>)}</ul></section>
     <section className="study-section"><h2>내 말로 설명해 보기</h2><p className="study-self-check">{note.checkQuestion}</p></section>
     {!!scenarios.length && <section className="study-section study-connections"><h2>상황에서 판단해 보기</h2>{scenarios.map((scenario) => <div key={scenario.id}><Link href={`/scenarios/${scenario.id}`}>{scenario.title} →</Link><p className="muted">{scenario.summary}</p></div>)}</section>}
