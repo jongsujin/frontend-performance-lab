@@ -26,6 +26,7 @@ export function Filters({ conditions, onApply, view, targetCount = 4, pending, o
   }
   return (
     <form onSubmit={submit} onChange={change} className="conditions-form" aria-label="실험 조건">
+      <input type="hidden" name="repetitions" value={conditions.repetitions ?? 5} />
       <fieldset className="dataset-fields">
         <legend className="sr-only">데이터 조건</legend>
         <div className="field-grid">

@@ -7,6 +7,7 @@ export function serializeConditions(conditions: ExperimentConditions): string {
     count: String(conditions.dataset.count),
     seed: String(conditions.dataset.seed),
     strategy: conditions.strategy,
+    repetitions: String(conditions.repetitions ?? 5),
     search: conditions.dashboard.search,
     type: conditions.dashboard.eventType,
     sort: conditions.dashboard.sort.field,

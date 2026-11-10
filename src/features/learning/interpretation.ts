@@ -37,10 +37,10 @@ export function readLessonRun(record: RunRecord, lesson: Lesson): { status: "rea
   return { status: "ready", partial, observations };
 }
 
-/** Same lesson and conditions, different input size; requires an explicit new run. */
+/** Restore data/sort/repetition settings, never personal environment; requires a new run. */
 export function retryLessonHref(record: RunRecord, count: 10_000 | 100_000 | 1_000_000): string | null {
   const lesson = record.learningContext && getLesson(record.learningContext.lessonId);
   if (!lesson) return null;
   const strategy = record.conditions.targets[0].strategy;
-  return `${lessonPath(lesson.id)}?${serializeConditions({ experimentId: "main-thread", dataset: { ...record.conditions.dataset, count }, dashboard: record.conditions.dashboard, strategy })}`;
+  return `${lessonPath(lesson.id)}?${serializeConditions({ experimentId: "main-thread", dataset: { ...record.conditions.dataset, count }, dashboard: record.conditions.dashboard, strategy, repetitions: record.conditions.repetitionsPerTarget === 10 ? 10 : 5 })}`;
 }
