@@ -85,3 +85,9 @@ categoryId는 `javascript`, `html-css`, `react`, `typescript`, `network`, `front
 SQLite 테이블 스키마는 유지한다. 선택적 가이드는 `metadata`의 `selfChecks` 키에 `{ conceptId: { hint, keyPoints, exampleAnswer } }` JSON으로 내보내며 원본 전체가 content hash에 반영된다. 예: `SELECT value FROM metadata WHERE key = 'selfChecks';`. 생성기 검증은 빈 힌트·답변·핵심 포인트를 거부하고 DB 테스트는 JSON 원본과 내보낸 가이드 전체의 동등성을 확인한다.
 
 수정한 예제는 고정 높이 목록의 일부만 보이는 마지막 행, 모듈 범위 memo 자식과 부모 내부 useMemo, 실제 판별 union의 exhaustive switch, 공유/새 클로저 환경을 검증한다. LRU 기본 문제는 A B A C의 예제와 맞추며 FIFO 이상 현상의 미제공 반례를 기본 확인 문제로 요구하지 않는다.
+
+## T28: 한국어 우선 공식 참고 자료
+
+한국어 공식 문서가 확인되면 한국어를 기본 링크로 사용한다. HTTP GET으로 리다이렉트의 최종 URL과 본문 단락을 확인하며, 경로·탐색 메뉴만 한국어인 영문 본문이나 404를 번역 문서로 취급하지 않는다. `/en-US/`를 `/ko/`로 일괄 치환하지 않는다. React 학습 링크는 실제 한국어 문서 제목을 사용한다. 부분 번역에는 필요한 경우 ‘일부 영문’을 표시한다.
+
+한국어 대응 문서가 없거나 확인되지 않은 경우, 또는 인용한 문서와 번역본의 판본·범위가 달라 동일 자료로 보기 어려운 경우에는 공식 원문을 유지하고 참고 자료 제목에 ‘영문’을 표시한다. RFC·Next.js·일부 MDN/TypeScript 및 대학 자료를 비공식 번역으로 대체하지 않는다. 한국어 문서의 fragment ID도 실제 존재하는지 확인한다. 대응 절을 찾지 못하면 깨진 영문 fragment를 남기는 대신 문서 본문으로 연결하고 변경 내역에 기록한다. 외부 번역은 나중에 갱신되거나 영문이 섞일 수 있으므로 언어 경로만으로 전체 번역·최신판 일치를 보장하지 않는다.

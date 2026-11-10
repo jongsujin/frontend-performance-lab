@@ -139,11 +139,11 @@
     "references": [
       {
         "title": "MDN · Promise.all",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+        "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
       },
       {
-        "title": "React · useEffect의 비동기 요청과 정리",
-        "url": "https://react.dev/reference/react/useEffect"
+        "title": "React · useEffect",
+        "url": "https://ko.react.dev/reference/react/useEffect"
       }
     ],
     "conceptIds": [
@@ -266,15 +266,15 @@
     ],
     "references": [
       {
-        "title": "React · 상태 업데이트 큐",
-        "url": "https://react.dev/learn/queueing-a-series-of-state-updates"
+        "title": "React · state 업데이트 큐",
+        "url": "https://ko.react.dev/learn/queueing-a-series-of-state-updates"
       },
       {
-        "title": "React · 목록의 key",
-        "url": "https://react.dev/learn/rendering-lists"
+        "title": "React · 리스트 렌더링",
+        "url": "https://ko.react.dev/learn/rendering-lists"
       },
       {
-        "title": "OWASP · 매 요청의 권한 검사",
+        "title": "OWASP · 매 요청의 권한 검사 (영문)",
         "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
       }
     ],
@@ -406,11 +406,11 @@
     "references": [
       {
         "title": "MDN · Promise.all",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+        "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
       },
       {
         "title": "web.dev · 긴 목록의 가상화",
-        "url": "https://web.dev/articles/virtualize-long-lists-react-window"
+        "url": "https://web.dev/articles/virtualize-long-lists-react-window?hl=ko"
       }
     ],
     "conceptIds": [
@@ -535,15 +535,15 @@
     ],
     "references": [
       {
-        "title": "OWASP · 매 요청의 권한 검사",
+        "title": "OWASP · 매 요청의 권한 검사 (영문)",
         "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
       },
       {
         "title": "MDN · HTTP 캐싱",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+        "url": "https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Caching"
       },
       {
-        "title": "Stripe · 멱등 요청",
+        "title": "Stripe · 멱등 요청 (영문)",
         "url": "https://docs.stripe.com/api/idempotent_requests"
       }
     ],

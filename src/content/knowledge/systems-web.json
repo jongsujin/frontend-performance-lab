@@ -16,7 +16,7 @@
         "html-responsive"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Values/length"
       ]
     },
     {
@@ -35,7 +35,7 @@
         "html-responsive"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Values/length"
       ]
     },
     {
@@ -54,7 +54,7 @@
         "html-responsive"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
       ]
     },
     {
@@ -93,7 +93,7 @@
       ],
       "sourceRefs": [
         "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio",
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
       ]
     },
     {
@@ -112,7 +112,7 @@
         "html-layout"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"
       ]
     },
     {
@@ -131,8 +131,8 @@
         "html-layout"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float",
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/float",
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
       ]
     },
     {
@@ -189,7 +189,7 @@
         "html-layout"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/position"
       ]
     },
     {
@@ -208,7 +208,7 @@
         "html-box"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Box_model/Introduction"
       ]
     },
     {
@@ -246,7 +246,7 @@
         "html-box"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Box_model/Introduction"
       ]
     },
     {
@@ -266,7 +266,7 @@
       ],
       "sourceRefs": [
         "https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttribute",
-        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements",
+        "https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements",
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
       ]
     },
@@ -287,7 +287,7 @@
       ],
       "sourceRefs": [
         "https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttribute",
-        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements",
+        "https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements",
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
       ],
       "duplicateOf": "q-052"
@@ -309,7 +309,7 @@
       ],
       "sourceRefs": [
         "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display",
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
       ]
     },
     {
@@ -328,7 +328,7 @@
         "html-animation"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Animations/Using"
       ]
     },
     {
@@ -347,7 +347,7 @@
         "html-style-tools"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
       ]
     },
     {
@@ -366,7 +366,7 @@
         "html-semantics"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+        "https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements"
       ]
     },
     {
@@ -385,7 +385,7 @@
         "html-semantics"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+        "https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements"
       ]
     },
     {
@@ -423,8 +423,8 @@
         "html-cascade"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes",
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference",
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Selectors/Pseudo-classes",
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference",
         "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction"
       ]
     },
@@ -444,9 +444,9 @@
         "html-box"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing",
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference",
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Box_model/Margin_collapsing",
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Reference",
+        "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Box_model/Introduction"
       ]
     },
     {
@@ -1119,7 +1119,7 @@
         "algo-structures"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
       ]
     },
     {
@@ -1228,14 +1228,14 @@
       "references": [
         {
           "title": "MDN: CSS 길이",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Values/length"
         },
         {
           "title": "MDN: CSS 레퍼런스",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
         },
         {
-          "title": "MDN: aspect-ratio",
+          "title": "MDN: aspect-ratio (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio"
         }
       ]
@@ -1267,12 +1267,12 @@
       ],
       "references": [
         {
-          "title": "MDN: CSS 캐스케이드",
+          "title": "MDN: CSS 캐스케이드 (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction"
         },
         {
           "title": "MDN: 가상 클래스",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
         }
       ]
     },
@@ -1304,22 +1304,22 @@
       "references": [
         {
           "title": "MDN: Flexbox",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"
         },
         {
           "title": "MDN: position",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/position"
         },
         {
           "title": "MDN: CSS 레퍼런스",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
         },
         {
           "title": "MDN: float",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/float"
         },
         {
-          "title": "MDN: display",
+          "title": "MDN: display (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display"
         }
       ]
@@ -1351,15 +1351,15 @@
       "references": [
         {
           "title": "MDN: CSS 박스 모델",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Box_model/Introduction"
         },
         {
           "title": "MDN: CSS 레퍼런스",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
         },
         {
           "title": "MDN: margin 상쇄",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Box_model/Margin_collapsing"
         }
       ]
     },
@@ -1389,7 +1389,7 @@
       ],
       "references": [
         {
-          "title": "WHATWG: script 요소",
+          "title": "WHATWG: script 요소 (영문)",
           "url": "https://html.spec.whatwg.org/multipage/scripting.html"
         }
       ]
@@ -1422,14 +1422,14 @@
       "references": [
         {
           "title": "MDN: HTML 요소",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"
+          "url": "https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements"
         },
         {
-          "title": "MDN: getAttribute",
+          "title": "MDN: getAttribute (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttribute"
         },
         {
-          "title": "MDN: input 요소",
+          "title": "MDN: input 요소 (영문)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
         }
       ]
@@ -1460,12 +1460,12 @@
       ],
       "references": [
         {
-          "title": "Sass 공식 문서",
+          "title": "Sass 공식 문서 (영문)",
           "url": "https://sass-lang.com/documentation/"
         },
         {
           "title": "MDN: CSS 레퍼런스",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Reference"
         }
       ]
     },
@@ -1497,7 +1497,7 @@
       "references": [
         {
           "title": "MDN: CSS 애니메이션",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using"
+          "url": "https://developer.mozilla.org/ko/docs/Web/CSS/Guides/Animations/Using"
         }
       ]
     },
@@ -1528,7 +1528,7 @@
       ],
       "references": [
         {
-          "title": "RFC 9110: HTTP 의미",
+          "title": "RFC 9110: HTTP 의미 (영문)",
           "url": "https://www.rfc-editor.org/rfc/rfc9110"
         }
       ]
@@ -1560,11 +1560,11 @@
       ],
       "references": [
         {
-          "title": "RFC 9110: HTTP 의미",
+          "title": "RFC 9110: HTTP 의미 (영문)",
           "url": "https://www.rfc-editor.org/rfc/rfc9110"
         },
         {
-          "title": "RFC 5789: PATCH",
+          "title": "RFC 5789: PATCH (영문)",
           "url": "https://www.rfc-editor.org/rfc/rfc5789"
         }
       ]
@@ -1596,7 +1596,7 @@
       ],
       "references": [
         {
-          "title": "RFC 8446: TLS 1.3",
+          "title": "RFC 8446: TLS 1.3 (영문)",
           "url": "https://www.rfc-editor.org/rfc/rfc8446"
         }
       ]
@@ -1628,11 +1628,11 @@
       ],
       "references": [
         {
-          "title": "RFC 9293: TCP",
+          "title": "RFC 9293: TCP (영문)",
           "url": "https://www.rfc-editor.org/rfc/rfc9293"
         },
         {
-          "title": "RFC 768: UDP",
+          "title": "RFC 768: UDP (영문)",
           "url": "https://www.rfc-editor.org/rfc/rfc768"
         }
       ]
@@ -1664,15 +1664,15 @@
       ],
       "references": [
         {
-          "title": "OSTEP: 프로세스",
+          "title": "OSTEP: 프로세스 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
         },
         {
-          "title": "OSTEP: 동시성 소개",
+          "title": "OSTEP: 동시성 소개 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
         },
         {
-          "title": "OSTEP: 스케줄링",
+          "title": "OSTEP: 스케줄링 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
         }
       ]
@@ -1704,15 +1704,15 @@
       ],
       "references": [
         {
-          "title": "OSTEP: 주소 공간",
+          "title": "OSTEP: 주소 공간 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf"
         },
         {
-          "title": "OSTEP: 페이징",
+          "title": "OSTEP: 페이징 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf"
         },
         {
-          "title": "OSTEP: 세그멘테이션",
+          "title": "OSTEP: 세그멘테이션 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf"
         }
       ]
@@ -1743,19 +1743,19 @@
       ],
       "references": [
         {
-          "title": "OSTEP: 동시성 문제",
+          "title": "OSTEP: 동시성 문제 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
         },
         {
-          "title": "OSTEP: 잠금",
+          "title": "OSTEP: 잠금 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
         },
         {
-          "title": "OSTEP: 세마포어",
+          "title": "OSTEP: 세마포어 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
         },
         {
-          "title": "OSTEP: 스케줄링",
+          "title": "OSTEP: 스케줄링 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
         }
       ]
@@ -1786,11 +1786,11 @@
       ],
       "references": [
         {
-          "title": "OSTEP: 물리 메모리를 넘어서는 메커니즘",
+          "title": "OSTEP: 물리 메모리를 넘어서는 메커니즘 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf"
         },
         {
-          "title": "OSTEP: 페이지 교체 정책",
+          "title": "OSTEP: 페이지 교체 정책 (영문)",
           "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
         }
       ],
@@ -1832,15 +1832,15 @@
       ],
       "references": [
         {
-          "title": "MIT 6.006: 알고리즘 정의·정확성·효율",
+          "title": "MIT 6.006: 알고리즘 정의·정확성·효율 (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf"
         },
         {
-          "title": "MIT 6.006: 자료구조",
+          "title": "MIT 6.006: 자료구조 (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf"
         },
         {
-          "title": "Boneh·Shoup: 응용 암호학",
+          "title": "Boneh·Shoup: 응용 암호학 (영문)",
           "url": "https://crypto.stanford.edu/~dabo/cryptobook/"
         }
       ]
@@ -1874,32 +1874,32 @@
       ],
       "references": [
         {
-          "title": "MIT 6.006: 자료구조",
+          "title": "MIT 6.006: 자료구조 (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf"
         },
         {
-          "title": "MIT 6.006: 이진 트리",
+          "title": "MIT 6.006: 이진 트리 (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf"
         },
         {
-          "title": "MIT 6.006: 이진 힙",
+          "title": "MIT 6.006: 이진 힙 (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf"
         },
         {
-          "title": "MIT 6.006: 해싱",
+          "title": "MIT 6.006: 해싱 (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf"
         },
         {
-          "title": "MIT 6.006: BFS",
+          "title": "MIT 6.006: BFS (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf"
         },
         {
-          "title": "MIT 6.006: DFS",
+          "title": "MIT 6.006: DFS (영문)",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf"
         },
         {
           "title": "MDN: Array.prototype.flat",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
         }
       ]
     }

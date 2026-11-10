@@ -16,8 +16,8 @@
         "js-values"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model"
       ]
     },
     {
@@ -36,7 +36,7 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
       ]
     },
     {
@@ -55,7 +55,7 @@
         "js-values"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
       ]
     },
     {
@@ -74,7 +74,7 @@
         "js-objects"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects"
       ]
     },
     {
@@ -93,9 +93,9 @@
         "js-objects"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/this"
       ]
     },
     {
@@ -114,8 +114,8 @@
         "js-promises"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -134,7 +134,7 @@
         "js-promises"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -153,7 +153,7 @@
         "js-promises"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -172,7 +172,7 @@
         "js-promises"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -191,7 +191,7 @@
         "js-promises"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -210,7 +210,7 @@
         "js-network"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+        "https://developer.mozilla.org/ko/docs/Web/API/Fetch_API/Using_Fetch"
       ]
     },
     {
@@ -229,8 +229,8 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/var"
       ]
     },
     {
@@ -249,8 +249,8 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
       ]
     },
     {
@@ -269,7 +269,7 @@
         "js-events"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+        "https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/Event_bubbling"
       ]
     },
     {
@@ -288,8 +288,8 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions"
       ]
     },
     {
@@ -308,7 +308,7 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions"
       ]
     },
     {
@@ -327,8 +327,8 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Memory_management"
       ]
     },
     {
@@ -347,8 +347,8 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions"
       ]
     },
     {
@@ -367,7 +367,7 @@
         "js-values"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
       ]
     },
     {
@@ -386,7 +386,7 @@
         "js-values"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
       ]
     },
     {
@@ -405,7 +405,7 @@
         "js-objects"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects"
       ]
     },
     {
@@ -424,8 +424,8 @@
         "js-collections"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
-        "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/ko/docs/Web/API/Window/structuredClone"
       ]
     },
     {
@@ -444,8 +444,8 @@
         "js-collections"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array"
       ]
     },
     {
@@ -464,7 +464,7 @@
         "js-event-loop"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model"
       ]
     },
     {
@@ -483,8 +483,8 @@
         "js-event-loop"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -503,8 +503,8 @@
         "js-iteration"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Iterators_and_generators"
       ]
     },
     {
@@ -523,7 +523,7 @@
         "js-values"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
       ]
     },
     {
@@ -542,8 +542,8 @@
         "js-event-loop"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -562,7 +562,7 @@
         "js-promises"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
       ]
     },
     {
@@ -581,9 +581,9 @@
         "js-collections"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array"
       ]
     },
     {
@@ -602,7 +602,7 @@
         "js-memory"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Memory_management"
       ]
     },
     {
@@ -621,7 +621,7 @@
         "js-objects"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects"
       ]
     },
     {
@@ -640,7 +640,7 @@
         "js-scope"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions"
       ]
     },
     {
@@ -659,8 +659,8 @@
         "js-objects"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Strict_mode"
       ]
     },
     {
@@ -679,8 +679,8 @@
         "js-memory"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Memory_management",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model"
       ]
     },
     {
@@ -699,10 +699,10 @@
         "js-collections"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters",
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
       ]
     },
     {
@@ -721,7 +721,7 @@
         "js-iteration"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Iterators_and_generators"
       ]
     },
     {
@@ -740,7 +740,7 @@
         "js-iteration"
       ],
       "sourceRefs": [
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+        "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Iterators_and_generators"
       ]
     },
     {
@@ -759,7 +759,7 @@
         "ts-modeling"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html"
       ]
     },
     {
@@ -778,7 +778,7 @@
         "ts-modeling"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html"
       ]
     },
     {
@@ -797,8 +797,8 @@
         "ts-generics"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/2/generics.html",
-        "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/2/generics.html",
+        "https://www.typescriptlang.org/ko/docs/handbook/utility-types.html"
       ]
     },
     {
@@ -856,7 +856,7 @@
       ],
       "sourceRefs": [
         "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
-        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html"
       ]
     },
     {
@@ -894,7 +894,7 @@
         "ts-modeling"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+        "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html",
         "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
       ]
     },
@@ -914,7 +914,7 @@
         "ts-modeling"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html"
       ]
     },
     {
@@ -933,7 +933,7 @@
         "ts-classes"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/enums.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/enums.html"
       ]
     },
     {
@@ -971,8 +971,8 @@
         "ts-generics"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
-        "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html",
+        "https://www.typescriptlang.org/ko/docs/handbook/utility-types.html"
       ]
     },
     {
@@ -1029,7 +1029,7 @@
         "ts-modeling"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/type-compatibility.html"
       ]
     },
     {
@@ -1048,7 +1048,7 @@
         "ts-modeling"
       ],
       "sourceRefs": [
-        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html"
       ]
     }
   ],
@@ -1080,7 +1080,7 @@
       "references": [
         {
           "title": "values 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
         }
       ]
     },
@@ -1113,15 +1113,15 @@
       "references": [
         {
           "title": "scope 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions"
         },
         {
           "title": "values 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
         },
         {
           "title": "MDN · var의 선언 범위",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/var"
         }
       ],
       "selfCheck": {
@@ -1161,19 +1161,19 @@
       "references": [
         {
           "title": "objects 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects"
         },
         {
           "title": "scope 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Functions"
         },
         {
           "title": "MDN this",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/this"
         },
         {
           "title": "MDN Strict mode",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Strict_mode"
         }
       ]
     },
@@ -1206,7 +1206,7 @@
       "references": [
         {
           "title": "promise 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
         }
       ],
       "selfCheck": {
@@ -1248,11 +1248,11 @@
       "references": [
         {
           "title": "loop 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model"
         },
         {
           "title": "promise 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Using_promises"
         }
       ],
       "selfCheck": {
@@ -1292,7 +1292,7 @@
       "references": [
         {
           "title": "fetch 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+          "url": "https://developer.mozilla.org/ko/docs/Web/API/Fetch_API/Using_Fetch"
         }
       ]
     },
@@ -1323,7 +1323,7 @@
       "references": [
         {
           "title": "events 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+          "url": "https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/Event_bubbling"
         }
       ]
     },
@@ -1355,23 +1355,23 @@
       "references": [
         {
           "title": "objects 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Working_with_objects"
         },
         {
           "title": "values 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
         },
         {
           "title": "MDN structuredClone",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+          "url": "https://developer.mozilla.org/ko/docs/Web/API/Window/structuredClone"
         },
         {
           "title": "MDN Array",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array"
         },
         {
           "title": "MDN Spread syntax",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
         }
       ]
     },
@@ -1403,11 +1403,11 @@
       "references": [
         {
           "title": "memory 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Memory_management"
         },
         {
           "title": "loop 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Execution_model"
         }
       ]
     },
@@ -1439,11 +1439,11 @@
       "references": [
         {
           "title": "iter 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Iterators_and_generators"
         },
         {
           "title": "values 공식 문서",
-          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+          "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Grammar_and_types"
         }
       ]
     },
@@ -1475,14 +1475,14 @@
       "references": [
         {
           "title": "types 공식 문서",
-          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+          "url": "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html"
         },
         {
           "title": "compat 공식 문서",
-          "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+          "url": "https://www.typescriptlang.org/ko/docs/handbook/type-compatibility.html"
         },
         {
-          "title": "narrow 공식 문서",
+          "title": "narrow 공식 문서 (영문)",
           "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
         }
       ]
@@ -1515,14 +1515,14 @@
       "references": [
         {
           "title": "generic 공식 문서",
-          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+          "url": "https://www.typescriptlang.org/ko/docs/handbook/2/generics.html"
         },
         {
           "title": "utility 공식 문서",
-          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+          "url": "https://www.typescriptlang.org/ko/docs/handbook/utility-types.html"
         },
         {
-          "title": "narrow 공식 문서",
+          "title": "narrow 공식 문서 (영문)",
           "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
         }
       ],
@@ -1562,12 +1562,12 @@
       ],
       "references": [
         {
-          "title": "class 공식 문서",
+          "title": "class 공식 문서 (영문)",
           "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
         },
         {
           "title": "enum 공식 문서",
-          "url": "https://www.typescriptlang.org/docs/handbook/enums.html"
+          "url": "https://www.typescriptlang.org/ko/docs/handbook/enums.html"
         }
       ]
     },
@@ -1597,11 +1597,11 @@
       ],
       "references": [
         {
-          "title": "config 공식 문서",
+          "title": "config 공식 문서 (영문)",
           "url": "https://www.typescriptlang.org/tsconfig/"
         },
         {
-          "title": "module 공식 문서",
+          "title": "module 공식 문서 (영문)",
           "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
         }
       ]
