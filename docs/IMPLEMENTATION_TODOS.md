@@ -477,7 +477,7 @@ T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기�
 - [x] Promise 예상 없이 실제 A/C/B 실행, 선택한 예상의 피드백, 6단계 재생·소스 강조·선택적 심화 유지
 - [x] 네 노트(`js-promises`, `js-event-loop`, `react-state-snapshot`, `react-render-model`)의 쉬운 본문·예제·문단 제목과 기본/심화 분리. React 렌더 노트도 상태 실습으로 연결
 - [x] 전체 노트 읽기 폭·본문 크기·간격과 기본 예제 뒤의 실습 연결 개선. 질문 197개·개념 49개·상황 4개와 SQLite 재생성·참조 보존
-- [ ] 나머지 45개 노트와 질문 본문의 쉬운 설명 전환은 별도 검토
+- [x] 나머지 45개 노트와 질문 본문의 쉬운 설명 전환은 별도 검토 (T29에서 완료)
 
 경계: 실제 실행과 설명용 숫자 대입·단계 모형을 구분한다. 실행 소스·예상 인덱스·해설 버전·runner·측정·저장 계약과 의존성을 바꾸지 않는다. React 실습은 시간이나 렌더 횟수를 측정하지 않는다. 배포·새 성능 측정·블로그 발행은 포함하지 않는다.
 
@@ -518,3 +518,16 @@ T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기�
 검증: `npm run content:build`, `npm run content:check`(질문 197/개념 49/상황 4), `npm run test:content`(5건), `npm run typecheck`, `npm run lint`, `npm run test -- --run src/content/knowledge`(기존 7건), `npm run build`(268개 정적 경로), `git diff --check` 통과. GET 언어 후보 90개와 보존 원문 61개를 확인했고, 적용한 최종 한국어 링크는 HTTP 200, 확인한 보존 원문은 200/206이었다. 번역 메뉴만으로 판단하지 않고 MDN 실행 모델·React 상태·TypeScript 기본 타입/제네릭 등의 실제 한국어 문단을 읽었다. Git은 한국어 장 slug와 본문, Recoil은 짧은 본문을 별도로 확인했다.
 
 네트워크 검사/적용 스크립트와 임시 증거는 `/tmp/t28-verify.py`, `/tmp/t28-extra.py`, `/tmp/t28-apply.py`, `/tmp/t28-urls.json`, `/tmp/t28-evidence.json`, `/tmp/t28-extra-evidence.json`, `/tmp/t28-retained-check.json`, `/tmp/t28-applied.json`, `/tmp/t28-summary.json`에 있다. 임시 파일은 저장소 산출물이나 영구 증거로 커밋하지 않는다. 변경은 참고 URL·제목 및 지침에 한정하며 질문 본문·학습 실행·측정·저장 계약·의존성은 바꾸지 않는다. 링크 수정용 신규 테스트·전체 E2E·배포·병합은 수행하지 않았다.
+
+## T29. 전체 개념 노트의 쉬운 설명 통일 및 질문 197개 실전 면접 답변화 (2026-11-10)
+
+선행: T26·T27·T28. 개념 노트와 질문 목록의 역할을 분리하고 49개 개념 노트와 197개 질문 전체의 문체·난이도를 통일했다.
+
+- [x] 질문 197개(`q-001`~`q-197`)의 제목·핵심 답변·꼬리질문 판단 기준(`reasoning`)·자주 하는 실수(`pitfall`)를 두괄식 실전 면접 답변 톤(`~입니다 / ~합니다`)으로 전면 재작성. 경험 문항(`kind: "experience"`)은 허위 사례 없이 답변 구성 가이드로 유지
+- [x] 개념 노트 49개 전체의 요약·필요 이유·본문·예제 해설·경계·확인 질문을 구체적 현상에서 출발하는 친절한 설명체(`~합니다 / ~해요`)로 통일하고 문단 내 평서형/경어체 혼용 제거
+- [x] `/notes` 질문 목록 탭에 핵심 답변 첫 문장 미리보기를 추가하고 `/questions/[id]` 섹션 제목을 실전 면접 답변 흐름에 맞게 개선
+- [x] 모든 질문·개념의 ID·원본 번호·카테고리·개념 연결·참고 URL·실행 예제 코드(`example.code`) 보존 및 `public/data/cs-knowledge.sqlite` 재생성
+
+검증: `npm run content:build`, `npm run content:check`(질문 197/개념 49/상황 4), `npm run test:content`(5건), `npm run typecheck`, `npm run lint`, `npm run test -- --run`(16파일 81건), `npm run build`(268개 정적 경로), `npm run test:e2e -- tests/e2e/knowledge.spec.ts tests/e2e/publish-review.spec.ts tests/e2e/react-state.spec.ts tests/e2e/quiz.spec.ts tests/e2e/scenario.spec.ts tests/e2e/home.spec.ts`(production Chromium 17건), `git diff --check` 통과.
+
+경계: 실행 코드·측정 구간·저장 스키마·실험/해설 버전·기존 baseline 수치와 공식 참고 URL은 변경하지 않는다. `algo-structures`의 개념 분리와 나머지 노트의 `selfCheck` 추가 확장은 별도 후속 항목으로 남긴다. 새 성능 측정·배포·블로그 발행은 포함하지 않는다.
