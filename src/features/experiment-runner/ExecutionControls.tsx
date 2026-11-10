@@ -64,7 +64,7 @@ export function ExecutionControls({ events, conditions, onBusy, lesson, predicti
   const repetitionField = <div className="field"><label htmlFor="repetitions">전략별 측정 횟수</label><select id="repetitions" disabled={busy} value={repetitions} onChange={(event) => setRepetitions(Number(event.target.value))}><option value="5">5회 (기본)</option><option value="10">10회 (보고서용)</option></select></div>;
   const stateLabels: Record<RunState, string> = { idle: "실행 준비 완료", preparing: "입력 준비 중", warming: "워밍업 중", running: "측정 중", collecting: "결과 수집 중", completed: "측정 완료", failed: "실행 실패", cancelled: "비교 중단" };
   return <section className="execution-controls" aria-label="실행과 측정">
-    <div className="execution-heading"><div><p className="eyebrow">{lesson ? "01 · 실험" : "LIVE EXPERIMENT"}</p><h2>{lesson ? "실험하기" : "실행 방식 비교"}</h2></div><span className="status">{events.length.toLocaleString("ko-KR")}건 · {targets.length}개 조건</span></div>
+    <div className="execution-heading"><div><p className="eyebrow">{lesson ? "03 · 실행과 관찰" : "LIVE EXPERIMENT"}</p><h2>{lesson ? "실험하기" : "실행 방식 비교"}</h2></div><span className="status">{events.length.toLocaleString("ko-KR")}건 · {targets.length}개 조건</span></div>
     <div className="execution-toolbar">
       {!lesson && repetitionField}
       <div className="execution-actions"><button className="primary-button" data-testid="run-experiment" disabled={busy || pendingConditions} onClick={start}>{busy ? "정렬 비교 중…" : record ? "같은 조건으로 다시 비교" : `${eventCountLabel(events.length)} 정렬 비교하기`}</button>{busy && <button onClick={() => runner.cancel()}>비교 중단</button>}<span role="status" data-testid="run-state" data-state={state}>{stateLabels[state]}</span></div>
