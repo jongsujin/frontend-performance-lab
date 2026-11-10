@@ -1,6 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { getLesson } from "../../src/content/learning/catalog";
 import type { RunRecord } from "../../src/lib/runs/types";
+
+async function openAdvanced(page: Page) {
+  const advanced = page.locator(".quiz-advanced");
+  if (await advanced.count() && await advanced.getAttribute("open") === null) await advanced.locator("summary").first().click();
+}
 
 for (const id of ["main-thread", "microtasks", "web-workers", "worker-transfer"]) {
   test(`${id}: 개념부터 실제 실행·적용 질문·재도전까지`, async ({ page }) => {
@@ -9,7 +14,10 @@ for (const id of ["main-thread", "microtasks", "web-workers", "worker-transfer"]
     if (mobile) await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await page.locator(`a[href="/topics/${lesson.categoryId}"]`).click();
-    await page.locator(`a[href="/learn/${id}"]`).click();
+    await expect(page).toHaveURL(`/topics/${lesson.categoryId}`);
+    await page.getByRole("region", { name: "소주제 목록" }).locator(`a[href="/learn/${id}"]`).click();
+    await expect(page).toHaveURL(`/learn/${id}`);
+    await openAdvanced(page);
     const concept = page.getByTestId("lesson-concept");
     const scenario = page.getByTestId("lesson-scenario");
     await expect(concept).toContainText(lesson.teaching.title);
@@ -23,7 +31,7 @@ for (const id of ["main-thread", "microtasks", "web-workers", "worker-transfer"]
     await expect(page.locator("#lesson-experiment")).toBeFocused();
     await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
     // No answer is required to execute. Predictions remain optional and null in the record.
-    await page.getByRole("button", { name: "실험 실행", exact: true }).click();
+    await page.getByTestId("run-experiment").click();
     await expect(page.getByTestId("run-state")).toHaveText("측정 완료");
     await expect(page.getByTestId("save-state")).toContainText("저장했습니다");
     const record: RunRecord = JSON.parse(await page.getByTestId("run-record").textContent() || "null");
@@ -59,9 +67,10 @@ for (const id of ["main-thread", "microtasks", "web-workers", "worker-transfer"]
 
 test("같은 소주제의 이력 여러 개에서도 적용 질문 답은 독립적이다", async ({ page }) => {
   await page.goto("/learn/microtasks");
+  await openAdvanced(page);
   await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
   for (let index = 0; index < 2; index++) {
-    await page.getByRole("button", { name: "실험 실행", exact: true }).click();
+    await page.getByTestId("run-experiment").click();
     await expect(page.getByTestId("run-state")).toHaveText("측정 완료");
     await expect(page.getByTestId("save-state")).toContainText("저장했습니다");
   }

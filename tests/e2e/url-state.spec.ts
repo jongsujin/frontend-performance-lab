@@ -16,7 +16,7 @@ test("링크·새로고침·뒤로/앞으로 이동이 동일 조건과 결과�
   expect(await page.locator("tbody tr").allTextContents()).toEqual(originalRows);
   await page.getByRole("button", { name: "데이터 탐색", exact: true }).click();
   await page.getByLabel("사용자 검색").fill("does-not-exist");
-  await page.getByRole("button", { name: "조건 적용", exact: true }).click();
+  await page.getByTestId("apply-conditions").click();
   await expect(page.getByTestId("filtered-count")).toHaveText("0건");
   await page.goBack();
   await expect(page.getByLabel("사용자 검색")).toHaveValue("user-00001");

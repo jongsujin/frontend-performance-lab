@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+
+test("예상 → 실제 실행 → 단계별 모형 → 후속 문제 → 재시도를 이어간다", async ({ page }) => {
+  await page.goto("/learn/microtasks");
+  await expect(page.getByRole("heading", { name: "Promise 안의 코드는 언제 실행될까요?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "실행하고 확인" })).toBeDisabled();
+  await expect(page.getByTestId("run-state")).toHaveCount(0);
+  const source = await readFile("src/features/learning/quiz/microtask-example.ts", "utf8");
+  expect(await page.getByRole("region", { name: "microtask-example.ts 코드", exact: true }).locator("code").textContent()).toBe(source);
+  await page.getByRole("radio", { name: "A → B → C", exact: true }).check();
+  await page.getByRole("button", { name: "실행하고 확인" }).click();
+  await expect(page.getByTestId("quiz-observed-output")).toHaveText("A → C → B");
+  await expect(page.getByTestId("quiz-feedback")).toContainText("예약된 콜백이 실행되는 시점");
+  await expect(page.getByRole("button", { name: "이전 단계" })).toBeDisabled();
+  await page.getByRole("button", { name: "다음 단계" }).click();
+  await expect(page.getByTestId("diagram-output")).toHaveText("A");
+  await page.getByRole("button", { name: "다음 단계" }).click();
+  await expect(page.getByTestId("diagram-queue")).toContainText("B 출력 콜백");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "다음 단계" }).click();
+  await expect(page.getByRole("button", { name: "다음 단계" })).toBeDisabled();
+  await expect(page.getByTestId("diagram-output")).toHaveText("A → C → B");
+  await page.getByRole("button", { name: "이전 단계" }).click();
+  await expect(page.getByText("5 / 6", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "같은 메인 스레드에서 실행된다", exact: true }).click();
+  await expect(page.getByTestId("quiz-check-feedback")).toContainText("예약 시점과 실행 위치");
+  await page.getByRole("button", { name: "다시 풀기" }).click();
+  await expect(page.getByTestId("quiz-observed-output")).toHaveCount(0);
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "실행하고 확인" })).toBeDisabled();
+});
+
+test("정답 해설과 모형을 모바일·키보드로 읽고 심화 실험은 필요할 때만 연다", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/learn/microtasks?count=100000&seed=43");
+  await expect(page.getByTestId("run-state")).toHaveCount(0);
+  const answer = page.getByRole("radio", { name: "A → C → B", exact: true });
+  await answer.focus(); await page.keyboard.press("Space");
+  await page.getByRole("button", { name: "실행하고 확인" }).click();
+  await expect(page.getByTestId("quiz-feedback")).toContainText("예상과 같아요");
+  await expect(page.getByText("개념 모형 · 시간 축척 없음", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "test-results/quiz-mobile.png", fullPage: true });
+  await page.getByText("심화 · 대용량 비교 실험", { exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "데이터 준비 완료" })).toBeVisible();
+  await expect(page.getByLabel("데이터 규모", { exact: true })).toHaveValue("100000");
+  await page.getByText("심화 · 대용량 비교 실험", { exact: true }).click();
+  await expect(page.getByTestId("run-state")).toHaveCount(0);
+});
