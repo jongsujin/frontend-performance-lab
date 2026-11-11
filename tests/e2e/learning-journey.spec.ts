@@ -13,8 +13,8 @@ for (const id of ["main-thread", "microtasks", "web-workers", "worker-transfer"]
     const mobile = id === "worker-transfer";
     if (mobile) await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    await page.locator(`a[href="/topics/${lesson.categoryId}"]`).click();
-    await expect(page).toHaveURL(`/topics/${lesson.categoryId}`);
+    await page.locator(`a[href="/topics/javascript"]`).click();
+    await expect(page).toHaveURL(`/topics/javascript`);
     await page.getByRole("region", { name: "소주제 목록" }).locator(`a[href="/learn/${id}"]`).click();
     await expect(page).toHaveURL(`/learn/${id}`);
     await openAdvanced(page);

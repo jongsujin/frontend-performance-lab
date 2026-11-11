@@ -36,8 +36,8 @@ test("홈에서 React 실습: 실제 독립 업데이트, 반복, 선택 예상�
   await expect(updater.getByTestId("count")).toHaveText("6");
   await expect(replace.getByTestId("observation")).toContainText("2회 실행 · 이전 1개 → 이후 2개");
   await expect(updater.getByTestId("observation")).toContainText("2회 실행 · 이전 3개 → 이후 6개");
-  await expect(replace.getByRole("status")).toContainText("관측과 달라요");
-  await expect(updater.getByRole("status")).toContainText("관측과 같아요");
+  await expect(replace.getByRole("status")).toContainText("예상한 수량과 다릅니다");
+  await expect(updater.getByRole("status")).toContainText("예상한 수량과 일치합니다");
   await expect(replace.getByTestId("substitution")).toHaveText(Array(3).fill("setCount(1 + 1); // 2로 바꾸기").join("\n"));
   await expect(updater.getByTestId("substitution")).toHaveText("3 + 1 → 4\n4 + 1 → 5\n5 + 1 → 6");
   // Editing a future prediction must not rewrite the observed attempt.

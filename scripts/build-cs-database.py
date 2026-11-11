@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "src/content/knowledge"
 OUTPUT = ROOT / "public/data/cs-knowledge.sqlite"
 PACKS = ("javascript-typescript", "react-frontend", "systems-web", "supplemental")
-EXPERIMENT_PATHS = {"/", "/experiments/main-thread", "/learn/main-thread", "/learn/microtasks", "/learn/web-workers", "/learn/worker-transfer"}
+EXPERIMENT_PATHS = {"/practice/react-state", "/practice/ticketing-requests", "/", "/experiments/main-thread", "/learn/main-thread", "/learn/microtasks", "/learn/web-workers", "/learn/worker-transfer"}
 
 
 def read_json(path):

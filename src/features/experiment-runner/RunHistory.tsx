@@ -46,7 +46,7 @@ export function RunHistory() {
   }
   return <>
     <LearningHeader />
-    <section className="dashboard-intro"><p className="eyebrow">LOCAL RUNS</p><h1>실행 기록</h1><p className="lead">기록은 이 브라우저에만 저장됩니다. 다른 기기·브라우저로 옮기려면 JSON·CSV를 다운로드하세요.</p></section>
+    <section className="dashboard-intro"><p className="eyebrow">LOCAL RUNS</p><h1>측정 기록</h1><p className="lead">정렬 비교 실험의 조건과 측정값을 이 브라우저에 저장합니다. 퀴즈·상황 풀이·React 상태 실습은 저장되지 않습니다. 기록은 JSON·CSV로 내려받을 수 있습니다.</p></section>
     <div className="history-actions"><button onClick={refresh} disabled={loading || working}>기록 다시 불러오기</button><button onClick={() => remove()} disabled={!entries.length || loading || working}>모든 기록 삭제</button></div>
     {loading && <p role="status">실행 기록을 불러오는 중…</p>}
     {error && <p role="alert">{error}</p>}

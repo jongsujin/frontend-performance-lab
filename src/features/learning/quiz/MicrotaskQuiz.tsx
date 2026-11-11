@@ -40,12 +40,12 @@ export function MicrotaskQuiz({ source, children }: { source: string; children: 
   const current = quizSteps[step];
   return <div className="quiz-page">
     <LearningHeader />
-    <nav className="breadcrumbs" aria-label="현재 위치"><Link href="/">CS 주제</Link><span>/</span><Link href="/topics/javascript-runtime">JavaScript 실행 모델</Link><span>/</span><span aria-current="page">이벤트 루프와 Microtask</span></nav>
+    <nav className="breadcrumbs" aria-label="현재 위치"><Link href="/#categories-title">주제별 학습</Link><span>/</span><Link href="/topics/javascript">JavaScript</Link><span>/</span><span aria-current="page">이벤트 루프와 Microtask</span></nav>
     <section className="quiz-intro"><p className="eyebrow">이벤트 루프와 Microtask</p><h1>Promise 안의 코드는 언제 실행될까요?</h1><p className="lead">출력 순서를 예상하고, 직접 실행한 뒤 이유를 확인해 보세요.</p></section>
 
-    <section className="quiz-concepts" aria-labelledby="quiz-concepts-title"><h2 id="quiz-concepts-title">지금 할 일과 나중에 할 일을 나누면</h2><p>다른 코드가 필요할 때 호출하도록 함수를 전달할 수 있습니다. 이렇게 전달한 함수를 콜백이라고 합니다.</p><p>이 예제의 Promise.resolve()는 결과가 이미 준비된 Promise를 만듭니다. 그래도 then에 전달한 함수는 그 자리에서 실행하지 않습니다. 이 예제에서는 현재 코드를 끝낸 뒤 예약한 함수를 실행합니다.</p><p className="learning-prerequisite">미리 알면 좋아요 · JavaScript 함수와 위에서 아래로 실행되는 코드</p></section>
+    <section className="quiz-concepts" aria-labelledby="quiz-concepts-title"><h2 id="quiz-concepts-title">지금 실행할 코드와 나중에 실행할 코드</h2><p>다른 작업이 끝난 뒤 호출하도록 미리 전달해 두는 함수를 콜백(Callback)이라고 합니다.</p><p>아래 예제의 Promise.resolve()는 이미 완료된 Promise를 반환하지만, .then()에 넘긴 콜백 함수를 그 자리에서 바로 실행하지는 않습니다. 현재 실행 중인 동기 코드를 끝까지 마친 뒤에야 예약해 둔 함수를 실행합니다.</p><p className="learning-prerequisite">미리 알면 좋아요 · JavaScript 함수와 위에서 아래로 실행되는 동기 코드</p></section>
 
-    <section className="quiz-question" aria-labelledby="quiz-question-title"><p className="eyebrow">01 · 퀴즈</p><h2 id="quiz-question-title">A로 시작하고, B를 예약하고, C로 끝내면?</h2><p>log는 글자를 화면에 모읍니다. 아래 함수를 한 번 호출하면 A, B, C는 어떤 순서로 모일까요?</p>
+    <section className="quiz-question" aria-labelledby="quiz-question-title"><p className="eyebrow">01 · 퀴즈</p><h2 id="quiz-question-title">A를 출력하고, B를 예약하고, C를 출력하면?</h2><p>log는 전달받은 글자를 순서대로 기록하는 함수입니다. 아래 함수를 한 번 호출하면 A, B, C는 어떤 순서로 기록될까요?</p>
       {!observed ? <>
         <CodeWindow filename="microtask-example.ts" source={source} />
         <fieldset className="quiz-choices" disabled={running}><legend>예상 출력 순서 (선택)</legend>{quizChoices.map((item, index) => <label key={item.label}><input type="radio" name="quiz-order" checked={choice === index} onChange={() => setChoice(index)} />{item.label}</label>)}</fieldset>

@@ -16,6 +16,12 @@ const links = crossLinks as Record<string, string[]>;
 export const concepts: ConceptNote[] = packs.flatMap((pack) => pack.concepts).map((concept) => ({ ...concept, relatedConceptIds: [...new Set([...concept.relatedConceptIds, ...(links[concept.id] ?? [])])] }));
 export const questions = packs.flatMap((pack) => pack.questions).sort((a, b) => a.sourceNumber - b.sourceNumber);
 export const scenarios = scenarioData as StudyScenario[];
+export const scenarioGroups = [
+  { id: "ticketing", title: "티켓팅", description: "비동기 요청 경쟁과 좌석 선택 상태 관리를 구분해 설계합니다.", scenarioIds: ["ticketing-requests", "seat-selection"] },
+  { id: "chatbot", title: "챗봇", description: "스트리밍 청크 파싱, 대화 전환 시 구독 정리, 안전한 렌더링을 설계합니다.", scenarioIds: ["chatbot-stream"] },
+  { id: "payment", title: "결제", description: "타임아웃 시 멱등성 재시도와 서버 기준 결제 확정 흐름을 다룹니다.", scenarioIds: ["booking-boundaries"] },
+  { id: "dashboard", title: "대시보드", description: "메인 스레드 연산 비용과 DOM 렌더링 병목을 나누어 진단합니다.", scenarioIds: ["large-dashboard"] },
+] as const;
 export const source = provenance;
 export const getConcept = (id: string) => concepts.find((concept) => concept.id === id);
 export const getQuestion = (id: string) => questions.find((question) => question.id === id);
