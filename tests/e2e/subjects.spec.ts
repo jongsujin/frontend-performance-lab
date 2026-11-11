@@ -12,17 +12,16 @@ test("기술 주제에서 개념·질문으로 이동하고 같은 주제로 돌
   await expect(page).toHaveURL("/topics/html");
 });
 
-test("모바일 주제 탐색에서 질문을 펼치고 실습을 직접 실행한다", async ({ page }) => {
+test("모바일 주제 탐색에서 실습을 직접 실행한다", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.locator('a.subject-card[href="/topics/javascript"]').click();
-  await page.locator(".subject-concept-list details").first().locator("summary").click();
-  await expect(page.locator(".subject-concept-list details").first().getByRole("link").first()).toBeVisible();
   await page.getByRole("region", { name: "소주제 목록" }).locator('a[href="/learn/microtasks"]').click();
   await page.getByRole("button", { name: "실행하고 확인" }).click();
   await expect(page.getByTestId("quiz-observed-output")).toHaveText("A → C → B");
   await page.goto("/topics/nextjs");
-  await expect(page.getByRole("heading", { name: "준비 중", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "처음부터 시작", exact: false }).click();
+  await expect(page).toHaveURL("/notes/next-introduction");
   for (const path of ["/", "/topics/javascript", "/topics/html", "/topics/react"]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

@@ -561,3 +561,33 @@ T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기�
 ### T30·T31 PR 전 통합 검증 (2026-11-11)
 
 agy의 학습 문구 수정까지 함께 보존했다. `npm run typecheck`, `npm run lint`, `npm run test -- --run`(18파일 90건), `npm run content:check`(197/49/5), `npm run test:content`(5건), `npm run build`(279경로), `git diff --check` 통과. `npm run test:e2e -- tests/e2e/subjects.spec.ts tests/e2e/home.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/learning.spec.ts tests/e2e/react-state.spec.ts tests/e2e/request-race.spec.ts tests/e2e/scenario.spec.ts tests/e2e/runs.spec.ts` production Chromium 35건 통과. 위 T30·T31의 커밋/PR 미수행 표기는 로컬 검토 시점의 상태이며 사용자 요청에 따라 이 변경을 개인 계정 jongsujin으로 커밋·push·PR 제출한다. 배포·병합·새 기준 성능 측정은 포함하지 않는다.
+
+## T32. 기초부터 원리·설계 적용까지의 단계별 커리큘럼 (2026-11-11)
+
+선행: T30·T31. 브랜치 `feat/progressive-curriculum`의 로컬 검토 작업.
+
+- [x] 11개 기술 주제에 시작하기 → 기초 익히기 → 원리 이해하기 → 설계에 적용하기와 시작 전 지식·다음 기술 진입 기준 제공. 심화는 접어서 선택하고 단계 잠금 없이 탐색
+- [x] 독자 집필 입문·기초 노트 43개 추가(HTML 4, CSS 4, JavaScript 13, TypeScript 4, React 5, Next.js 8, 보충 CS 5). 기존 49개 노트·197개 질문·6개 실제 실습·5개 상황 ID 및 본문 보존
+- [x] 각 새 노트의 짧은 설명·읽기 코드·확인 질문·힌트·예시 답변과 공식 참고 출처 제공. 노트별 추천 위치·이전/다음 읽기와 마지막 적용 단계 연결
+- [x] 모든 개념의 단일 단계 배치와 개념/실습/상황 참조 검증. SQLite에 동일 노트와 metadata.curriculum 내보내기, 기존 8개 콘텐츠 카테고리·테이블 스키마 유지
+- [x] Next.js 16 App Router 기준 읽기 학습과 별도 실행 환경의 경계를 표시. 단계별 직접 과제·자기 점검 기준을 제공하되 자동 채점·완료 저장을 주장하지 않음
+
+검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(20파일 111건), `npm run content:build`, `npm run content:check`(197/92/5), `npm run test:content`(6건), `npm run build`(322경로), `git diff --check`. `npm run test:e2e -- tests/e2e/curriculum.spec.ts tests/e2e/subjects.spec.ts tests/e2e/home.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/learning.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/react-state.spec.ts tests/e2e/request-race.spec.ts` production Chromium 31건 통과. 마지막 기초 예제 단순화·힌트·참고 링크 반영 뒤 content/SQLite/lint/build, 관련 단위 24건, curriculum/subjects E2E 5건 재통과. 추가로 curriculum의 JavaScript 입문 E2E 1건에서 데스크톱 캡처와 키보드 심화 펼치기 확인. 모바일 390px의 11개 주제와 시작 노트 가로 넘침 없음 확인. HTML 폼 label/required·DOM 클릭·CSS 박스 계산, JS 실제 예제 출력과 비동기 순서, TS 타입 검사, React 예제 실제 SSR을 검증했다.
+
+상세 범위·집필 출처·데이터 계약은 `docs/PROGRESSIVE_CURRICULUM.md`를 따른다. 기존 측정·저장·Worker·의존성·baseline은 변경하지 않았다. 새 자유 코드 실행기·서버 API·성능 측정·자동 학습 기록·커밋·push·PR·배포는 이번 로컬 검토에 포함하지 않는다.
+
+## T33. 반복 펼치기와 텍스트 링크 탐색 축소 (2026-11-11)
+
+- [x] 기술 페이지의 원리 단계·개별 질문 아코디언 제거. 모든 단계는 바로 표시하고 원리는 제목 중심의 간결한 목록으로 구성
+- [x] 과제 확인 기준·노트 심화 설명·생각할 단서·공식 출처·정렬 비교 방식 설명을 기본 노출. 예시 답변은 한 번의 공개 동작으로 통합
+- [x] 노트에서 관련 면접 질문 세 개와 핵심 답변을 바로 표시하고 추가 질문만 묶어 접기. 꼬리질문·참고자료가 필요할 때 상세 페이지로 이동
+- [x] 실습·설계 상황 이동을 용도·제목·설명이 보이는 카드로 통일하고 동일 실습 목적지 중복 제거. 관련 개념은 간결한 보조 링크로 제공
+- [x] 무거운 심화 실험·전체 실행 소스·환경 설정·원본 수치의 선택적 공개와 기존 실행/취소/저장 경계 유지
+
+검증: `npm run typecheck`, `npm run lint`, `npm run build`(322경로), `git diff --check` 통과. `npm run test:e2e -- tests/e2e/curriculum.spec.ts tests/e2e/subjects.spec.ts tests/e2e/home.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/learning.spec.ts tests/e2e/react-state.spec.ts tests/e2e/request-race.spec.ts tests/e2e/publish-review.spec.ts`에서 32건 통과, 옛 링크 이름을 찾던 React 이동 1건 중단 후 목적지 선택자로 수정하여 `npm run test:e2e -- tests/e2e/react-state.spec.ts --grep '상태 개념 노트'` 통과. 총 33개 고유 흐름 확인. `npm run test:e2e -- tests/e2e/knowledge.spec.ts tests/e2e/curriculum.spec.ts --grep '기본·심화|JavaScript 입문|각 주제'` 3건으로 화면 캡처·모바일/데스크톱 시각 검토 재확인. 새로운 정적 문구 전용 테스트는 추가하지 않았다.
+
+T32의 ‘심화는 접어서 선택’은 초기 구현 기록이며 T33에서 기본 노출로 변경한다. 학습 본문·콘텐츠 수·측정 로직·저장 계약·의존성 변경은 없다. 로컬 검토 브랜치에서 이어 작업하며 커밋·push·PR·배포는 수행하지 않았다.
+
+### T32·T33 PR 제출
+
+사용자의 로컬 검토 승인 후 두 작업을 함께 제출한다. 위의 커밋·push·PR 미수행 표기는 각 로컬 검토 시점의 기록이다. 커밋과 GitHub 작업은 개인 계정 jongsujin만 사용하며 배포·자동 병합은 수행하지 않는다.

@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "src/content/knowledge"
 OUTPUT = ROOT / "public/data/cs-knowledge.sqlite"
-PACKS = ("javascript-typescript", "react-frontend", "systems-web", "supplemental")
+PACKS = ("javascript-typescript", "react-frontend", "systems-web", "supplemental", "foundations")
 EXPERIMENT_PATHS = {"/practice/react-state", "/practice/ticketing-requests", "/", "/experiments/main-thread", "/learn/main-thread", "/learn/microtasks", "/learn/web-workers", "/learn/worker-transfer"}
 
 
@@ -39,6 +39,7 @@ def load_content(directory=CONTENT):
         "concepts": concepts,
         "scenarios": read_json(directory / "scenarios.json"),
         "experiments": read_json(directory / "experiment-links.json"),
+        "curriculum": read_json(directory.parent / "learning/curriculum-data.json"),
     }
 
 
@@ -87,6 +88,20 @@ def validate_content(data):
         require(len(note["pitfalls"]) >= 2, f"Missing pitfalls: {identity}")
         require(set(note["relatedConceptIds"]) <= concept_ids and identity not in note["relatedConceptIds"], f"Invalid concept links: {identity}")
         require(note["references"] and all(valid_url(ref["url"]) and ref["title"].strip() for ref in note["references"]), f"Invalid concept references: {identity}")
+    assigned = []
+    known_activities = {"main-thread", "microtasks", "web-workers", "worker-transfer", "react-state", "ticketing-requests"}
+    for subject, course in data["curriculum"].items():
+        require(course["prerequisite"].strip() and course["readyWhen"].strip(), f"Missing curriculum guidance: {subject}")
+        require([stage["id"] for stage in course["stages"]] == ["start", "basics", "principles", "application"], f"Invalid curriculum stages: {subject}")
+        require(course["stages"][0]["conceptIds"], f"Missing curriculum entry: {subject}")
+        for stage in course["stages"]:
+            assigned.extend(stage["conceptIds"])
+            require(set(stage["conceptIds"]) <= concept_ids, f"Unknown curriculum concept: {subject}")
+            require(set(stage["activityIds"]) <= known_activities, f"Unknown curriculum activity: {subject}")
+            require(set(stage["scenarioIds"]) <= scenario_ids, f"Unknown curriculum scenario: {subject}")
+        challenge = course["challenge"]
+        require(challenge["prompt"].strip() and len(challenge["criteria"]) >= 2, f"Missing curriculum challenge: {subject}")
+    require(len(assigned) == len(set(assigned)) and set(assigned) == concept_ids, "Curriculum must cover each concept exactly once")
     decision_ids, choice_ids = set(), set()
     for scenario in scenarios:
         require(scenario["conceptIds"] and set(scenario["conceptIds"]) <= concept_ids, f'Unknown scenario concept: {scenario["id"]}')
@@ -127,7 +142,7 @@ def build_snapshot(data, output=OUTPUT):
     try:
         with closing(sqlite3.connect(temporary)) as database, database:
             database.executescript((ROOT / "scripts/cs-schema.sql").read_text())
-            for key, value in {"schemaVersion": "1", "contentSha256": fingerprint(data), "source": encoded(data["source"]), "selfChecks": encoded({note["id"]: note["selfCheck"] for note in data["concepts"] if "selfCheck" in note})}.items():
+            for key, value in {"schemaVersion": "1", "contentSha256": fingerprint(data), "source": encoded(data["source"]), "curriculum": encoded(data["curriculum"]), "selfChecks": encoded({note["id"]: note["selfCheck"] for note in data["concepts"] if "selfCheck" in note})}.items():
                 database.execute("INSERT INTO metadata VALUES (?,?)", (key, value))
             for index, category in enumerate(data["categories"]):
                 database.execute("INSERT INTO categories VALUES (?,?,?,?)", (category["id"], category["title"], category["description"], index))
