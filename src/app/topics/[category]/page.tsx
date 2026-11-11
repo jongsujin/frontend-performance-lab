@@ -1,29 +1,32 @@
 import Link from "next/link";
-import { practices } from "../../../content/learning/practices";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getCategory, learningCategories, lessons, lessonPath } from "../../../content/learning/catalog";
+import { concepts, questionsForConcept } from "../../../content/knowledge/catalog";
+import { getSubject, subjectActivities, subjects, topicRouteIds } from "../../../content/learning/subjects";
 import { LearningHeader } from "../../../features/learning/LearningHeader";
 
 export const dynamicParams = false;
-export function generateStaticParams() { return learningCategories.map(({ id }) => ({ category: id })); }
+export function generateStaticParams() { return topicRouteIds.map(category => ({ category })); }
 type Props = { params: Promise<{ category: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const category = getCategory((await params).category);
-  return { title: `${category?.title ?? "CS 주제"} | Frontend Performance Lab` };
+  return { title: `${getSubject((await params).category)?.title ?? "CS 주제"} | Frontend Performance Lab` };
 }
 export default async function CategoryPage({ params }: Props) {
-  const category = getCategory((await params).category);
-  if (!category) notFound();
-  const availablePractices = practices.filter((practice) => practice.categoryId === category.id);
-  const available = lessons.filter((lesson) => lesson.categoryId === category.id);
+  const subject = getSubject((await params).category);
+  if (!subject) notFound();
+  const notes = subject.conceptIds.map(id => concepts.find(c => c.id === id)!);
+  const activities = subjectActivities(subject);
+  const next = subjects[subjects.indexOf(subject) + 1];
   return <main id="main"><LearningHeader />
-    <nav className="breadcrumbs" aria-label="현재 위치"><Link href="/">CS 주제</Link><span>/</span><span aria-current="page">{category.title}</span></nav>
-    <section className="catalog-intro"><p className="eyebrow">01 주제 선택 → 02 소주제 선택</p><h1>{category.title}</h1><p className="lead">{category.description}</p><p className="muted">소주제를 고르면 개념 설명부터 시작합니다. 상황에 적용해 예상하고, 실제 실행 결과를 읽은 뒤 다른 상황에도 적용해 보세요.</p></section>
-    <section className="lesson-list" aria-label="소주제 목록">{available.map((lesson, i) => <Link href={lessonPath(lesson.id)} className="lesson-card" key={lesson.id}>
-      <span className="lesson-number">{String(i + 1).padStart(2, "0")}</span><div><p className="eyebrow">{lesson.title}</p><h2>{lesson.question}</h2><p>{lesson.goal}</p><div className="concept-tags">{lesson.concepts.map((concept) => <span key={concept}>{concept}</span>)}</div></div><span className="card-action">개념부터 배우기 ↗</span>
-    </Link>)}{availablePractices.map((practice, i) => <Link href={practice.path} className="lesson-card" key={practice.id}><span className="lesson-number">{String(available.length + i + 1).padStart(2, "0")}</span><div><p className="eyebrow">작은 동작 실습 · {practice.title}</p><h2>{practice.question}</h2><p>{practice.goal}</p></div><span className="card-action">개념부터 배우기 ↗</span></Link>)}{category.planned.map((title) => <article className="lesson-card planned-lesson" key={title}><span className="lesson-number">…</span><div><span className="planned-tag">준비 중</span><h2>{title}</h2><p>아직 실행할 수 없는 소주제입니다.</p></div></article>)}</section>
-    {!available.length && !availablePractices.length && <aside className="catalog-notice"><h2>지금은 다른 주제부터 실험해 보세요.</h2><p>이 카테고리의 실험은 준비 중입니다. 현재 실행 가능한 주제는 JavaScript 실행 모델과 병렬 처리입니다.</p><Link href="/topics/javascript-runtime">JavaScript 소주제 보기 →</Link></aside>}
-    <footer><Link href="/">← 모든 CS 주제</Link><span>개념 → 상황 → 실험 → 설명과 재도전</span></footer>
+    <nav className="breadcrumbs" aria-label="현재 위치"><Link href="/#categories-title">주제별 학습</Link><span>/</span><span aria-current="page">{subject.title}</span></nav>
+    <section className="catalog-intro"><h1>{subject.title}</h1><p className="muted">개념 노트 {notes.length}개 · 직접 실습 {activities.length}개</p></section>
+    <nav className="subject-section-nav" aria-label="주제 안에서 이동">{!!notes.length && <a href="#subject-concepts">개념 노트 ({notes.length})</a>}{!!activities.length && <a href="#subject-activities">직접 실습 ({activities.length})</a>}</nav>
+    {!!notes.length && <section aria-labelledby="subject-concepts"><h2 id="subject-concepts">개념 노트</h2><div className="subject-concept-list">{notes.map((note, index) => {
+      const questions = questionsForConcept(note.id);
+      return <article key={note.id}><span className="subject-index">{String(index + 1).padStart(2, "0")}</span><div><h3><Link href={`/notes/${note.id}`}>{note.title} →</Link></h3><p>{note.summary}</p>{!!questions.length && <details><summary>관련 질문 {questions.length}개</summary><ul>{questions.map(q => <li key={q.id}><Link href={`/questions/${q.id}`}>{q.title} →</Link></li>)}</ul></details>}</div></article>;
+    })}</div></section>}
+    {!!activities.length && <section id="subject-activities" className="subject-activities" aria-label="소주제 목록"><h2>직접 실습</h2><div className="knowledge-list">{activities.map(activity => <article key={activity.id}><h3><Link href={activity.path}>{activity.title} →</Link></h3><p>{activity.description}</p></article>)}</div></section>}
+    {!notes.length && !activities.length && <aside className="catalog-notice"><h2>준비 중</h2><p>Next.js 전용 개념 노트와 실습은 준비 중입니다. SSR·CSR·라우팅과 전달 전략은 프론트엔드 설계 주제에서 먼저 살펴볼 수 있습니다.</p><Link href="/topics/engineering">라우팅·CSR·SSR·SEO와 전달 전략 보러 가기 →</Link></aside>}
+    <footer><Link href="/#categories-title">← 주제별 학습</Link>{next && <Link href={`/topics/${next.id}`}>{next.title} →</Link>}</footer>
   </main>;
 }

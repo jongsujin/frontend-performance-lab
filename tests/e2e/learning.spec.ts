@@ -41,7 +41,7 @@ async function run(page: Page): Promise<RunRecord> {
 
 test("학습은 질문·실험·결과·해설로 나뉘고 선택 사항은 접혀 있다", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "이벤트 루프와 Microtask ↗", exact: true }).click();
+  await page.getByRole("link", { name: "출력 순서 퀴즈 시작", exact: false }).click();
   await expect(page).toHaveURL("/learn/microtasks");
   await ready(page);
   await expect(page.locator(".prediction-panel input").first()).not.toBeVisible();
@@ -61,8 +61,8 @@ test("학습은 질문·실험·결과·해설로 나뉘고 선택 사항은 접
 
 test("카테고리에서 예상·실험·해석·조건 변경까지 학습한다", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /JavaScript 실행 모델.*소주제 보기/ }).click();
-  await page.getByRole("link", { name: /Promise로 감싸면 화면 멈춤이 해결될까요/ }).click();
+  await page.locator('a.subject-card[href="/topics/javascript"]').click();
+  await page.getByRole("region", { name: "소주제 목록" }).locator('a[href="/learn/microtasks"]').click();
   await expect(page).toHaveURL(/\/learn\/microtasks$/);
   await openAdvanced(page);
   await page.getByText("실행 전 예상해 보기", { exact: true }).click();
@@ -124,10 +124,10 @@ for (const id of ["main-thread", "web-workers"]) test(`${id} 소주제는 설정
 });
 
 test("준비 중인 주제에는 실행 링크가 없고 잘못된 소주제는 404다", async ({ page }) => {
-  await page.goto("/topics/rendering");
-  await expect(page.getByText("아직 실행할 수 없는 소주제입니다.").first()).toBeVisible();
+  await page.goto("/topics/nextjs");
+  await expect(page.getByText("Next.js 전용 개념 노트와 실습은 준비 중입니다.", { exact: false })).toBeVisible();
   expect(await page.locator('a[href^="/learn/"]').count()).toBe(0);
-  await page.getByRole("link", { name: "JavaScript 소주제 보기" }).click();
-  await expect(page).toHaveURL("/topics/javascript-runtime");
+  await page.getByRole("link", { name: "라우팅·CSR·SSR·SEO와 전달 전략", exact: false }).click();
+  await expect(page).toHaveURL("/topics/engineering");
   expect((await page.goto("/learn/missing-lesson"))?.status()).toBe(404);
 });
