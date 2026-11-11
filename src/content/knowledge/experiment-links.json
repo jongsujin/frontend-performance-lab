@@ -3,54 +3,68 @@
     {
       "href": "/learn/microtasks",
       "label": "Promise 출력 순서 퀴즈",
-      "reason": "짧은 고정 예제의 실제 출력과 단계별 개념 모형을 연결합니다."
+      "reason": "예제 코드의 실제 출력 결과와 마이크로태스크 큐 실행 순서를 단계별로 비교해 봅니다."
     }
   ],
   "js-event-loop": [
     {
       "href": "/learn/main-thread",
-      "label": "메인 스레드의 긴 계산",
-      "reason": "같은 정렬을 즉시 실행하거나 Promise 콜백에서 실행하고 화면 반응을 관찰합니다."
+      "label": "메인 스레드와 긴 계산",
+      "reason": "같은 정렬 작업을 동기와 Promise 콜백으로 실행하며 화면 반응성을 비교합니다."
     },
     {
       "href": "/learn/microtasks",
       "label": "Microtask 퀴즈와 심화 실험",
-      "reason": "예약된 콜백의 순서를 익힌 뒤 대용량 비교를 펼쳐 볼 수 있습니다."
+      "reason": "비동기 콜백의 실행 순서를 먼저 확인한 뒤 대용량 정렬 실험으로 확장해 볼 수 있습니다."
     }
   ],
   "os-process": [
     {
       "href": "/learn/web-workers",
-      "label": "브라우저 Worker로 계산 분리하기",
-      "reason": "브라우저에서 별도 실행 환경으로 계산을 옮깁니다. 운영체제 프로세스 관리 전체를 재현하는 실험은 아닙니다."
+      "label": "Web Worker로 계산 스레드 분리하기",
+      "reason": "무거운 연산을 별도 Worker 스레드로 옮겼을 때 메인 스레드 반응성과 완료 시간이 어떻게 달라지는지 확인합니다."
     }
   ],
   "algo-analysis": [
     {
       "href": "/experiments/main-thread",
-      "label": "입력 규모에 따른 정렬 비용 관찰",
-      "reason": "1만·10만·100만 건을 같은 조건에서 비교합니다. 유한한 측정만으로 알고리즘의 점근 복잡도를 증명하지는 않습니다."
+      "label": "데이터 규모별 정렬 시간 비교",
+      "reason": "1만·10만·100만 건 데이터를 같은 조건에서 정렬하며 입력 크기에 따른 소요 시간을 관찰합니다."
     }
   ],
   "react-performance": [
     {
       "href": "/experiments/main-thread",
-      "label": "계산 비용을 구분하는 출발점",
-      "reason": "동기·Promise·Worker의 계산과 전체 완료를 나눠 봅니다. React memo나 가상화 효과를 비교하는 실험은 아닙니다."
+      "label": "메인 스레드 연산 비용 측정하기",
+      "reason": "동기·Promise·Worker 방식의 계산 시간과 전체 완료 시간을 나누어 비교합니다."
     }
   ],
   "fe-windowing": [
     {
       "href": "/experiments/main-thread",
-      "label": "큰 데이터와 페이지당 100행 확인",
-      "reason": "데이터 탐색 탭에서 페이지네이션을 확인할 수 있습니다. 가상화 구현과의 성능 비교는 제공하지 않습니다."
+      "label": "대용량 데이터 탐색과 100행 페이지네이션",
+      "reason": "데이터 탐색 탭에서 전체 데이터를 100행 단위로 끊어 렌더링하는 페이지네이션 동작을 확인할 수 있습니다."
     }
   ],
   "fe-performance-observability": [
     {
       "href": "/experiments/main-thread",
-      "label": "원본 표본과 반복 측정",
-      "reason": "실행 환경·유효 표본·미수집 상태를 확인하고 JSON·CSV를 내려받아 지표를 해석합니다."
+      "label": "반복 측정과 원본 표본 데이터 확인",
+      "reason": "측정 환경과 유효 표본, 미수집 사유를 확인하고 결과를 JSON·CSV로 내려받아 분석할 수 있습니다."
+    }
+  ],
+  "react-effects": [
+    {
+      "href": "/practice/ticketing-requests",
+      "label": "티켓팅 요청 경쟁과 취소 실습",
+      "reason": "응답 지연 시간을 조절하며 오래된 응답 덮어쓰기, 최신 요청 확인, AbortSignal 취소를 직접 비교합니다."
+    }
+  ],
+  "js-network": [
+    {
+      "href": "/practice/ticketing-requests",
+      "label": "티켓팅 요청 경쟁과 취소 실습",
+      "reason": "응답 지연 시간을 조절하며 오래된 응답 덮어쓰기, 최신 요청 확인, AbortSignal 취소를 직접 비교합니다."
     }
   ]
 }
