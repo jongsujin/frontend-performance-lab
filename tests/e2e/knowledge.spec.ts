@@ -18,7 +18,7 @@ test("질문 검색과 개념 연결, 빈 검색 결과", async ({ page }) => {
 
 test("상황 선택의 해설과 기존 실험 연결, 초기화", async ({ page }) => {
   await page.goto("/scenarios/large-dashboard");
-  const next = page.getByRole("button", { name: "다음 장면" });
+  const next = page.getByRole("button", { name: "다음 질문" });
   await expect(next).toBeDisabled();
   for (let index = 0; index < 3; index++) {
     await page.locator(".scenario-options button").first().click();
@@ -26,7 +26,7 @@ test("상황 선택의 해설과 기존 실험 연결, 초기화", async ({ page
     if (index < 2) await next.click();
   }
   await expect(page.locator('.scenario-debrief a[href="/experiments/main-thread"]')).toBeVisible();
-  await page.getByRole("button", { name: "처음부터 생각하기" }).click();
+  await page.getByRole("button", { name: "처음부터 다시 풀기" }).click();
   await expect(next).toBeDisabled();
   await expect(page.getByTestId("scenario-feedback")).toHaveCount(0);
 });

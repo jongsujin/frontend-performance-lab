@@ -531,3 +531,33 @@ T23의 ‘미병합 라이브러리 미포함’은 당시 작업의 범위 기�
 검증: `npm run content:build`, `npm run content:check`(질문 197/개념 49/상황 4), `npm run test:content`(5건), `npm run typecheck`, `npm run lint`, `npm run test -- --run`(16파일 81건), `npm run build`(268개 정적 경로), `npm run test:e2e -- tests/e2e/knowledge.spec.ts tests/e2e/publish-review.spec.ts tests/e2e/react-state.spec.ts tests/e2e/quiz.spec.ts tests/e2e/scenario.spec.ts tests/e2e/home.spec.ts`(production Chromium 17건), `git diff --check` 통과.
 
 경계: 실행 코드·측정 구간·저장 스키마·실험/해설 버전·기존 baseline 수치와 공식 참고 URL은 변경하지 않는다. `algo-structures`의 개념 분리와 나머지 노트의 `selfCheck` 추가 확장은 별도 후속 항목으로 남긴다. 새 성능 측정·배포·블로그 발행은 포함하지 않는다.
+
+## T30. 학습 진입 정리와 서비스 설계·요청 경쟁 실습 (2026-11-11)
+
+선행: T25~T29. 로컬 검토 브랜치 `feat/clear-learning-entry`에서 진행했다.
+
+- [x] 제품명 유지, 홈 제목 ‘개념 · 판단 · 실험’과 Promise 출력 순서 CTA, 목적별 개념·상황 판단·직접 실험 경로로 정리. 중복 단계 안내 제거, 실행 가능/준비 중 주제 구분
+- [x] 홈과 상황 목록에서 티켓팅·챗봇·결제·대시보드 설계 주제 탐색. 기존 네 상황 ID/연결 보존, 챗봇 네 장면과 결제 확정 한 장면 추가, 18장면의 권장 답 위치 분산
+- [x] `/practice/ticketing-requests`: 날짜별 300/800/1500 ms 모의 지연, 고정 좌석, 빠른 날짜 변경. 응답 전체 반영/최신 번호·날짜 확인/이전 요청 취소+최신 확인을 같은 입력으로 비교
+- [x] 현재 날짜·응답 날짜·요청 번호·반영/무시/취소 타임라인, 선택 예상·적용 질문·초기화. 조건 변경/초기화/이탈의 타이머 취소와 세대로 오래된 완료 콜백 배제
+- [x] React·MDN·OWASP·Stripe 공식 본문을 읽고 신규 해설·예시 답안·모형 직접 집필. 실제 실험/읽기 전용 설계, 모의 네트워크/서버 보장을 구분. 출처 정책과 기존 전체 자료 검토의 경계를 `CS_CONTENT_CONTRACT.md`에 기록
+- [x] 질문 197개·개념 49개 보존, 상황 5개·관계 무결성과 동일 JSON의 SQLite 재생성. 측정 기록의 저장 대상 안내, 메뉴와 준비 중 fallback 교정
+
+검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run`(17파일 87건, 신규 결정적 요청 경쟁·같은 날짜 재요청·지연 snapshot·취소·reset/dispose 6건 포함), `npm run content:build`, `npm run content:check`(197/49/5), `npm run test:content`(5건), `npm run build`(270개 정적 경로), `npm run test:e2e -- tests/e2e/request-race.spec.ts tests/e2e/home.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/scenario.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/react-state.spec.ts tests/e2e/runs.spec.ts`(production Chromium 26건), `git diff --check` 통과. 최종 라디오 배치와 출처 링크 수정 뒤 content/build/typecheck/lint 및 `npm run test:e2e -- tests/e2e/request-race.spec.ts`(4건) 재검증. `request-race-desktop.png`, `request-race-mobile.png`를 열어 라디오·단일 열·가로 넘침 없음을 확인했다. 홈 390px screenshot과 Orca 브라우저 localhost 홈도 확인했다.
+
+경계: 새 실습은 모의 타이머 요청이며 실제 서버/API/공연/좌석 확보/결제/AI 모델을 호출하지 않는다. ms는 설정된 지연이고 성능 측정값이 아니다. 챗봇과 결제는 설계 판단 문제이며 실제 실행 데모로 표시하지 않는다. 시간 계측·runner·통계·Worker·저장 스키마·의존성·기존 baseline은 변경하지 않았다. 기존 197개 질문/49개 노트의 참조 구조를 점검했으나 전체 본문 전수 사실 검토로 주장하지 않는다. 전체 E2E·Chrome trace·새 기준 성능 수집·커밋·push·PR·배포·블로그 발행은 수행하지 않았다. 로컬 production preview `http://127.0.0.1:3100`을 사용자 검토용으로 유지한다.
+
+## T31. 기술별 학습으로 탐색 구조 통합 (2026-11-11)
+
+- [x] 홈의 개념/질문/실험별 병렬 진입을 기술별 학습으로 통합. HTML → CSS → JavaScript → TypeScript → React → Next.js 및 Network·Browser·설계·OS·알고리즘 제공. Next.js는 전용 콘텐츠가 없어 준비 중 표시
+- [x] 기술 페이지에서 개념 목록·접힌 연결 질문·실행 가능한 실습을 함께 탐색. 개념 상세의 설명/실습/질문 이동과 질문 상세의 기술 페이지 복귀 제공
+- [x] 기존 개념 49개는 정확히 하나의 기술 주제에 배치하고 기존 학습 실험 6개 모두 연결. 기존 상세 URL·이전 실험 분류 URL 보존. 티켓팅·챗봇·결제·대시보드 상황 경로 유지
+- [x] 전체 개념/질문 검색은 보조 메뉴, 측정 기록은 홈 하단으로 이동. 홈 대표 문구·기존 학습 본문·실험 로직·계측/저장 계약 보존
+
+검증: `npm run typecheck`, `npm run lint`, `npm run test -- --run src/content/learning/subjects.test.ts`(3건), `npm run build`(279경로), `git diff --check`. `npm run test:e2e -- tests/e2e/subjects.spec.ts tests/e2e/home.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/request-race.spec.ts` 18건 통과. 추가 `subjects/react-state/learning/home` 검증에서 13건 통과 후 옛 내비게이션을 찾던 2건 중단, 새 경로로 테스트 수정 후 `npm run test:e2e -- tests/e2e/learning.spec.ts --grep '학습은 질문|카테고리에서 예상'` 2건 통과. 총 28개 고유 브라우저 테스트 확인. 홈 데스크톱·390px와 JavaScript 주제 모바일 스크린샷 시각 확인.
+
+콘텐츠 추가 집필·기준 성능 수집·배포·커밋·PR은 수행하지 않았다. 기존 작업 브랜치 `feat/clear-learning-entry`에서 로컬 검토용으로 이어 작업한다.
+
+### T30·T31 PR 전 통합 검증 (2026-11-11)
+
+agy의 학습 문구 수정까지 함께 보존했다. `npm run typecheck`, `npm run lint`, `npm run test -- --run`(18파일 90건), `npm run content:check`(197/49/5), `npm run test:content`(5건), `npm run build`(279경로), `git diff --check` 통과. `npm run test:e2e -- tests/e2e/subjects.spec.ts tests/e2e/home.spec.ts tests/e2e/knowledge.spec.ts tests/e2e/learning-journey.spec.ts tests/e2e/learning.spec.ts tests/e2e/react-state.spec.ts tests/e2e/request-race.spec.ts tests/e2e/scenario.spec.ts tests/e2e/runs.spec.ts` production Chromium 35건 통과. 위 T30·T31의 커밋/PR 미수행 표기는 로컬 검토 시점의 상태이며 사용자 요청에 따라 이 변경을 개인 계정 jongsujin으로 커밋·push·PR 제출한다. 배포·병합·새 기준 성능 측정은 포함하지 않는다.
