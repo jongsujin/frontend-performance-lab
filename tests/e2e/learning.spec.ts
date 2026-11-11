@@ -123,11 +123,10 @@ for (const id of ["main-thread", "web-workers"]) test(`${id} 소주제는 설정
   await expect(page.getByTestId("learning-interpretation")).toBeVisible();
 });
 
-test("준비 중인 주제에는 실행 링크가 없고 잘못된 소주제는 404다", async ({ page }) => {
+test("Next.js는 읽기 학습으로 시작하고 잘못된 소주제는 404다", async ({ page }) => {
   await page.goto("/topics/nextjs");
-  await expect(page.getByText("Next.js 전용 개념 노트와 실습은 준비 중입니다.", { exact: false })).toBeVisible();
   expect(await page.locator('a[href^="/learn/"]').count()).toBe(0);
-  await page.getByRole("link", { name: "라우팅·CSR·SSR·SEO와 전달 전략", exact: false }).click();
-  await expect(page).toHaveURL("/topics/engineering");
+  await page.getByRole("link", { name: "처음부터 시작", exact: false }).click();
+  await expect(page).toHaveURL("/notes/next-introduction");
   expect((await page.goto("/learn/missing-lesson"))?.status()).toBe(404);
 });

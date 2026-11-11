@@ -1,0 +1,1685 @@
+{
+  "questions": [],
+  "concepts": [
+    {
+      "id": "html-first-page",
+      "categoryId": "html-css",
+      "title": "HTML로 첫 문서 만들기",
+      "summary": "HTML은 글과 버튼 같은 콘텐츠의 구조와 역할을 표시합니다.",
+      "why": "내용을 브라우저에 표시하는 가장 작은 문서부터 만들어 봅니다.",
+      "explanation": [
+        "HTML은 콘텐츠에 역할을 붙이는 마크업 언어입니다. <h1>은 큰 제목, <p>는 문단처럼 내용의 의미를 표시합니다. 태그의 모양을 외우기보다 어떤 내용을 담는지 먼저 살펴보세요.",
+        "보통 여는 태그와 닫는 태그 사이에 내용을 씁니다. <p>안녕하세요</p>는 하나의 문단입니다. 요소를 다른 요소 안에 넣을 때는 안쪽 요소부터 닫습니다.",
+        "문서의 head에는 제목 같은 정보를, body에는 화면에 보일 내용을 둡니다. 아래 내용을 index.html로 저장해 브라우저로 열어 보세요. 글자 색과 위치를 다루는 CSS는 다음 단계에서 배웁니다."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<!doctype html>\n<html lang=\"ko\">\n  <head><meta charset=\"utf-8\"><title>나의 첫 페이지</title></head>\n  <body><h1>공연 안내</h1><p>토요일에 만나요.</p></body>\n</html>",
+        "explanation": "브라우저 탭에는 나의 첫 페이지, 문서에는 공연 안내와 토요일에 만나요.가 표시됩니다."
+      },
+      "pitfalls": [
+        "제목 글자의 크기만 보고 의미와 무관한 제목 태그를 선택하지 않습니다.",
+        "head의 title과 body의 h1은 위치와 역할이 다릅니다."
+      ],
+      "checkQuestion": "탭 제목과 화면의 제목을 각각 바꾸려면 어디를 수정할까요?",
+      "selfCheck": {
+        "hint": "브라우저 탭의 제목과 문서 안에 표시할 내용을 나누어 보세요.",
+        "keyPoints": [
+          "HTML은 글과 버튼 같은 콘텐츠의 구조와 역할을 표시합니다.",
+          "브라우저 탭에는 나의 첫 페이지, 문서에는 공연 안내와 토요일에 만나요.가 표시됩니다."
+        ],
+        "exampleAnswer": "title은 탭 제목을, h1은 문서에 표시할 제목을 바꿉니다. body 안의 문단은 p로 표시합니다."
+      },
+      "relatedConceptIds": [
+        "html-semantics"
+      ],
+      "references": [
+        {
+          "title": "MDN · HTML 시작하기",
+          "url": "https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+        }
+      ]
+    },
+    {
+      "id": "html-content-basics",
+      "categoryId": "html-css",
+      "title": "제목·문단·목록으로 내용 나누기",
+      "summary": "내용의 계층은 제목으로, 여러 항목은 목록으로 표현합니다.",
+      "why": "공연 안내를 읽기 쉬운 문서 구조로 정리합니다.",
+      "explanation": [
+        "문서의 큰 제목 아래에 소제목과 본문을 놓으면 내용을 구분하기 쉽습니다. h1부터 h6는 제목의 깊이를 나타내며, 단순히 글자를 작게 만들기 위한 도구는 아닙니다.",
+        "여러 공연이나 준비물을 나열할 때는 ul 안에 li를 넣습니다. 순서 자체에 의미가 있다면 ol을 사용합니다. 줄바꿈 여러 개로 목록을 흉내 낼 필요가 없습니다.",
+        "아래 문서에서 준비물 제목은 h2이고 목록 항목은 li입니다. 항목을 추가하려면 li를 하나 더 넣습니다. 간격과 글자 크기는 CSS로 바꿀 수 있습니다."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<h1>공연 안내</h1>\n<p>입장은 오후 6시부터입니다.</p>\n<h2>준비물</h2>\n<ul><li>예매 내역</li><li>신분증</li></ul>",
+        "explanation": "준비물 두 개가 순서 없는 목록으로 표시됩니다."
+      },
+      "pitfalls": [
+        "제목 단계는 문서 구조에 맞춥니다.",
+        "li는 ul 또는 ol 같은 적절한 목록 부모 안에 둡니다."
+      ],
+      "checkQuestion": "입장 절차처럼 순서가 중요한 목록은 무엇으로 만들까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "내용의 계층은 제목으로, 여러 항목은 목록으로 표현합니다.",
+          "준비물 두 개가 순서 없는 목록으로 표시됩니다."
+        ],
+        "exampleAnswer": "ol 안에 각 단계를 li로 작성합니다. 준비물처럼 순서가 중요하지 않은 항목은 ul로 나타낼 수 있습니다."
+      },
+      "relatedConceptIds": [
+        "html-first-page"
+      ],
+      "references": [
+        {
+          "title": "MDN · HTML 시작하기",
+          "url": "https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+        }
+      ]
+    },
+    {
+      "id": "html-links-images",
+      "categoryId": "html-css",
+      "title": "링크와 이미지 넣기",
+      "summary": "링크는 목적지를, 이미지는 출처와 대체 설명을 지정합니다.",
+      "why": "공연 소개에서 상세 페이지로 이동하고 포스터의 의미를 전달합니다.",
+      "explanation": [
+        "a 요소의 href는 이동할 주소입니다. 사용자가 링크만 읽어도 목적지를 알 수 있도록 링크 텍스트를 적습니다. 동작 실행은 나중에 배울 button을 사용합니다.",
+        "img의 src는 이미지 주소이고 alt는 이미지가 전달하는 내용을 대신 설명합니다. 주변 글과 의미가 완전히 겹치는 장식용 이미지에는 빈 alt를 사용할 수 있습니다.",
+        "아래 poster.png는 문서와 같은 폴더에 준비해야 합니다. alt는 파일이 없어도 이미지를 만들어 주는 기능이 아니라 이미지 정보를 대신 전달하는 텍스트입니다."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<a href=\"/concerts\">공연 목록 보기</a>\n<img src=\"poster.png\" alt=\"11월 14일 오후 7시 재즈 공연 안내\">",
+        "explanation": "링크는 /concerts로 이동하며 포스터 파일은 별도로 필요합니다."
+      },
+      "pitfalls": [
+        "어떤 링크인지 알 수 없는 여기 클릭만 반복하지 않습니다.",
+        "alt에는 파일명만 적기보다 이미지의 역할을 설명합니다."
+      ],
+      "checkQuestion": "이미지 파일이 없어도 alt만 적으면 포스터가 표시될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "링크는 목적지를, 이미지는 출처와 대체 설명을 지정합니다.",
+          "링크는 /concerts로 이동하며 포스터 파일은 별도로 필요합니다."
+        ],
+        "exampleAnswer": "아닙니다. 실제 이미지는 src의 파일이 필요합니다. alt는 이미지를 볼 수 없거나 보조 기술을 사용하는 상황에서 의미를 전달합니다."
+      },
+      "relatedConceptIds": [
+        "html-content-basics"
+      ],
+      "references": [
+        {
+          "title": "MDN · HTML 시작하기",
+          "url": "https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+        }
+      ]
+    },
+    {
+      "id": "html-forms-basics",
+      "categoryId": "html-css",
+      "title": "입력창과 버튼으로 폼 만들기",
+      "summary": "label은 입력 목적을 설명하고 form은 제출할 입력을 묶습니다.",
+      "why": "이름 입력과 예매 요청의 기본 구조를 만듭니다.",
+      "explanation": [
+        "사용자에게 값을 받을 때 input을 사용합니다. 무엇을 적는 칸인지 label로 설명하고, for와 input의 id를 같게 연결하면 라벨을 눌러도 입력창에 초점이 갑니다.",
+        "form 안의 name은 제출 데이터의 이름입니다. id는 라벨 연결 등에 쓰는 문서 내 식별자라서 name과 역할이 다릅니다. required를 붙이면 브라우저의 기본 필수 입력 검사가 동작합니다.",
+        "아래 폼에는 서버가 연결되어 있지 않습니다. submit 버튼은 제출을 시작하지만 예매를 확정하지 않습니다. 실제 서비스에서는 서버가 입력과 권한을 다시 검사해야 합니다."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<form>\n  <label for=\"guest\">이름</label>\n  <input id=\"guest\" name=\"guest\" required>\n  <button type=\"submit\">예매 요청</button>\n</form>",
+        "explanation": "빈 입력으로 제출하면 기본 필수 입력 검사가 동작합니다. 예매 처리 서버는 포함하지 않습니다."
+      },
+      "pitfalls": [
+        "placeholder는 항상 보이는 label을 대신하지 않습니다.",
+        "브라우저 검사를 서버 입력 검증으로 간주하지 않습니다."
+      ],
+      "checkQuestion": "id와 name은 각각 어디에 쓰일까요?",
+      "selfCheck": {
+        "hint": "label이 연결할 식별자와 제출 데이터의 키를 구분해 보세요.",
+        "keyPoints": [
+          "label은 입력 목적을 설명하고 form은 제출할 입력을 묶습니다.",
+          "빈 입력으로 제출하면 기본 필수 입력 검사가 동작합니다. 예매 처리 서버는 포함하지 않습니다."
+        ],
+        "exampleAnswer": "id는 label의 for와 연결하고 문서 안에서 요소를 식별합니다. name은 폼 제출 데이터의 키가 됩니다."
+      },
+      "relatedConceptIds": [
+        "html-semantics"
+      ],
+      "references": [
+        {
+          "title": "MDN · 웹 폼 구조 (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form"
+        }
+      ]
+    },
+    {
+      "id": "css-first-rule",
+      "categoryId": "html-css",
+      "title": "CSS로 색과 글자 바꾸기",
+      "summary": "CSS는 선택한 HTML 요소에 스타일 규칙을 적용합니다.",
+      "why": "문서의 내용은 유지한 채 표현을 바꾸는 첫 규칙을 작성합니다.",
+      "explanation": [
+        "HTML이 콘텐츠의 구조를 정한다면 CSS는 그 표현을 정합니다. h1을 선택해 색을 바꿔도 제목이라는 HTML의 역할은 유지됩니다.",
+        "CSS 규칙은 선택자와 선언으로 구성됩니다. h1 { color: navy; }에서 h1은 적용 대상이고 color는 속성, navy는 값입니다. 선언이 여러 개라면 세미콜론으로 구분합니다.",
+        "아래 규칙은 HTML의 style 요소 안에 넣어 사용할 수 있습니다. 별도 .css 파일로 작성한다면 HTML에서 link 요소로 연결해야 합니다. 먼저 한 속성만 바꿔 화면 차이를 확인하세요."
+      ],
+      "example": {
+        "language": "css",
+        "code": "h1 {\n  color: navy;\n  font-size: 32px;\n}",
+        "explanation": "h1 제목의 글자색과 크기를 바꿉니다. HTML과 연결해야 효과가 있습니다."
+      },
+      "pitfalls": [
+        "CSS만 작성하고 HTML에서 불러오지 않으면 적용되지 않습니다.",
+        "선언의 속성과 값 사이에는 콜론을 씁니다."
+      ],
+      "checkQuestion": "제목의 글자색만 바꾸려면 어떤 선언을 수정할까요?",
+      "selfCheck": {
+        "hint": "CSS 선언에서 속성과 값을 나누어 읽어 보세요.",
+        "keyPoints": [
+          "CSS는 선택한 HTML 요소에 스타일 규칙을 적용합니다.",
+          "h1 제목의 글자색과 크기를 바꿉니다. HTML과 연결해야 효과가 있습니다."
+        ],
+        "exampleAnswer": "color 선언을 수정합니다. 제목의 내용은 HTML에서, 표현은 CSS에서 바꿉니다."
+      },
+      "relatedConceptIds": [
+        "html-first-page"
+      ],
+      "references": [
+        {
+          "title": "MDN · CSS 기초 교육과정 (영문)",
+          "url": "https://developer.mozilla.org/en-US/curriculum/core/css-fundamentals/"
+        }
+      ]
+    },
+    {
+      "id": "css-selectors-basics",
+      "categoryId": "html-css",
+      "title": "클래스로 스타일 적용 대상 고르기",
+      "summary": "클래스 선택자는 같은 스타일을 적용할 요소를 묶습니다.",
+      "why": "모든 버튼 대신 특정 버튼에만 스타일을 적용합니다.",
+      "explanation": [
+        "button 선택자는 문서의 모든 button 요소를 대상으로 합니다. 일부 요소만 고르려면 HTML의 class에 이름을 적고 CSS에서 그 이름 앞에 점을 붙입니다.",
+        "<button class=\"primary\">의 스타일은 .primary로 선택합니다. 클래스 이름은 같은 스타일이 필요한 여러 요소에 반복해서 사용할 수 있습니다.",
+        "요소 하나에는 여러 클래스를 줄 수 있습니다. 먼저 어떤 요소가 선택되는지 확인한 뒤 규칙이 충돌할 때의 우선순위를 배우는 편이 좋습니다. 자세한 충돌 규칙은 캐스케이드 노트로 이어집니다."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<style>.primary { background: navy; color: white; }</style>\n<button class=\"primary\">예매하기</button>\n<button>취소</button>",
+        "explanation": "primary 클래스가 있는 첫 버튼에만 지정한 배경색과 글자색이 적용됩니다."
+      },
+      "pitfalls": [
+        "클래스 선택자의 점은 CSS에서 쓰고 HTML class 값에는 넣지 않습니다.",
+        "id를 여러 요소에 반복해서 스타일 그룹으로 사용하지 않습니다."
+      ],
+      "checkQuestion": "같은 강조 스타일을 버튼 두 개에 적용하려면 어떻게 할까요?",
+      "selfCheck": {
+        "hint": "HTML의 class 이름과 CSS 선택자의 점을 비교해 보세요.",
+        "keyPoints": [
+          "클래스 선택자는 같은 스타일을 적용할 요소를 묶습니다.",
+          "primary 클래스가 있는 첫 버튼에만 지정한 배경색과 글자색이 적용됩니다."
+        ],
+        "exampleAnswer": "두 버튼에 primary 클래스를 주고 .primary 규칙 하나를 공유합니다. 어떤 규칙이 이기는지는 이후 캐스케이드에서 다룹니다."
+      },
+      "relatedConceptIds": [
+        "html-cascade"
+      ],
+      "references": [
+        {
+          "title": "MDN · CSS 기초 교육과정 (영문)",
+          "url": "https://developer.mozilla.org/en-US/curriculum/core/css-fundamentals/"
+        }
+      ]
+    },
+    {
+      "id": "css-spacing-basics",
+      "categoryId": "html-css",
+      "title": "안쪽 여백과 바깥 간격 구분하기",
+      "summary": "padding은 상자 안쪽 여백이고 margin은 바깥 간격입니다.",
+      "why": "버튼의 누를 영역과 버튼 사이의 거리를 따로 조절합니다.",
+      "explanation": [
+        "상자 안의 글자가 테두리에 너무 붙었다면 padding을 늘립니다. 이 여백은 콘텐츠와 테두리 사이에 생깁니다.",
+        "상자 바깥에서 다른 요소와 떨어뜨릴 때는 margin을 사용합니다. 버튼 사이 margin을 늘려도 버튼 자체의 누를 영역이 그만큼 넓어지지는 않습니다.",
+        "width와 padding을 함께 지정할 때는 전체 너비가 예상과 달라질 수 있습니다. border-box는 지정한 너비 안에 padding과 border를 포함합니다. margin 상쇄 같은 예외는 기본 차이를 익힌 다음 읽어도 됩니다."
+      ],
+      "example": {
+        "language": "css",
+        "code": ".reserve {\n  box-sizing: border-box;\n  width: 160px;\n  padding: 16px;\n  margin-bottom: 16px;\n}",
+        "explanation": "reserve 클래스의 안쪽 여백과 아래쪽 바깥 간격을 각각 지정합니다."
+      },
+      "pitfalls": [
+        "margin을 늘린 만큼 버튼의 클릭 영역이 커지지는 않습니다.",
+        "지정한 width가 어떤 영역의 너비인지 box-sizing을 확인합니다."
+      ],
+      "checkQuestion": "버튼 글자 주변의 누를 영역을 넓히려면 무엇을 바꿀까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "padding은 상자 안쪽 여백이고 margin은 바깥 간격입니다.",
+          "reserve 클래스의 안쪽 여백과 아래쪽 바깥 간격을 각각 지정합니다."
+        ],
+        "exampleAnswer": "padding을 늘립니다. 다른 버튼과의 바깥 간격은 margin 또는 부모의 gap으로 조절할 수 있습니다."
+      },
+      "relatedConceptIds": [
+        "html-box"
+      ],
+      "references": [
+        {
+          "title": "MDN · 박스 모델 소개 (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"
+        }
+      ]
+    },
+    {
+      "id": "css-layout-basics",
+      "categoryId": "html-css",
+      "title": "Flexbox로 요소 나란히 놓기",
+      "summary": "부모에 display: flex를 주면 자식 요소를 한 축으로 배치할 수 있습니다.",
+      "why": "버튼 두 개를 나란히 놓고 일정한 간격을 만듭니다.",
+      "explanation": [
+        "일반적인 블록 요소는 위에서 아래로 쌓입니다. 자식들을 나란히 배치하려면 이들을 감싸는 부모에 display: flex를 줍니다.",
+        "기본 flex-direction은 row입니다. gap은 자식 사이 간격을 정합니다. 버튼마다 여백을 따로 계산하는 대신 부모에서 간격을 관리할 수 있습니다.",
+        "flex-wrap: wrap을 지정하면 공간이 부족할 때 여러 줄로 넘어갈 수 있습니다. 가로·세로 정렬과 Grid 비교는 레이아웃 원리 노트에서 이어갑니다."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<style>\n.actions { display: flex; flex-wrap: wrap; gap: 16px; }\n</style>\n<div class=\"actions\">\n  <button>이전</button><button>다음</button>\n</div>",
+        "explanation": "actions 부모가 버튼 두 개의 배치와 사이 간격을 관리합니다."
+      },
+      "pitfalls": [
+        "display: flex는 배치할 자식이 아니라 그 부모에 지정합니다.",
+        "모든 자식 너비를 고정하면 작은 화면에서 넘칠 수 있습니다."
+      ],
+      "checkQuestion": "버튼을 세로로 쌓으려면 어떤 설정을 추가할까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "부모에 display: flex를 주면 자식 요소를 한 축으로 배치할 수 있습니다.",
+          "actions 부모가 버튼 두 개의 배치와 사이 간격을 관리합니다."
+        ],
+        "exampleAnswer": "부모에 flex-direction: column을 추가합니다. gap은 자식 사이 간격으로 계속 동작합니다."
+      },
+      "relatedConceptIds": [
+        "html-layout"
+      ],
+      "references": [
+        {
+          "title": "MDN · Flexbox (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+        }
+      ]
+    },
+    {
+      "id": "js-first-run",
+      "categoryId": "javascript",
+      "title": "JavaScript의 역할과 첫 실행",
+      "summary": "JavaScript는 값을 계산하고 사용자 행동에 따라 화면을 바꿉니다.",
+      "why": "화면의 버튼이 동작하는 코드를 읽기 전에 실행과 결과 확인부터 익힙니다.",
+      "explanation": [
+        "HTML로 버튼을 표시하고 CSS로 꾸밀 수 있습니다. 버튼을 눌렀을 때 수량을 늘리는 동작은 JavaScript로 작성할 수 있습니다.",
+        "브라우저 개발자 도구의 Console에서 짧은 식을 실행할 수 있습니다. console.log는 결과를 콘솔에 기록합니다. 페이지 본문의 글자를 자동으로 바꾸는 함수는 아닙니다.",
+        "아래 예제를 콘솔에서 실행하면 계산 결과가 나옵니다. 이후 결과를 이름에 저장하는 변수와 값을 바꾸는 방법을 배웁니다. 오류가 나면 메시지와 문제가 발생한 줄부터 살펴보세요."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "console.log(2 + 3); // 5",
+        "explanation": "2와 3의 합인 5를 콘솔에 기록합니다."
+      },
+      "pitfalls": [
+        "콘솔 출력과 웹 페이지에 표시되는 내용은 다릅니다.",
+        "예제의 // 뒤는 실행하지 않는 설명 주석입니다."
+      ],
+      "checkQuestion": "console.log(2 + 3)을 실행하면 페이지 본문의 글자가 바뀔까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "JavaScript는 값을 계산하고 사용자 행동에 따라 화면을 바꿉니다.",
+          "2와 3의 합인 5를 콘솔에 기록합니다."
+        ],
+        "exampleAnswer": "콘솔에 5가 출력됩니다. 페이지 내용을 바꾸려면 이후에 배울 DOM 조작이나 React 화면 갱신이 필요합니다."
+      },
+      "relatedConceptIds": [],
+      "references": [
+        {
+          "title": "MDN · JavaScript란? (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript"
+        }
+      ]
+    },
+    {
+      "id": "js-variables-basics",
+      "categoryId": "javascript",
+      "title": "변수와 상수에 값 저장하기",
+      "summary": "let은 다시 대입할 이름에, const는 다시 대입하지 않을 이름에 사용합니다.",
+      "why": "현재 수량을 저장하고 한 개 증가시키는 코드를 작성합니다.",
+      "explanation": [
+        "값에 이름을 붙이면 계산 결과를 다음 줄에서 사용할 수 있습니다. let count = 1은 count라는 이름을 만들고 숫자 1을 넣습니다.",
+        "count = count + 1은 오른쪽의 현재 값에 1을 더한 뒤 다시 대입합니다. 수학의 등식이라기보다 값을 저장하는 명령입니다.",
+        "const는 같은 이름에 다른 값을 다시 대입할 수 없습니다. 객체 내부의 변경까지 모두 막는다는 뜻은 아니며 그 차이는 객체와 참조 단계에서 배웁니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "let count = 1;\ncount = count + 1;\nconst price = 5000;\nconsole.log(count * price); // 10000",
+        "explanation": "수량은 2가 되고 가격과 곱한 결과는 10000입니다."
+      },
+      "pitfalls": [
+        "=는 대입이며 같은지 비교하는 연산자가 아닙니다.",
+        "const를 모든 값이 영원히 바뀌지 않는다는 의미로 해석하지 않습니다."
+      ],
+      "checkQuestion": "수량이 증가하는 count와 고정 가격 price에는 각각 어떤 선언을 쓸까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "let은 다시 대입할 이름에, const는 다시 대입하지 않을 이름에 사용합니다.",
+          "수량은 2가 되고 가격과 곱한 결과는 10000입니다."
+        ],
+        "exampleAnswer": "재대입하는 count에는 let을, 재대입하지 않는 price에는 const를 사용할 수 있습니다."
+      },
+      "relatedConceptIds": [
+        "js-values"
+      ],
+      "references": [
+        {
+          "title": "MDN · 필요한 정보를 저장하기 — 변수",
+          "url": "https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/Variables"
+        }
+      ]
+    },
+    {
+      "id": "js-types-basics",
+      "categoryId": "javascript",
+      "title": "숫자·문자열·불리언 구분하기",
+      "summary": "숫자 계산, 글자 표현, 참과 거짓은 서로 다른 값의 종류입니다.",
+      "why": "입력값 12와 문자열 12가 계산에서 다르게 동작하는 이유를 살펴봅니다.",
+      "explanation": [
+        "12는 숫자이고 따옴표로 감싼 \"12\"는 문자열입니다. true와 false는 조건의 결과를 표현하는 불리언입니다. 처음에는 이 세 가지 값부터 익혀도 됩니다.",
+        "+는 숫자끼리 만나면 덧셈을 하지만 문자열과 만나면 글자를 이어 붙일 수 있습니다. 입력창에서 읽은 값은 보통 문자열이므로 숫자 계산을 하기 전에 변환이 필요한 경우가 있습니다.",
+        "Number(\"12\")는 문자열을 숫자로 바꾸는 표현입니다. 변환이 언제나 유효한 숫자를 만드는 것은 아닙니다. 이번에는 값의 종류를 구분하고, 잘못된 입력을 검증하는 방법은 값과 타입 원리 노트에서 이어갑니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "console.log(12 + 1); // 13\nconsole.log(\"12\" + 1); // \"121\"\nconsole.log(Number(\"12\") + 1); // 13\nconsole.log(12 === 12); // true",
+        "explanation": "같아 보이는 12도 숫자인지 문자열인지에 따라 +의 결과가 달라집니다."
+      },
+      "pitfalls": [
+        "따옴표로 감싼 숫자를 숫자 타입과 동일하게 보지 않습니다.",
+        "Number 변환만으로 입력 검증이 끝났다고 판단하지 않습니다."
+      ],
+      "checkQuestion": "\"12\" + 1과 Number(\"12\") + 1은 각각 무엇일까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "숫자 계산, 글자 표현, 참과 거짓은 서로 다른 값의 종류입니다.",
+          "같아 보이는 12도 숫자인지 문자열인지에 따라 +의 결과가 달라집니다."
+        ],
+        "exampleAnswer": "앞의 결과는 문자열 \"121\"이고 뒤의 결과는 숫자 13입니다. 앞에서는 문자열 연결, 뒤에서는 숫자 덧셈이 일어납니다."
+      },
+      "relatedConceptIds": [
+        "js-values"
+      ],
+      "references": [
+        {
+          "title": "MDN · Strings (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Strings"
+        }
+      ]
+    },
+    {
+      "id": "js-conditions-basics",
+      "categoryId": "javascript",
+      "title": "조건에 따라 실행 나누기",
+      "summary": "if는 조건이 참일 때 실행할 코드를 고릅니다.",
+      "why": "남은 좌석이 있는지에 따라 안내를 바꿉니다.",
+      "explanation": [
+        "프로그램은 입력에 따라 다른 행동을 해야 합니다. if의 괄호 안에 조건을 쓰고, 조건이 참일 때 실행할 코드를 중괄호 안에 씁니다.",
+        "seats > 0은 남은 좌석이 0보다 많은지 비교합니다. 결과가 true이면 첫 블록을 실행하고, false이면 else 블록을 실행합니다.",
+        "같은지 비교할 때는 ===를 사용할 수 있습니다. 처음에는 조건을 하나씩 명확하게 적어 보고, 여러 조건을 합치는 &&와 ||는 익숙해진 뒤 확장하세요."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const seats = 2;\nif (seats > 0) {\n  console.log(\"예매 가능\");\n} else {\n  console.log(\"매진\");\n}",
+        "explanation": "seats가 2이므로 예매 가능을 출력합니다. 0으로 바꾸면 매진을 출력합니다."
+      },
+      "pitfalls": [
+        "비교 ===와 대입 =를 혼동하지 않습니다.",
+        "조건과 관계없이 항상 실행할 코드를 실수로 분기 안에 넣지 않습니다."
+      ],
+      "checkQuestion": "seats를 0으로 바꾸면 어느 블록이 실행될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "if는 조건이 참일 때 실행할 코드를 고릅니다.",
+          "seats가 2이므로 예매 가능을 출력합니다. 0으로 바꾸면 매진을 출력합니다."
+        ],
+        "exampleAnswer": "0 > 0은 false이므로 else 블록이 실행되어 매진을 출력합니다."
+      },
+      "relatedConceptIds": [],
+      "references": [
+        {
+          "title": "MDN · Conditionals (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals"
+        }
+      ]
+    },
+    {
+      "id": "js-loops-basics",
+      "categoryId": "javascript",
+      "title": "반복문으로 여러 값 처리하기",
+      "summary": "반복문은 같은 처리를 여러 항목에 적용합니다.",
+      "why": "좌석 번호를 하나씩 출력하면서 반복의 순서를 익힙니다.",
+      "explanation": [
+        "비슷한 코드를 여러 줄 복사하는 대신 반복문을 사용할 수 있습니다. for에서는 시작 값, 계속할 조건, 한 번 실행한 뒤의 변경을 지정합니다.",
+        "아래 코드는 i를 1로 시작하고 i가 3 이하인 동안 본문을 실행합니다. 한 번 실행한 뒤 i를 1 늘리고 조건을 다시 확인합니다.",
+        "조건이 언젠가 거짓이 되도록 만들어야 합니다. 계속 참인 반복문에서 오래 계산하면 화면이 반응하지 않을 수 있습니다. 긴 작업의 영향은 원리 단계의 메인 스레드 실험에서 확인합니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "for (let i = 1; i <= 3; i = i + 1) {\n  console.log(i);\n}",
+        "explanation": "1, 2, 3을 차례로 출력합니다. i가 4가 되면 조건이 거짓이라 끝납니다."
+      },
+      "pitfalls": [
+        "종료 조건이나 증가 처리를 빠뜨리면 반복이 끝나지 않을 수 있습니다.",
+        "<=와 <의 차이로 마지막 항목이 달라질 수 있습니다."
+      ],
+      "checkQuestion": "조건을 i < 3으로 바꾸면 어떤 값이 출력될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "반복문은 같은 처리를 여러 항목에 적용합니다.",
+          "1, 2, 3을 차례로 출력합니다. i가 4가 되면 조건이 거짓이라 끝납니다."
+        ],
+        "exampleAnswer": "1과 2만 출력합니다. i가 3이 되는 순간 조건이 거짓이 되어 본문을 실행하지 않습니다."
+      },
+      "relatedConceptIds": [],
+      "references": [
+        {
+          "title": "MDN · Loops (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops"
+        }
+      ]
+    },
+    {
+      "id": "js-functions-basics",
+      "categoryId": "javascript",
+      "title": "함수에 입력을 주고 결과 받기",
+      "summary": "함수는 반복해서 사용할 작업을 이름으로 묶습니다.",
+      "why": "가격 계산을 여러 곳에서 같은 규칙으로 수행합니다.",
+      "explanation": [
+        "함수는 입력을 받아 작업을 수행하도록 묶은 코드입니다. function total(price, count)의 price와 count는 함수를 부를 때 받을 값의 이름입니다.",
+        "total(5000, 2)처럼 괄호 안에 값을 넣어 호출합니다. return은 계산한 값을 호출한 곳으로 돌려줍니다. 콘솔에 출력하는 것과 결과를 반환하는 것은 다릅니다.",
+        "아래 함수는 호출할 때마다 받은 가격과 수량으로 계산합니다. 먼저 입력과 반환값이 있는 작은 함수를 만든 뒤 함수 전달과 클로저를 배우면 연결하기 쉽습니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "function total(price, count) {\n  return price * count;\n}\nconst amount = total(5000, 2);\nconsole.log(amount); // 10000",
+        "explanation": "total은 계산 결과를 반환하고 console.log가 그 결과를 출력합니다."
+      },
+      "pitfalls": [
+        "함수 이름만 적는 것과 괄호로 호출하는 것은 다릅니다.",
+        "console.log로 출력했다고 호출자가 그 값을 반환받는 것은 아닙니다."
+      ],
+      "checkQuestion": "함수 안에서 return을 없애고 출력만 하면 amount에 계산 결과가 들어갈까요?",
+      "selfCheck": {
+        "hint": "콘솔에 출력하는 일과 호출자에게 값을 돌려주는 일을 나누어 생각하세요.",
+        "keyPoints": [
+          "함수는 반복해서 사용할 작업을 이름으로 묶습니다.",
+          "total은 계산 결과를 반환하고 console.log가 그 결과를 출력합니다."
+        ],
+        "exampleAnswer": "일반 함수가 return 없이 끝나면 반환값은 undefined입니다. 계산 결과를 호출자가 쓰려면 return으로 돌려줘야 합니다."
+      },
+      "relatedConceptIds": [
+        "js-scope"
+      ],
+      "references": [
+        {
+          "title": "MDN · Functions (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions"
+        }
+      ]
+    },
+    {
+      "id": "js-arrays-basics",
+      "categoryId": "javascript",
+      "title": "배열로 목록 다루기",
+      "summary": "배열은 순서가 있는 여러 값을 하나로 묶습니다.",
+      "why": "선택한 좌석 목록을 저장하고 각 항목을 읽습니다.",
+      "explanation": [
+        "배열은 대괄호 안에 여러 값을 나열합니다. 첫 번째 항목의 번호인 인덱스는 0부터 시작합니다. seats[0]은 첫 번째 좌석입니다.",
+        "length는 항목 수를 알려 줍니다. for...of를 사용하면 배열의 각 값을 차례로 받을 수 있습니다. 항목 번호가 필요한 경우와 값만 필요한 경우를 구분해 보세요.",
+        "배열을 바꾸는 방법과 새 배열을 만드는 방법은 다릅니다. 이번에는 읽기와 순회를 먼저 익히고, 복사와 불변 갱신은 뒤에서 비교합니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const seats = [\"A1\", \"A2\"];\nconsole.log(seats[0]); // A1\nconsole.log(seats.length); // 2\nfor (const seat of seats) console.log(seat);",
+        "explanation": "처음 두 줄은 첫 항목과 항목 수를 출력하고, 반복문은 A1과 A2를 순서대로 출력합니다."
+      },
+      "pitfalls": [
+        "첫 인덱스를 1로 생각하면 첫 항목을 건너뜁니다.",
+        "항목 개수와 마지막 인덱스는 1 차이가 납니다."
+      ],
+      "checkQuestion": "seats[1]과 seats.length는 각각 무엇일까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "배열은 순서가 있는 여러 값을 하나로 묶습니다.",
+          "처음 두 줄은 첫 항목과 항목 수를 출력하고, 반복문은 A1과 A2를 순서대로 출력합니다."
+        ],
+        "exampleAnswer": "seats[1]은 두 번째 값인 A2이고 length는 전체 항목 수인 2입니다."
+      },
+      "relatedConceptIds": [
+        "js-collections"
+      ],
+      "references": [
+        {
+          "title": "MDN · Arrays (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays"
+        }
+      ]
+    },
+    {
+      "id": "js-objects-basics",
+      "categoryId": "javascript",
+      "title": "객체로 관련 정보 묶기",
+      "summary": "객체는 이름이 붙은 프로퍼티로 관련 값을 묶습니다.",
+      "why": "한 좌석의 번호와 가격을 서로 연결해 보관합니다.",
+      "explanation": [
+        "좌석 번호와 가격을 따로 저장하면 어느 가격이 어느 좌석의 것인지 헷갈릴 수 있습니다. 객체는 관련 값을 하나로 묶고 각 값에 이름을 붙입니다.",
+        "중괄호 안에 프로퍼티 이름과 값을 콜론으로 연결합니다. seat.id는 seat 객체의 id 프로퍼티를 읽습니다. 배열처럼 순서로 찾는 방식과 다릅니다.",
+        "객체의 특정 프로퍼티를 바꿀 수도 있습니다. const로 선언한 객체의 내용 변경과 변수 재대입의 차이, 같은 객체를 공유하는 문제는 원리 단계에서 이어갑니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const seat = { id: \"A1\", price: 5000 };\nconsole.log(seat.id); // A1\nconsole.log(seat.price * 2); // 10000",
+        "explanation": "한 객체에서 좌석 번호와 가격을 각각 이름으로 읽습니다."
+      },
+      "pitfalls": [
+        "없는 프로퍼티 이름을 읽으면 원하는 값이 나오지 않습니다.",
+        "객체와 배열은 서로 다른 접근 방식을 가진다는 점을 구분합니다."
+      ],
+      "checkQuestion": "좌석 가격 프로퍼티를 cost로 이름 바꾸면 읽는 코드도 바꿔야 할까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "객체는 이름이 붙은 프로퍼티로 관련 값을 묶습니다.",
+          "한 객체에서 좌석 번호와 가격을 각각 이름으로 읽습니다."
+        ],
+        "exampleAnswer": "네. seat.price 대신 seat.cost로 읽어야 합니다. 프로퍼티 이름은 값을 찾는 데 사용됩니다."
+      },
+      "relatedConceptIds": [
+        "js-objects"
+      ],
+      "references": [
+        {
+          "title": "MDN · Object_basics (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Object_basics"
+        }
+      ]
+    },
+    {
+      "id": "js-dom-basics",
+      "categoryId": "javascript",
+      "title": "클릭에 반응해 화면 바꾸기",
+      "summary": "요소를 찾고 이벤트 함수를 연결해 사용자 행동에 반응합니다.",
+      "why": "버튼을 누르면 안내 문구가 바뀌는 작은 상호작용을 만듭니다.",
+      "explanation": [
+        "document.querySelector는 CSS 선택자와 맞는 첫 요소를 찾습니다. 찾지 못하면 null이므로 요소가 있는지 확인해야 합니다.",
+        "addEventListener에 클릭 때 실행할 함수를 전달합니다. 코드를 연결하는 시점에 함수를 즉시 호출하는 것이 아니라 클릭이 발생할 때 실행하도록 맡기는 것입니다.",
+        "아래 전체 예제를 HTML 파일로 저장해 열어 보세요. script가 요소 뒤에 있으므로 해당 요소를 찾을 수 있습니다. textContent는 문자열을 텍스트로 표시합니다."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<button id=\"reserve\">좌석 확인</button>\n<p id=\"message\">선택 전</p>\n<script>\nconst button = document.querySelector(\"#reserve\");\nconst message = document.querySelector(\"#message\");\nif (button && message) {\n  button.addEventListener(\"click\", () => { message.textContent = \"좌석을 선택해 주세요\"; });\n}\n</script>",
+        "explanation": "좌석 확인 버튼을 누르면 문단이 좌석을 선택해 주세요로 바뀝니다."
+      },
+      "pitfalls": [
+        "요소가 만들어지기 전에 찾거나 선택자를 틀리면 null일 수 있습니다.",
+        "이벤트를 등록할 때 실행 결과가 아니라 함수를 전달합니다."
+      ],
+      "checkQuestion": "페이지를 열기만 해도 문단이 바뀔까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "요소를 찾고 이벤트 함수를 연결해 사용자 행동에 반응합니다.",
+          "좌석 확인 버튼을 누르면 문단이 좌석을 선택해 주세요로 바뀝니다."
+        ],
+        "exampleAnswer": "아닙니다. 클릭 함수를 등록했으므로 사용자가 버튼을 누를 때 문단의 텍스트가 바뀝니다."
+      },
+      "relatedConceptIds": [
+        "js-events"
+      ],
+      "references": [
+        {
+          "title": "MDN · DOM_scripting (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting"
+        }
+      ]
+    },
+    {
+      "id": "js-modules-basics",
+      "categoryId": "javascript",
+      "title": "파일을 나누고 import로 연결하기",
+      "summary": "export는 기능을 내보내고 import는 다른 파일의 기능을 가져옵니다.",
+      "why": "가격 계산 함수와 화면 코드를 다른 파일로 나눕니다.",
+      "explanation": [
+        "코드가 길어지면 한 파일에서 필요한 기능을 찾기 어려워집니다. 모듈은 파일별로 기능을 나누고 외부에서 사용할 것만 내보내도록 도와줍니다.",
+        "export function total은 이름 있는 함수를 내보냅니다. 다른 파일에서는 import { total }처럼 같은 이름을 중괄호 안에 적어 가져옵니다. 파일 경로도 맞아야 합니다.",
+        "아래 코드는 주석에 표시한 두 파일로 나누어야 합니다. 브라우저에서는 로컬 HTTP 서버로 제공하고 script type=\"module\"로 시작 파일을 불러옵니다. 예제의 두 파일을 콘솔 한 칸에 함께 붙여 넣는 방식은 아닙니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "// price.js\nexport function total(price, count) { return price * count; }\n\n// app.js\nimport { total } from \"./price.js\";\nconsole.log(total(5000, 2));",
+        "explanation": "두 파일을 모듈 환경에서 연결하면 10000을 출력합니다."
+      },
+      "pitfalls": [
+        "이름 있는 export와 default export의 import 문법은 다릅니다.",
+        "브라우저에서 파일을 직접 여는 것과 HTTP로 모듈을 제공하는 것은 다릅니다."
+      ],
+      "checkQuestion": "파일을 나눴는데 total을 찾지 못한다면 무엇을 확인할까요?",
+      "selfCheck": {
+        "hint": "export한 이름과 import한 이름, 파일 경로를 맞춰 보세요.",
+        "keyPoints": [
+          "export는 기능을 내보내고 import는 다른 파일의 기능을 가져옵니다.",
+          "두 파일을 모듈 환경에서 연결하면 10000을 출력합니다."
+        ],
+        "exampleAnswer": "내보낸 이름, import한 이름과 경로, 모듈 실행 환경을 확인합니다. total 함수 자체의 계산과 모듈 연결은 다른 문제입니다."
+      },
+      "relatedConceptIds": [],
+      "references": [
+        {
+          "title": "MDN · JavaScript 모듈 (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+        }
+      ]
+    },
+    {
+      "id": "js-async-basics",
+      "categoryId": "javascript",
+      "title": "나중에 끝나는 작업 기다리기",
+      "summary": "비동기 작업은 결과를 기다리는 동안 다른 코드가 진행될 수 있습니다.",
+      "why": "요청이 끝나기 전과 끝난 후의 코드를 구분합니다.",
+      "explanation": [
+        "네트워크 응답처럼 바로 결과를 받을 수 없는 작업이 있습니다. 비동기 코드는 결과가 준비되었을 때 이어서 할 일을 표현하는 방식입니다.",
+        "아래 setTimeout은 함수를 나중에 실행하도록 예약합니다. 콘솔에는 시작과 다음 줄이 먼저 나오고 예약한 함수의 내용이 나중에 나옵니다. 설정한 시간이 정확한 실행 시각을 보장하는 것은 아닙니다.",
+        "await는 Promise의 완료를 기다리는 코드를 읽기 쉽게 표현하지만 CPU 계산을 별도 스레드로 옮기지는 않습니다. 이번에는 나중에 실행된다는 뜻부터 익히고 Promise와 이벤트 루프는 다음 단계에서 읽으세요."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "console.log(\"시작\");\nsetTimeout(() => console.log(\"예약한 작업\"), 0);\nconsole.log(\"다음 줄\");",
+        "explanation": "출력은 시작 → 다음 줄 → 예약한 작업 순서입니다."
+      },
+      "pitfalls": [
+        "0ms 타이머가 현재 코드보다 먼저 실행되는 것은 아닙니다.",
+        "비동기를 별도 스레드에서 계산한다는 뜻으로 받아들이지 않습니다."
+      ],
+      "checkQuestion": "타이머 시간을 0으로 줬는데 왜 다음 줄이 먼저 출력될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "비동기 작업은 결과를 기다리는 동안 다른 코드가 진행될 수 있습니다.",
+          "출력은 시작 → 다음 줄 → 예약한 작업 순서입니다."
+        ],
+        "exampleAnswer": "함수를 예약한 뒤 현재 코드를 계속 실행하기 때문입니다. 예약한 함수는 현재 실행이 끝난 뒤 실행 기회를 얻습니다."
+      },
+      "relatedConceptIds": [
+        "js-promises",
+        "js-event-loop"
+      ],
+      "references": [
+        {
+          "title": "MDN · 비동기 JavaScript 소개 (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing"
+        }
+      ]
+    },
+    {
+      "id": "ts-first-types",
+      "categoryId": "typescript",
+      "title": "TypeScript는 무엇을 검사할까요?",
+      "summary": "TypeScript는 JavaScript를 실행하기 전에 값의 사용법을 검사합니다.",
+      "why": "숫자가 필요한 곳에 문자열을 전달하는 실수를 실행 전에 발견합니다.",
+      "explanation": [
+        "JavaScript에서는 숫자와 문자열을 잘못 섞어도 실행 후에야 문제를 알아차릴 수 있습니다. TypeScript는 코드에 적힌 값과 사용법을 보고 이런 실수를 미리 알려 주는 도구입니다.",
+        "let count: number = 1에서 : number는 count를 숫자로 사용하겠다는 표기입니다. count에 문자열을 대입하면 타입 검사에서 오류를 알려 줍니다. 초기값을 보고 타입을 알아내는 추론도 가능합니다.",
+        "타입 표기는 JavaScript로 바뀔 때 사라집니다. 잘못된 코드가 무조건 실행 불가능해지거나 서버 응답이 자동 검증되는 것은 아닙니다. 처음에는 에디터의 오류가 무엇을 알려 주는지부터 확인하세요."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "let count: number = 1;\ncount = count + 1;\nconsole.log(count); // 2\n// count = \"둘\"; // 주석을 풀면 타입 오류",
+        "explanation": "숫자는 다시 대입할 수 있지만 문자열 대입은 타입 검사에서 오류입니다."
+      },
+      "pitfalls": [
+        "TypeScript 코드의 타입 표기를 브라우저 JavaScript에 그대로 넣지 않습니다.",
+        "타입 검사가 외부 입력의 실제 내용을 검증해 주지는 않습니다."
+      ],
+      "checkQuestion": "타입 오류가 없으면 서버에서 받은 데이터도 무조건 안전할까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "TypeScript는 JavaScript를 실행하기 전에 값의 사용법을 검사합니다.",
+          "숫자는 다시 대입할 수 있지만 문자열 대입은 타입 검사에서 오류입니다."
+        ],
+        "exampleAnswer": "아닙니다. 타입 표기는 실행 전에 검사할 정보를 주지만 런타임의 외부 데이터까지 자동 검사하지 않습니다."
+      },
+      "relatedConceptIds": [
+        "ts-modeling"
+      ],
+      "references": [
+        {
+          "title": "TypeScript · 처음 배우는 프로그래머를 위한 안내 (영문)",
+          "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch"
+        }
+      ]
+    },
+    {
+      "id": "ts-functions-basics",
+      "categoryId": "typescript",
+      "title": "함수의 입력과 반환 타입 적기",
+      "summary": "매개변수와 반환값의 타입으로 함수의 사용 방법을 표현합니다.",
+      "why": "가격 계산 함수가 어떤 값을 받고 돌려주는지 명확히 합니다.",
+      "explanation": [
+        "JavaScript 함수에 타입을 더할 때는 매개변수 이름 뒤에 콜론을 붙입니다. price: number는 price 자리에 숫자를 받는다는 뜻입니다.",
+        "매개변수 괄호 뒤의 : number는 반환값의 타입입니다. 함수가 계산해서 돌려준 값을 호출자가 어떤 종류로 사용할 수 있는지 알려 줍니다.",
+        "아래 함수에는 숫자 두 개를 전달해야 합니다. TypeScript의 number만으로는 양수, 정수, 원화 같은 의미까지 모두 제한하지 않습니다. 이런 조건은 별도 검사와 설계가 필요합니다."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "function total(price: number, count: number): number {\n  return price * count;\n}\nconsole.log(total(5000, 2)); // 10000",
+        "explanation": "입력과 반환값이 숫자인 함수를 호출합니다."
+      },
+      "pitfalls": [
+        "숫자 타입이라는 사실만으로 가격이 양수라고 보장되지 않습니다.",
+        "타입을 적는 것과 실제 입력을 변환하는 것은 다릅니다."
+      ],
+      "checkQuestion": "count: number라면 -1도 타입 검사에서 허용될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "매개변수와 반환값의 타입으로 함수의 사용 방법을 표현합니다.",
+          "입력과 반환값이 숫자인 함수를 호출합니다."
+        ],
+        "exampleAnswer": "네. number는 음수도 포함합니다. 수량이 0 이상이어야 한다는 규칙은 실행 시 검사해야 합니다."
+      },
+      "relatedConceptIds": [
+        "js-functions-basics"
+      ],
+      "references": [
+        {
+          "title": "TypeScript · 일상적인 타입",
+          "url": "https://www.typescriptlang.org/ko/docs/handbook/2/everyday-types.html"
+        }
+      ]
+    },
+    {
+      "id": "ts-objects-basics",
+      "categoryId": "typescript",
+      "title": "객체의 모양에 이름 붙이기",
+      "summary": "type으로 프로퍼티의 이름과 값의 종류를 묶어 표현합니다.",
+      "why": "좌석 정보에 어떤 항목이 필요한지 코드로 공유합니다.",
+      "explanation": [
+        "객체마다 어떤 프로퍼티가 있는지 반복해서 기억하기는 어렵습니다. type Seat처럼 객체의 모양에 이름을 붙이면 여러 함수에서 같은 구조를 사용할 수 있습니다.",
+        "아래 Seat는 id라는 문자열과 price라는 숫자가 필요합니다. 값에 이 타입을 붙이면 필요한 항목이 빠졌는지, 항목의 타입이 맞는지 검사할 수 있습니다.",
+        "타입 이름이 같다고 객체가 자동으로 만들어지는 것은 아닙니다. 객체 값은 별도로 작성해야 합니다. interface와의 차이, 선택적 프로퍼티는 기초 모양을 익힌 뒤 확장하세요."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "type Seat = { id: string; price: number };\nconst seat: Seat = { id: \"A1\", price: 5000 };\nconsole.log(seat.id);",
+        "explanation": "Seat는 구조를 설명하고 seat는 실제 값을 담습니다."
+      },
+      "pitfalls": [
+        "타입 선언만으로 런타임 객체가 생기지 않습니다.",
+        "JSON 응답을 as Seat로 단언해도 실제 데이터 검사가 수행되지 않습니다."
+      ],
+      "checkQuestion": "Seat 선언만 작성하면 A1 좌석 객체가 만들어질까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "type으로 프로퍼티의 이름과 값의 종류를 묶어 표현합니다.",
+          "Seat는 구조를 설명하고 seat는 실제 값을 담습니다."
+        ],
+        "exampleAnswer": "아닙니다. Seat는 타입 정보이고 실제 값은 객체 리터럴이나 다른 코드로 만들어야 합니다."
+      },
+      "relatedConceptIds": [
+        "ts-modeling"
+      ],
+      "references": [
+        {
+          "title": "TypeScript · 객체 타입 (영문)",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        }
+      ]
+    },
+    {
+      "id": "ts-unions-basics",
+      "categoryId": "typescript",
+      "title": "여러 타입 중 하나를 조건으로 구분하기",
+      "summary": "유니온은 가능한 타입들을 나타내고 조건문으로 사용할 타입을 좁힙니다.",
+      "why": "문자열이나 숫자로 받은 번호를 같은 형식으로 표시합니다.",
+      "explanation": [
+        "한 값이 문자열 또는 숫자일 수 있다면 string | number라고 적습니다. |는 둘 중 하나일 수 있다는 뜻이지 두 타입의 모든 기능을 동시에 쓸 수 있다는 뜻은 아닙니다.",
+        "문자열 전용 메서드를 쓰려면 먼저 값이 문자열인지 확인해야 합니다. typeof 조건을 확인하면 해당 분기 안에서 TypeScript가 타입을 더 구체적으로 판단합니다.",
+        "아래 함수는 문자열이면 공백을 지우고 숫자이면 문자열로 바꿉니다. 성공과 실패 객체를 구분하는 판별 유니온은 이 원리를 확장한 것으로 원리 단계에서 배웁니다."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "function label(id: string | number): string {\n  if (typeof id === \"string\") return id.trim();\n  return String(id);\n}\nconsole.log(label(\" A1 \")); // A1",
+        "explanation": "조건문 뒤 각 분기에서 사용 가능한 기능이 달라집니다."
+      },
+      "pitfalls": [
+        "검사 없이 문자열 전용 메서드를 호출하지 않습니다.",
+        "as를 붙여 경고만 없애는 것을 실제 검사와 혼동하지 않습니다."
+      ],
+      "checkQuestion": "검사 전 id.trim()을 바로 쓰면 왜 문제가 될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "유니온은 가능한 타입들을 나타내고 조건문으로 사용할 타입을 좁힙니다.",
+          "조건문 뒤 각 분기에서 사용 가능한 기능이 달라집니다."
+        ],
+        "exampleAnswer": "id가 숫자일 수도 있고 숫자에는 trim 메서드가 없기 때문입니다. typeof로 문자열인 분기에서 호출할 수 있습니다."
+      },
+      "relatedConceptIds": [
+        "ts-generics"
+      ],
+      "references": [
+        {
+          "title": "TypeScript · 타입 좁히기 (영문)",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        }
+      ]
+    },
+    {
+      "id": "react-first-component",
+      "categoryId": "react",
+      "title": "React와 첫 컴포넌트",
+      "summary": "React는 컴포넌트라는 작은 화면 조각을 조합하는 라이브러리입니다.",
+      "why": "페이지 전체를 한 번에 다루기 전에 재사용할 제목 조각을 만듭니다.",
+      "explanation": [
+        "버튼이나 공연 카드처럼 화면의 일부를 하나의 단위로 만들 수 있습니다. React에서는 이런 단위를 컴포넌트라고 부릅니다. 화면 전체도 작은 컴포넌트를 조합해 만듭니다.",
+        "함수 컴포넌트는 화면의 모습을 나타내는 JSX를 반환하는 JavaScript 함수입니다. 직접 만든 컴포넌트 이름은 대문자로 시작합니다. 아래 ConcertTitle은 제목을 반환합니다.",
+        "이 예제는 React와 JSX 실행 환경의 App.jsx 파일에 넣는 코드입니다. 콘솔에 그대로 붙여 넣는 JavaScript 문법은 아닙니다. 먼저 한 컴포넌트를 표시하고 나중에 데이터와 상태를 더합니다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "function ConcertTitle() {\n  return <h1>주말 공연</h1>;\n}\nexport default function App() {\n  return <ConcertTitle />;\n}",
+        "explanation": "App 안에 ConcertTitle을 배치하면 주말 공연 제목을 표시합니다."
+      },
+      "pitfalls": [
+        "컴포넌트 이름을 소문자로 시작하면 일반 HTML 태그와 혼동됩니다.",
+        "JSX 예제에는 React를 실행하는 환경이 필요합니다."
+      ],
+      "checkQuestion": "ConcertTitle을 다른 화면에서 다시 사용할 수 있을까요?",
+      "selfCheck": {
+        "hint": "같은 컴포넌트를 JSX에서 한 번 더 배치해 보세요.",
+        "keyPoints": [
+          "React는 컴포넌트라는 작은 화면 조각을 조합하는 라이브러리입니다.",
+          "App 안에 ConcertTitle을 배치하면 주말 공연 제목을 표시합니다."
+        ],
+        "exampleAnswer": "네. 필요한 곳에서 <ConcertTitle />을 배치해 같은 화면 조각을 사용할 수 있습니다. 다른 파일이라면 export와 import로 연결합니다."
+      },
+      "relatedConceptIds": [
+        "js-functions-basics",
+        "js-modules-basics"
+      ],
+      "references": [
+        {
+          "title": "React · 첫 번째 컴포넌트",
+          "url": "https://ko.react.dev/learn/your-first-component"
+        }
+      ]
+    },
+    {
+      "id": "react-props-basics",
+      "categoryId": "react",
+      "title": "JSX에 값 넣고 props 전달하기",
+      "summary": "부모가 전달한 값을 props로 받아 같은 컴포넌트에 다른 내용을 표시합니다.",
+      "why": "공연 카드마다 다른 이름을 보여 줍니다.",
+      "explanation": [
+        "JSX에서 고정 글자 대신 JavaScript 값을 표시하려면 중괄호를 사용합니다. <h2>{title}</h2>는 title의 값을 제목 안에 표시합니다.",
+        "부모는 <Concert title=\"재즈\" />처럼 값을 전달할 수 있습니다. 자식 함수는 props라는 객체로 이 값을 받고 props.title로 읽습니다. 같은 컴포넌트에 다른 값을 주면 다른 공연 이름을 표시합니다.",
+        "props는 자식이 마음대로 수정할 값이 아닙니다. 다른 화면을 원하면 부모가 새 값을 전달하거나 상태를 갱신하는 흐름을 만듭니다. 상태는 이어지는 기초 노트에서 배웁니다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "function Concert(props) {\n  return <h2>{props.title}</h2>;\n}\nexport default function App() {\n  return <><Concert title=\"재즈\" /><Concert title=\"클래식\" /></>;\n}",
+        "explanation": "같은 Concert 컴포넌트로 재즈와 클래식 제목을 각각 표시합니다."
+      },
+      "pitfalls": [
+        "따옴표 안의 문자열과 중괄호 안의 JavaScript 식을 구분합니다.",
+        "받은 props를 자식 안에서 직접 수정하지 않습니다."
+      ],
+      "checkQuestion": "새로운 공연 이름을 표시하려면 컴포넌트 함수를 복사해야 할까요?",
+      "selfCheck": {
+        "hint": "화면 구조와 부모가 전달하는 데이터 중 무엇이 달라지는지 보세요.",
+        "keyPoints": [
+          "부모가 전달한 값을 props로 받아 같은 컴포넌트에 다른 내용을 표시합니다.",
+          "같은 Concert 컴포넌트로 재즈와 클래식 제목을 각각 표시합니다."
+        ],
+        "exampleAnswer": "같은 Concert에 다른 title을 전달하면 됩니다. 공통 구조는 재사용하고 표시할 데이터만 바꿉니다."
+      },
+      "relatedConceptIds": [
+        "react-data-flow"
+      ],
+      "references": [
+        {
+          "title": "React · 컴포넌트에 props 전달하기",
+          "url": "https://ko.react.dev/learn/passing-props-to-a-component"
+        }
+      ]
+    },
+    {
+      "id": "react-lists-basics",
+      "categoryId": "react",
+      "title": "조건과 배열로 화면 표시하기",
+      "summary": "조건에 따라 요소를 고르고 배열을 화면 항목으로 바꿉니다.",
+      "why": "남은 좌석이 있을 때 좌석 목록을 표시합니다.",
+      "explanation": [
+        "JSX의 중괄호 안에서도 JavaScript 조건식을 사용할 수 있습니다. 조건 ? A : B는 조건이 참이면 A, 아니면 B를 고릅니다.",
+        "배열의 map은 각 항목을 다른 값으로 바꾸어 새 배열을 만듭니다. 좌석 객체를 li 요소로 바꾸면 목록을 표시할 수 있습니다.",
+        "목록에서 React가 같은 항목을 알아보도록 형제 사이에 고유하고 안정적인 key를 줍니다. 아래에서는 좌석 id를 사용합니다. 정렬과 상태 보존의 관계는 원리 노트와 좌석 선택 상황에서 이어집니다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "export default function Seats() {\n  const seats = [{ id: \"A1\" }, { id: \"A2\" }];\n  return seats.length === 0 ? <p>매진</p> : (\n    <ul>{seats.map(seat => <li key={seat.id}>{seat.id}</li>)}</ul>\n  );\n}",
+        "explanation": "두 좌석을 목록으로 표시하며 빈 배열이면 매진을 표시합니다."
+      },
+      "pitfalls": [
+        "map 콜백에서 요소를 반환해야 화면에 항목이 나타납니다.",
+        "렌더마다 임의의 key를 새로 만들지 않습니다."
+      ],
+      "checkQuestion": "seats를 빈 배열로 바꾸면 어떤 화면이 나올까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "조건에 따라 요소를 고르고 배열을 화면 항목으로 바꿉니다.",
+          "두 좌석을 목록으로 표시하며 빈 배열이면 매진을 표시합니다."
+        ],
+        "exampleAnswer": "조건이 참이 되어 매진 문단이 표시됩니다. 데이터가 있으면 각 좌석을 li로 변환합니다."
+      },
+      "relatedConceptIds": [
+        "react-identity"
+      ],
+      "references": [
+        {
+          "title": "React · 리스트 렌더링",
+          "url": "https://ko.react.dev/learn/rendering-lists"
+        }
+      ]
+    },
+    {
+      "id": "react-state-basics",
+      "categoryId": "react",
+      "title": "이벤트와 useState로 수량 바꾸기",
+      "summary": "이벤트 함수에서 상태를 갱신하면 React가 다음 화면을 계산합니다.",
+      "why": "버튼을 한 번 눌러 수량이 0에서 1로 바뀌는 흐름부터 익힙니다.",
+      "explanation": [
+        "onClick에는 클릭할 때 실행할 함수를 전달합니다. 함수 호출 결과를 바로 넣으면 클릭하기 전에 실행될 수 있으므로 함수 자체를 전달해야 합니다.",
+        "useState(0)는 현재 상태와 갱신 함수를 돌려줍니다. count는 화면에 사용할 수량이고 setCount는 다음 수량을 요청합니다. 일반 지역 변수만 바꾸는 것과 다르게 상태 갱신은 React의 화면 계산을 요청합니다.",
+        "아래 버튼은 한 번 클릭할 때 현재 수량보다 하나 큰 값을 요청합니다. 여러 번 연속 호출했을 때의 결과와 배칭은 상태 스냅샷 노트와 장바구니 실습에서 자세히 비교합니다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "import { useState } from \"react\";\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>수량 {count}</button>;\n}",
+        "explanation": "처음 수량 0을 표시하고 클릭 후 수량 1을 표시합니다."
+      },
+      "pitfalls": [
+        "onClick에 setCount를 즉시 호출한 결과를 넣지 않습니다.",
+        "Hook은 컴포넌트 최상위에서 일관되게 호출합니다."
+      ],
+      "checkQuestion": "일반 변수 count를 바꾸기만 하면 React가 화면을 다시 계산할까요?",
+      "selfCheck": {
+        "hint": "상태 갱신 요청이 있는 줄과 일반 변수 대입을 구분해 보세요.",
+        "keyPoints": [
+          "이벤트 함수에서 상태를 갱신하면 React가 다음 화면을 계산합니다.",
+          "처음 수량 0을 표시하고 클릭 후 수량 1을 표시합니다."
+        ],
+        "exampleAnswer": "일반 변수 변경만으로 화면 계산을 요청하지는 않습니다. 이 예제에서는 useState의 setCount로 다음 상태를 요청합니다."
+      },
+      "relatedConceptIds": [
+        "react-state-snapshot"
+      ],
+      "references": [
+        {
+          "title": "React · State: 컴포넌트의 기억 저장소",
+          "url": "https://ko.react.dev/learn/state-a-components-memory"
+        }
+      ]
+    },
+    {
+      "id": "react-input-basics",
+      "categoryId": "react",
+      "title": "입력값과 상태 연결하기",
+      "summary": "제어 입력은 상태를 value로 표시하고 onChange로 다음 값을 저장합니다.",
+      "why": "이름을 입력하면 같은 이름이 화면에 나타나도록 만듭니다.",
+      "explanation": [
+        "input에 value를 전달하면 React 상태가 입력창에 표시할 값을 결정합니다. 사용자가 입력할 때 onChange에서 새 값을 상태에 저장해야 다음 글자가 화면에 반영됩니다.",
+        "아래 label은 input을 감싸 이름을 설명합니다. name의 초기값은 빈 문자열이고 입력할 때 e.target.value로 현재 문자열을 읽습니다.",
+        "입력값을 화면에 보여 주는 것과 서버에 제출하는 것은 별개입니다. 실제 예매 폼에서는 유효성 검사, 제출 중 표시와 실패 처리 등을 추가로 설계합니다."
+      ],
+      "example": {
+        "language": "jsx",
+        "code": "import { useState } from \"react\";\nexport default function Guest() {\n  const [name, setName] = useState(\"\");\n  return <><label>이름<input value={name} onChange={e => setName(e.target.value)} /></label>\n    <p>예매자: {name}</p></>;\n}",
+        "explanation": "입력한 문자열이 예매자 문단에도 표시됩니다."
+      },
+      "pitfalls": [
+        "value만 주고 onChange 처리를 빠뜨리면 입력을 갱신할 수 없습니다.",
+        "입력 중 문자열과 제출 후 서버 검증 결과를 같은 상태로 취급하지 않습니다."
+      ],
+      "checkQuestion": "value와 onChange 중 하나만 있으면 같은 흐름이 될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "제어 입력은 상태를 value로 표시하고 onChange로 다음 값을 저장합니다.",
+          "입력한 문자열이 예매자 문단에도 표시됩니다."
+        ],
+        "exampleAnswer": "value는 표시할 값을, onChange는 새 입력을 저장하는 동작을 담당합니다. 이 제어 입력 예제에서는 두 연결이 함께 필요합니다."
+      },
+      "relatedConceptIds": [
+        "react-identity"
+      ],
+      "references": [
+        {
+          "title": "React · input",
+          "url": "https://ko.react.dev/reference/react-dom/components/input"
+        }
+      ]
+    },
+    {
+      "id": "next-introduction",
+      "categoryId": "frontend-engineering",
+      "title": "Next.js는 React에 무엇을 더할까요?",
+      "summary": "Next.js는 React 화면에 라우팅과 서버 실행 같은 앱의 기반을 더하는 프레임워크입니다.",
+      "why": "React 컴포넌트를 여러 주소의 페이지로 구성하는 출발점을 이해합니다.",
+      "explanation": [
+        "React로 버튼과 화면을 만들었다면 이제 주소별 페이지, 공통 레이아웃, 서버 데이터 연결이 필요할 수 있습니다. Next.js는 이런 앱의 기반을 제공하는 React 프레임워크입니다.",
+        "이 학습은 Next.js 16의 App Router를 기준으로 합니다. app 폴더의 page 파일로 페이지를 구성합니다. React의 컴포넌트, props, 상태를 알고 있으면 이어서 읽기 쉽습니다.",
+        "아래 코드는 Next.js 프로젝트의 app/page.tsx에 넣는 읽기 예제입니다. 이 노트 안에서 Next.js 서버를 새로 실행하거나 배포하지 않습니다. 별도 프로젝트를 준비한다면 공식 설치 안내에서 현재 Node.js 요구사항도 확인하세요."
+      ],
+      "example": {
+        "language": "tsx",
+        "code": "// app/page.tsx\nexport default function Home() {\n  return <h1>공연 예매</h1>;\n}",
+        "explanation": "App Router 프로젝트의 / 경로에 공연 예매 제목을 표시할 페이지입니다."
+      },
+      "pitfalls": [
+        "React를 모르는 상태에서 서버·캐시 개념까지 한꺼번에 외울 필요는 없습니다.",
+        "Pages Router 예제와 App Router 예제를 구분합니다."
+      ],
+      "checkQuestion": "React 컴포넌트와 Next.js 페이지는 어떤 관계일까요?",
+      "selfCheck": {
+        "hint": "페이지 파일의 내용과 그 파일을 주소에 연결하는 규칙을 나누어 생각하세요.",
+        "keyPoints": [
+          "Next.js는 React 화면에 라우팅과 서버 실행 같은 앱의 기반을 더하는 프레임워크입니다.",
+          "App Router 프로젝트의 / 경로에 공연 예매 제목을 표시할 페이지입니다."
+        ],
+        "exampleAnswer": "Next.js 페이지도 React 컴포넌트입니다. Next.js가 파일 위치를 주소와 연결하는 규칙과 앱 실행 기능을 더합니다."
+      },
+      "relatedConceptIds": [
+        "react-first-component"
+      ],
+      "references": [
+        {
+          "title": "Next.js · React Foundations (영문)",
+          "url": "https://nextjs.org/learn/react-foundations"
+        }
+      ]
+    },
+    {
+      "id": "next-pages-layouts",
+      "categoryId": "frontend-engineering",
+      "title": "페이지와 공통 레이아웃 만들기",
+      "summary": "page는 주소의 화면을, layout은 여러 페이지를 감싸는 공통 구조를 정의합니다.",
+      "why": "공연 목록과 상세 화면이 공통 머리글을 사용하도록 구성합니다.",
+      "explanation": [
+        "app/concerts/page.tsx는 /concerts 경로의 페이지입니다. 폴더 경로가 URL 경로와 연결됩니다. 아무 파일이나 만든다고 모두 페이지가 되는 것은 아닙니다.",
+        "layout은 페이지가 바뀌어도 공유할 구조를 감쌉니다. 루트 app/layout.tsx는 html과 body를 포함하며 children 위치에 하위 화면을 배치합니다.",
+        "아래는 두 파일을 설명하는 예제입니다. 루트 레이아웃의 header는 공통으로, concerts 페이지의 h1은 해당 경로에서 표시됩니다. 중첩 레이아웃은 이 구조를 더 작은 경로 단위로 확장한 것입니다."
+      ],
+      "example": {
+        "language": "tsx",
+        "code": "// app/layout.tsx\nimport type { ReactNode } from \"react\";\nexport default function Layout({ children }: { children: ReactNode }) {\n  return <html lang=\"ko\"><body><header>공연 예매</header>{children}</body></html>;\n}\n// app/concerts/page.tsx\nexport default function Concerts() { return <h1>공연 목록</h1>; }",
+        "explanation": "서로 다른 두 파일에 놓는 코드이며 /concerts에는 공통 머리글과 목록 제목이 함께 표시됩니다."
+      },
+      "pitfalls": [
+        "루트 레이아웃에서 children을 빼면 페이지 내용이 표시되지 않습니다.",
+        "파일 이름 page와 layout의 역할을 구분합니다."
+      ],
+      "checkQuestion": "공통 머리글과 공연 목록 제목은 각각 어느 파일에 둘까요?",
+      "selfCheck": {
+        "hint": "여러 페이지에서 공통으로 보여야 하는 부분을 먼저 찾아보세요.",
+        "keyPoints": [
+          "page는 주소의 화면을, layout은 여러 페이지를 감싸는 공통 구조를 정의합니다.",
+          "서로 다른 두 파일에 놓는 코드이며 /concerts에는 공통 머리글과 목록 제목이 함께 표시됩니다."
+        ],
+        "exampleAnswer": "공통 머리글은 layout에, 해당 주소의 내용인 공연 목록 제목은 page에 둡니다."
+      },
+      "relatedConceptIds": [
+        "next-introduction"
+      ],
+      "references": [
+        {
+          "title": "Next.js 16 · layouts-and-pages (영문)",
+          "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages"
+        }
+      ]
+    },
+    {
+      "id": "next-navigation-basics",
+      "categoryId": "frontend-engineering",
+      "title": "Link와 동적 경로로 페이지 연결하기",
+      "summary": "Link로 경로를 연결하고 대괄호 폴더로 주소의 가변 부분을 표현합니다.",
+      "why": "목록에서 좌석이나 공연별 상세 페이지로 이동하는 구조를 익힙니다.",
+      "explanation": [
+        "next/link의 Link는 앱 안의 페이지를 연결합니다. href에 이동할 경로를 적습니다. 공연 목록의 카드마다 상세 주소를 만들 수 있습니다.",
+        "app/concerts/[id]/page.tsx의 [id]는 달라질 수 있는 경로 조각입니다. /concerts/jazz로 들어오면 id가 jazz입니다. Next.js 16에서 페이지의 params는 Promise이므로 await로 읽습니다.",
+        "주소에 값이 있다고 해당 공연이 실제로 존재하거나 사용자가 접근할 권한이 있다는 뜻은 아닙니다. 데이터를 찾고 없는 경우를 처리하는 것은 별도 책임입니다."
+      ],
+      "example": {
+        "language": "tsx",
+        "code": "// app/concerts/[id]/page.tsx\nimport Link from \"next/link\";\nexport default async function Concert({ params }: { params: Promise<{ id: string }> }) {\n  const { id } = await params;\n  return <><h1>공연: {id}</h1><Link href=\"/concerts\">목록으로</Link></>;\n}",
+        "explanation": "jazz 경로에서는 공연: jazz를 표시합니다. 실제 공연 데이터 검사는 포함하지 않습니다."
+      },
+      "pitfalls": [
+        "동적 주소와 데이터의 실제 존재 여부는 다릅니다.",
+        "이 예제는 Next.js 16 App Router의 params 형태를 사용합니다."
+      ],
+      "checkQuestion": "[id] 폴더 이름에 jazz를 고정해 적어야 할까요?",
+      "selfCheck": {
+        "hint": "대괄호 폴더의 이름과 실제 주소에서 달라지는 부분을 비교해 보세요.",
+        "keyPoints": [
+          "Link로 경로를 연결하고 대괄호 폴더로 주소의 가변 부분을 표현합니다.",
+          "jazz 경로에서는 공연: jazz를 표시합니다. 실제 공연 데이터 검사는 포함하지 않습니다."
+        ],
+        "exampleAnswer": "아닙니다. [id]가 가변 경로를 받으며 실제 주소에 따라 params의 id를 읽습니다."
+      },
+      "relatedConceptIds": [
+        "next-pages-layouts"
+      ],
+      "references": [
+        {
+          "title": "Next.js 16 · layouts-and-pages (영문)",
+          "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages"
+        }
+      ]
+    },
+    {
+      "id": "next-boundaries-basics",
+      "categoryId": "frontend-engineering",
+      "title": "서버와 클라이언트 컴포넌트 구분하기",
+      "summary": "서버의 데이터 작업과 브라우저의 상호작용을 실행 환경에 맞게 배치합니다.",
+      "why": "목록 조회와 예매 버튼의 상태를 어디에 둘지 구분합니다.",
+      "explanation": [
+        "App Router의 페이지와 레이아웃은 기본적으로 서버 컴포넌트입니다. 서버에서 데이터를 읽고 화면 구성을 반환할 수 있습니다. 브라우저의 window 같은 API는 사용할 수 없습니다.",
+        "클릭 이벤트나 useState가 필요한 조각에는 \"use client\" 경계를 둡니다. 아래 버튼이 그 예입니다. 서버 페이지에서 이 버튼을 import해 함께 표시할 수 있습니다.",
+        "클라이언트 컴포넌트도 첫 로딩의 서버 HTML 생성에 참여할 수 있습니다. \"use client\"를 브라우저에서만 실행된다는 뜻으로 외우지 마세요. 서버 전용 비밀 값은 클라이언트 코드나 props로 보내지 않습니다."
+      ],
+      "example": {
+        "language": "tsx",
+        "code": "// app/ui/reserve-button.tsx\n\"use client\";\nimport { useState } from \"react\";\nexport default function ReserveButton() {\n  const [selected, setSelected] = useState(false);\n  return <button onClick={() => setSelected(!selected)}>{selected ? \"선택됨\" : \"선택\"}</button>;\n}",
+        "explanation": "브라우저 상호작용을 담당할 클라이언트 경계의 버튼 예제입니다."
+      },
+      "pitfalls": [
+        "클라이언트 컴포넌트가 초기 서버 렌더링에 참여하지 않는다고 단정하지 않습니다.",
+        "환경 변수 이름만으로 비밀 값이 안전하다고 판단하지 말고 전달 경계를 확인합니다."
+      ],
+      "checkQuestion": "서버에서 읽은 비밀 키를 버튼 props로 보내도 될까요?",
+      "selfCheck": {
+        "hint": "props가 서버 안에만 남는 정보인지 브라우저로 전달되는 데이터인지 확인하세요.",
+        "keyPoints": [
+          "서버의 데이터 작업과 브라우저의 상호작용을 실행 환경에 맞게 배치합니다.",
+          "브라우저 상호작용을 담당할 클라이언트 경계의 버튼 예제입니다."
+        ],
+        "exampleAnswer": "안 됩니다. 클라이언트로 보내는 props는 사용자에게 전달되는 데이터입니다. 비밀 작업은 서버 경계 안에서 처리합니다."
+      },
+      "relatedConceptIds": [
+        "next-pages-layouts",
+        "react-state-basics"
+      ],
+      "references": [
+        {
+          "title": "Next.js 16 · server-and-client-components (영문)",
+          "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+        }
+      ]
+    },
+    {
+      "id": "next-data-basics",
+      "categoryId": "frontend-engineering",
+      "title": "서버 페이지에서 데이터 기다리기",
+      "summary": "서버 컴포넌트는 비동기 작업을 기다린 뒤 결과를 화면에 사용할 수 있습니다.",
+      "why": "데이터를 기다리는 부분과 표시하는 부분을 구분합니다.",
+      "explanation": [
+        "서버 페이지를 async 함수로 작성하면 데이터 조회를 await할 수 있습니다. 값을 받은 뒤 JSX에 사용합니다. 아래 loadConcert는 외부 API 대신 고정 값을 반환하는 설명용 함수입니다.",
+        "실제 API로 바꾸면 네트워크 실패, 잘못된 응답과 권한 문제도 처리해야 합니다. TypeScript 타입을 적어도 외부 응답이 자동 검증되지는 않습니다.",
+        "서버 컴포넌트에서 읽었다는 사실만으로 매번 새로 조회하거나 항상 캐시한다고 판단할 수 없습니다. 렌더링 시점과 캐시 정책은 별도로 확인합니다. 버전과 설정에 따른 차이는 심화 단계에서 이어갑니다."
+      ],
+      "example": {
+        "language": "tsx",
+        "code": "// app/concerts/page.tsx\nasync function loadConcert() { return { title: \"주말 재즈\" }; }\nexport default async function Page() {\n  const concert = await loadConcert();\n  return <h1>{concert.title}</h1>;\n}",
+        "explanation": "고정 데이터를 기다려 표시하는 읽기 예제이며 실제 API나 DB는 연결하지 않습니다."
+      },
+      "pitfalls": [
+        "async 페이지 자체를 실제 네트워크 호출의 증거로 보지 않습니다.",
+        "서버 조회와 캐시 여부를 동일한 개념으로 취급하지 않습니다."
+      ],
+      "checkQuestion": "이 예제는 실제 공연 서버에서 정보를 받아올까요?",
+      "selfCheck": {
+        "hint": "loadConcert 함수가 실제로 하는 작업을 먼저 읽어 보세요.",
+        "keyPoints": [
+          "서버 컴포넌트는 비동기 작업을 기다린 뒤 결과를 화면에 사용할 수 있습니다.",
+          "고정 데이터를 기다려 표시하는 읽기 예제이며 실제 API나 DB는 연결하지 않습니다."
+        ],
+        "exampleAnswer": "아닙니다. loadConcert가 고정 객체를 반환합니다. 실제 서버를 연결하면 실패·검증·권한·캐시를 추가로 설계해야 합니다."
+      },
+      "relatedConceptIds": [
+        "js-async-basics",
+        "next-boundaries-basics"
+      ],
+      "references": [
+        {
+          "title": "Next.js 16 · fetching-data (영문)",
+          "url": "https://nextjs.org/docs/app/getting-started/fetching-data"
+        }
+      ]
+    },
+    {
+      "id": "next-rendering-basics",
+      "categoryId": "frontend-engineering",
+      "title": "초기 HTML과 Hydration·Streaming 이해하기",
+      "summary": "초기 내용을 보여 주는 단계와 브라우저 상호작용을 연결하는 단계를 구분합니다.",
+      "why": "첫 화면과 버튼 동작이 준비되는 시점을 나누어 생각합니다.",
+      "explanation": [
+        "서버가 초기 HTML을 보내면 브라우저는 JavaScript가 모두 준비되기 전에도 내용을 표시할 수 있습니다. 이후 클라이언트 컴포넌트의 코드가 연결되어 상호작용할 수 있게 되는 과정을 Hydration이라고 부릅니다.",
+        "기다림이 긴 영역을 Suspense로 감싸면 준비 중인 동안 대체 UI를 보여 주고 준비된 내용을 이어서 전달할 수 있습니다. 이를 이용한 Streaming은 모든 데이터를 다 받은 뒤 화면 전체를 보내는 방식과 다릅니다.",
+        "아래 예제의 고정 비동기 함수는 실제 지연을 만들지 않으므로 대체 UI가 눈에 보인다고 보장하지 않습니다. 정적·요청 시 렌더링과 전달 시점은 데이터 접근과 설정에도 영향을 받습니다."
+      ],
+      "example": {
+        "language": "tsx",
+        "code": "// app/page.tsx\nimport { Suspense } from \"react\";\nasync function Details() {\n  const title = await Promise.resolve(\"공연 소개\");\n  return <p>{title}</p>;\n}\nexport default function Page() {\n  return <Suspense fallback={<p>소개 준비 중</p>}><Details /></Suspense>;\n}",
+        "explanation": "비동기 영역의 경계를 표현합니다. 고정 응답이라 로딩 화면의 실제 노출 시간을 비교하는 실험은 아닙니다."
+      },
+      "pitfalls": [
+        "서버 HTML이 보이는 것과 브라우저 상호작용이 준비되는 것은 다릅니다.",
+        "Suspense를 사용했다는 이유만으로 모든 요청이 빨라졌다고 단정하지 않습니다."
+      ],
+      "checkQuestion": "공연 제목은 보이는데 버튼이 아직 반응하지 않는다면 어떤 두 단계를 구분할까요?",
+      "selfCheck": {
+        "hint": "내용을 표시하는 데 필요한 것과 클릭을 처리하는 데 필요한 것을 구분하세요.",
+        "keyPoints": [
+          "초기 내용을 보여 주는 단계와 브라우저 상호작용을 연결하는 단계를 구분합니다.",
+          "비동기 영역의 경계를 표현합니다. 고정 응답이라 로딩 화면의 실제 노출 시간을 비교하는 실험은 아닙니다."
+        ],
+        "exampleAnswer": "초기 HTML 표시와 클라이언트 상호작용 연결을 구분합니다. 실제 지연 원인은 네트워크와 실행 상태를 함께 관찰해야 합니다."
+      },
+      "relatedConceptIds": [
+        "next-data-basics"
+      ],
+      "references": [
+        {
+          "title": "Next.js 16 · fetching-data (영문)",
+          "url": "https://nextjs.org/docs/app/getting-started/fetching-data"
+        }
+      ]
+    },
+    {
+      "id": "next-mutations-basics",
+      "categoryId": "frontend-engineering",
+      "title": "폼 제출과 서버 변경 작업 나누기",
+      "summary": "폼의 입력 수집과 서버에서 데이터를 변경하는 책임은 다릅니다.",
+      "why": "이름 입력이 서버 저장으로 이어질 때 필요한 검사를 살펴봅니다.",
+      "explanation": [
+        "조회가 정보를 읽는 작업이라면 변경은 새 예매를 만들거나 기존 값을 고치는 작업입니다. 폼에서 보낸 값은 서버에서 다시 검사해야 합니다.",
+        "Next.js의 서버 함수는 서버에서 실행되며 폼 action 같은 변경 흐름에 연결할 수 있습니다. 화면 버튼을 숨겼다고 서버 함수의 인증과 권한 검사를 생략할 수는 없습니다.",
+        "아래는 FormData의 문자열을 확인하는 부분 예제입니다. DB 저장이나 실제 Server Action은 구현하지 않습니다. 실제 변경에서는 인증·권한·중복 요청·오류 복구도 요구사항에 맞게 설계합니다."
+      ],
+      "example": {
+        "language": "typescript",
+        "code": "function readGuest(form: FormData): string {\n  const value = form.get(\"guest\");\n  if (typeof value !== \"string\" || value.trim() === \"\") {\n    throw new Error(\"이름이 필요합니다\");\n  }\n  return value.trim();\n}",
+        "explanation": "입력을 읽고 검사하는 함수일 뿐 실제 예매를 저장하는 서버 함수는 아닙니다."
+      },
+      "pitfalls": [
+        "타입 검사와 서버에서 전달값을 검사하는 것을 구분합니다.",
+        "클라이언트 버튼 비활성화가 중복 처리 방지를 보장하지 않습니다."
+      ],
+      "checkQuestion": "required 입력창인데 서버도 이름을 검사해야 할까요?",
+      "selfCheck": {
+        "hint": "정상적인 브라우저 화면을 거치지 않는 요청도 생각해 보세요.",
+        "keyPoints": [
+          "폼의 입력 수집과 서버에서 데이터를 변경하는 책임은 다릅니다.",
+          "입력을 읽고 검사하는 함수일 뿐 실제 예매를 저장하는 서버 함수는 아닙니다."
+        ],
+        "exampleAnswer": "네. 브라우저 폼을 거치지 않고 요청할 수 있으므로 서버에서도 전달값과 권한을 확인해야 합니다."
+      },
+      "relatedConceptIds": [
+        "html-forms-basics",
+        "next-data-basics"
+      ],
+      "references": [
+        {
+          "title": "Next.js 16 · mutating-data (영문)",
+          "url": "https://nextjs.org/docs/app/getting-started/mutating-data"
+        }
+      ]
+    },
+    {
+      "id": "next-cache-basics",
+      "categoryId": "frontend-engineering",
+      "title": "캐시의 재사용 범위와 갱신 조건 정하기",
+      "summary": "캐시는 결과를 다시 쓰는 정책이며 언제 버리고 누구와 공유할지도 정해야 합니다.",
+      "why": "공개 공연 소개와 개인 예매 내역을 같은 방식으로 재사용해도 되는지 판단합니다.",
+      "explanation": [
+        "공연 소개를 요청할 때마다 같은 계산을 반복할 필요가 없다면 결과를 저장해 다시 사용할 수 있습니다. 하지만 좌석 잔여량이나 개인 예매 내역은 최신성과 사용자 경계를 더 엄격하게 고려해야 합니다.",
+        "Next.js 16의 캐시 문서는 Cache Components 설정 여부에 따라 읽을 경로가 나뉩니다. 서버 컴포넌트라는 이유만으로 자동 재사용을 가정하지 말고 사용하는 버전·설정·API의 보존과 갱신 규칙을 확인하세요.",
+        "아래는 API 호출 코드가 아닌 정책 기록용 객체입니다. 소개가 바뀌면 갱신한다는 기준과 개인 데이터를 공유하지 않는 기준을 먼저 정한 뒤 실제 캐시 API에 연결합니다. 이 노트는 특정 캐시 성능을 측정하지 않습니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const policy = {\n  concertInfo: { shared: true, invalidateWhen: \"공연 소개 수정\" },\n  myBookings: { shared: false, invalidateWhen: \"계정 전환 또는 주문 변경\" }\n};\nconsole.log(policy.myBookings.shared); // false",
+        "explanation": "정책 의도를 적은 객체이며 실제 캐시를 생성하거나 무효화하는 코드는 아닙니다."
+      },
+      "pitfalls": [
+        "개인 데이터에 공개 콘텐츠와 같은 공유 정책을 적용하지 않습니다.",
+        "캐시 기능 이름을 외우기 전에 보존·갱신·사용자 경계를 정합니다."
+      ],
+      "checkQuestion": "공개 소개와 나의 예매 내역을 같은 공유 캐시로 묶어도 될까요?",
+      "selfCheck": {
+        "hint": "같은 주소라도 사용자마다 보여 줄 내용이 같은지 확인하세요.",
+        "keyPoints": [
+          "캐시는 결과를 다시 쓰는 정책이며 언제 버리고 누구와 공유할지도 정해야 합니다.",
+          "정책 의도를 적은 객체이며 실제 캐시를 생성하거나 무효화하는 코드는 아닙니다."
+        ],
+        "exampleAnswer": "예매 내역은 사용자별 권한이 있는 개인 데이터이므로 같은 공개 공유 정책으로 묶으면 안 됩니다. 서버 캐시와 브라우저 앱 캐시도 각각 확인합니다."
+      },
+      "relatedConceptIds": [
+        "next-data-basics",
+        "fe-storage-security"
+      ],
+      "references": [
+        {
+          "title": "Next.js 16 · caching (영문)",
+          "url": "https://nextjs.org/docs/app/getting-started/caching"
+        }
+      ]
+    },
+    {
+      "id": "js-callbacks-basics",
+      "categoryId": "javascript",
+      "title": "함수를 값으로 전달하기",
+      "summary": "함수도 다른 함수의 입력으로 전달할 수 있습니다.",
+      "why": "클릭 처리와 배열 변환에 등장하는 함수 전달 문법을 익힙니다.",
+      "explanation": [
+        "함수를 호출하는 것과 함수 자체를 전달하는 것은 다릅니다. greet는 함수 값이고 greet()는 그 함수를 지금 실행한 결과입니다.",
+        "다른 함수에 전달해 나중에 또는 필요한 시점에 호출하게 하는 함수를 콜백이라고 부릅니다. 콜백이라고 반드시 비동기인 것은 아닙니다. 아래 apply는 전달받은 함수를 즉시 호출합니다.",
+        "n => n + 1은 숫자 n을 받아 1을 더한 값을 반환하는 화살표 함수입니다. 간단한 함수는 이름 없이 바로 전달할 수도 있습니다. 함수가 바깥 값을 기억하는 원리는 이후 클로저에서 다룹니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "function apply(value, transform) {\n  return transform(value);\n}\nconst addOne = n => n + 1;\nconsole.log(apply(2, addOne)); // 3",
+        "explanation": "apply에 함수 값을 전달하고 내부에서 호출하여 3을 반환합니다."
+      },
+      "pitfalls": [
+        "함수 전달과 함수 즉시 호출을 구분합니다.",
+        "콜백을 사용한다는 사실만으로 비동기 실행이라고 판단하지 않습니다."
+      ],
+      "checkQuestion": "apply(2, addOne)에서 addOne은 언제 호출될까요?",
+      "selfCheck": {
+        "hint": "함수 이름 뒤에 호출 괄호가 처음 나타나는 줄을 찾아보세요.",
+        "keyPoints": [
+          "함수도 다른 함수의 입력으로 전달할 수 있습니다.",
+          "apply에 함수 값을 전달하고 내부에서 호출하여 3을 반환합니다."
+        ],
+        "exampleAnswer": "apply 함수 안에서 transform(value)를 실행할 때 호출됩니다. 예제는 기다리는 작업 없이 동기적으로 3을 반환합니다."
+      },
+      "relatedConceptIds": [
+        "js-functions-basics"
+      ],
+      "references": [
+        {
+          "title": "MDN · Functions (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions"
+        }
+      ]
+    },
+    {
+      "id": "js-array-transform-basics",
+      "categoryId": "javascript",
+      "title": "map과 filter로 새 목록 만들기",
+      "summary": "map은 값을 변환하고 filter는 조건에 맞는 항목을 고릅니다.",
+      "why": "좌석 목록에서 가격을 읽거나 조건에 맞는 좌석을 선택합니다.",
+      "explanation": [
+        "배열의 각 값을 새 값으로 바꾸고 싶으면 map을 사용합니다. 콜백이 돌려주는 값들이 새 배열의 항목이 됩니다.",
+        "filter는 콜백의 결과가 참인 항목만 새 배열에 포함합니다. 아래에서는 2000 이상인 가격만 고릅니다. 두 메서드는 이 예제의 원본 숫자 배열을 직접 바꾸지 않습니다.",
+        "새 배열을 만들었다고 안에 들어 있는 객체까지 깊이 복사되는 것은 아닙니다. 먼저 변환과 선택의 차이를 익힌 뒤 객체 복사와 React의 불변 갱신으로 이어가세요."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const prices = [1000, 2000, 3000];\nconst doubled = prices.map(price => price * 2);\nconst selected = prices.filter(price => price >= 2000);\nconsole.log(doubled); // [2000, 4000, 6000]\nconsole.log(selected); // [2000, 3000]\nconsole.log(prices); // [1000, 2000, 3000]",
+        "explanation": "변환한 배열과 걸러낸 배열을 각각 만들며 원본 숫자 배열은 유지됩니다."
+      },
+      "pitfalls": [
+        "map 콜백에서 반환값을 빠뜨리지 않습니다.",
+        "새 배열 생성과 내부 객체의 깊은 복사는 다릅니다."
+      ],
+      "checkQuestion": "가격이 2000 이상인 항목만 남기려면 map과 filter 중 무엇을 쓸까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "map은 값을 변환하고 filter는 조건에 맞는 항목을 고릅니다.",
+          "변환한 배열과 걸러낸 배열을 각각 만들며 원본 숫자 배열은 유지됩니다."
+        ],
+        "exampleAnswer": "항목을 고르는 filter를 사용합니다. map은 항목을 다른 값으로 변환할 때 사용합니다."
+      },
+      "relatedConceptIds": [
+        "js-arrays-basics",
+        "js-callbacks-basics"
+      ],
+      "references": [
+        {
+          "title": "MDN · Arrays (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays"
+        }
+      ]
+    },
+    {
+      "id": "net-first-request",
+      "categoryId": "network",
+      "title": "주소를 요청하고 응답 받기",
+      "summary": "브라우저와 서버는 요청과 응답으로 정보를 주고받습니다.",
+      "why": "화면 로딩이 코드 계산만으로 끝나지 않는 이유를 이해합니다.",
+      "explanation": [
+        "브라우저가 공연 주소를 열면 서버에 필요한 문서나 데이터를 요청합니다. 서버가 보낸 결과가 응답입니다. 요청을 보낸 순간 응답이 바로 준비되는 것은 아닙니다.",
+        "주소에는 어떤 서버에 어떤 경로를 요청할지가 들어갑니다. 아래 URL 예제는 주소를 나누어 읽기만 하며 실제 네트워크 요청은 보내지 않습니다.",
+        "서버가 응답했어도 그 내용이 요청한 성공 데이터라는 뜻은 아닙니다. HTTP 상태와 응답 내용을 확인하는 방법, 연결 실패와 응답 실패의 차이는 다음 원리 노트에서 배웁니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const url = new URL(\"https://example.org/concerts?date=sat\");\nconsole.log(url.hostname); // example.org\nconsole.log(url.pathname); // /concerts\nconsole.log(url.searchParams.get(\"date\")); // sat",
+        "explanation": "주소의 서버·경로·조건을 분리해 읽습니다. 네트워크를 호출하지 않습니다."
+      },
+      "pitfalls": [
+        "주소를 읽는 코드와 서버에 요청을 보내는 코드를 구분합니다.",
+        "응답을 받았다는 사실만으로 업무 처리가 성공했다고 판단하지 않습니다."
+      ],
+      "checkQuestion": "이 코드가 실제 공연 목록을 다운로드할까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "브라우저와 서버는 요청과 응답으로 정보를 주고받습니다.",
+          "주소의 서버·경로·조건을 분리해 읽습니다. 네트워크를 호출하지 않습니다."
+        ],
+        "exampleAnswer": "아닙니다. URL 객체로 문자열 주소를 해석할 뿐입니다. 실제 요청에는 fetch 같은 별도 동작이 필요합니다."
+      },
+      "relatedConceptIds": [
+        "net-http"
+      ],
+      "references": [
+        {
+          "title": "MDN · HTTP 개요 (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+        }
+      ]
+    },
+    {
+      "id": "browser-first-view",
+      "categoryId": "frontend-engineering",
+      "title": "브라우저가 문서를 화면으로 바꾸는 과정",
+      "summary": "브라우저는 문서 구조와 스타일을 읽어 화면에 배치하고 그립니다.",
+      "why": "HTML·CSS·JavaScript가 화면에서 만나는 지점을 이해합니다.",
+      "explanation": [
+        "브라우저는 HTML을 읽어 문서 구조인 DOM을 만듭니다. CSS는 어떤 모양으로 표시할지 결정하는 데 사용됩니다. DOM은 화면의 사진이 아니라 다룰 수 있는 문서 구조입니다.",
+        "화면에는 요소의 크기와 위치를 정하고 픽셀을 그리는 과정도 필요합니다. JavaScript로 DOM을 바꾸면 브라우저가 필요한 화면 작업을 다시 수행할 수 있습니다.",
+        "아래 문서는 제목에 색을 지정합니다. 상세한 스타일 계산, Layout과 Paint의 차이는 이어지는 브라우저 파이프라인 노트에서 읽습니다. 단계가 있다는 사실만으로 특정 성능 수치를 추측하지 마세요."
+      ],
+      "example": {
+        "language": "html",
+        "code": "<style>h1 { color: navy; }</style>\n<h1>공연 안내</h1>",
+        "explanation": "HTML의 제목과 CSS의 표현이 합쳐져 제목이 표시됩니다."
+      },
+      "pitfalls": [
+        "DOM과 화면에 그려진 픽셀은 같은 개념이 아닙니다.",
+        "DOM 변경마다 모든 화면이 같은 비용으로 다시 그려진다고 단정하지 않습니다."
+      ],
+      "checkQuestion": "제목의 내용과 글자색은 각각 어디에서 바꾸나요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "브라우저는 문서 구조와 스타일을 읽어 화면에 배치하고 그립니다.",
+          "HTML의 제목과 CSS의 표현이 합쳐져 제목이 표시됩니다."
+        ],
+        "exampleAnswer": "내용은 HTML 또는 DOM에서, 글자색은 CSS 규칙에서 바꿉니다. 브라우저가 이를 화면으로 반영합니다."
+      },
+      "relatedConceptIds": [
+        "fe-browser-pipeline"
+      ],
+      "references": [
+        {
+          "title": "MDN · 브라우저 동작 (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+        }
+      ]
+    },
+    {
+      "id": "fe-requirements-basics",
+      "categoryId": "frontend-engineering",
+      "title": "구현 전에 화면의 요구사항 정리하기",
+      "summary": "설계는 사용자의 목표와 실패 조건을 먼저 구분하는 데서 시작합니다.",
+      "why": "도구 이름보다 어떤 경험을 보장해야 하는지 먼저 적습니다.",
+      "explanation": [
+        "예매 버튼을 만든다는 요구만으로는 충분하지 않습니다. 언제 누를 수 있고, 요청 중에는 어떻게 보이며, 실패하면 무엇을 할 수 있는지 정해야 합니다.",
+        "정상·로딩·오류처럼 화면이 가질 상태를 적고 어떤 사건으로 바뀌는지 확인합니다. 아래 배열은 화면 상태를 나열한 설명용 데이터이며 실제 상태 머신을 구현하지 않습니다.",
+        "버튼을 한 번만 누르게 하는 일과 서버 중복 처리를 막는 일은 책임이 다릅니다. 화면과 서버가 각각 무엇을 보장하는지 적어 두면 이후 API·보안·결제 상황을 판단하기 쉽습니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const screens = [\"선택 전\", \"요청 중\", \"확인 완료\", \"결과 확인 필요\"];\nconsole.log(screens[1]); // 요청 중",
+        "explanation": "상태 이름을 기록한 예제이며 전환이나 서버 보장을 자동 구현하지 않습니다."
+      },
+      "pitfalls": [
+        "기술 선택만 나열하고 사용자 요구사항을 생략하지 않습니다.",
+        "UI 잠금과 서버의 중복 처리 보장을 혼동하지 않습니다."
+      ],
+      "checkQuestion": "응답이 늦을 때 보여줄 화면도 설계에 포함될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "설계는 사용자의 목표와 실패 조건을 먼저 구분하는 데서 시작합니다.",
+          "상태 이름을 기록한 예제이며 전환이나 서버 보장을 자동 구현하지 않습니다."
+        ],
+        "exampleAnswer": "네. 요청 중 안내, 재클릭 허용 여부와 결과를 모를 때의 확인 경로까지 요구사항으로 정리합니다."
+      },
+      "relatedConceptIds": [
+        "fe-api-boundaries"
+      ],
+      "references": [
+        {
+          "title": "React · State를 사용해 Input 다루기",
+          "url": "https://ko.react.dev/learn/reacting-to-input-with-state"
+        }
+      ]
+    },
+    {
+      "id": "os-first-model",
+      "categoryId": "operating-systems",
+      "title": "프로그램과 실행 중인 작업 구분하기",
+      "summary": "프로그램 파일과 실행 중인 프로세스는 구분해야 합니다.",
+      "why": "브라우저에서 일이 실행되는 환경을 읽기 위한 기초 용어를 익힙니다.",
+      "explanation": [
+        "프로그램은 실행할 명령이 담긴 코드이고 프로세스는 실행 중인 프로그램의 한 인스턴스입니다. 같은 프로그램을 여러 번 실행하면 서로 다른 프로세스가 만들어질 수 있습니다.",
+        "스레드는 프로세스 안에서 명령을 실행하는 흐름입니다. 여러 스레드가 있다는 것과 자원 충돌 없이 안전하게 작업한다는 것은 다른 문제입니다.",
+        "아래 문자열 배열은 용어를 구분해 읽는 설명용 예제일 뿐 운영체제 프로세스나 스레드를 생성하지 않습니다. 실제 브라우저의 프로세스 구조는 구현과 상황에 따라 달라질 수 있습니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "const terms = [\"프로그램: 실행할 코드\", \"프로세스: 실행 중인 인스턴스\", \"스레드: 명령 실행 흐름\"];\nconsole.log(terms[1]);",
+        "explanation": "용어를 출력하는 예제이며 병렬 실행을 재현하는 코드는 아닙니다."
+      },
+      "pitfalls": [
+        "브라우저 탭 하나가 항상 운영체제 프로세스 하나라고 단정하지 않습니다.",
+        "스레드 수가 많다는 것과 더 빠르거나 안전하다는 것은 다릅니다."
+      ],
+      "checkQuestion": "같은 프로그램을 실행한 두 인스턴스를 무엇으로 구분할까요?",
+      "selfCheck": {
+        "hint": "코드 파일과 지금 실행 중인 작업, 그 안의 실행 흐름을 구분하세요.",
+        "keyPoints": [
+          "프로그램 파일과 실행 중인 프로세스는 구분해야 합니다.",
+          "용어를 출력하는 예제이며 병렬 실행을 재현하는 코드는 아닙니다."
+        ],
+        "exampleAnswer": "실행 중인 각 인스턴스는 별도 프로세스일 수 있습니다. 스레드는 그 안의 실행 흐름을 나타내며 실제 구조는 구현에 따라 확인해야 합니다."
+      },
+      "relatedConceptIds": [
+        "os-process"
+      ],
+      "references": [
+        {
+          "title": "OSTEP · 프로세스 (영문)",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+        },
+        {
+          "title": "OSTEP · 스레드 소개 (영문)",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+        }
+      ]
+    },
+    {
+      "id": "algo-first-search",
+      "categoryId": "algorithms",
+      "title": "목록에서 원하는 값 찾기",
+      "summary": "알고리즘은 입력을 원하는 결과로 바꾸는 구체적인 절차입니다.",
+      "why": "목록을 처음부터 확인하는 간단한 탐색을 읽어 봅니다.",
+      "explanation": [
+        "좌석 목록에서 A2가 있는지 찾는 방법도 알고리즘입니다. 먼저 입력이 무엇이고 어떤 결과를 돌려줘야 하는지 정합니다.",
+        "아래 함수는 배열의 처음부터 항목을 하나씩 확인합니다. 찾으면 true를 반환하고, 끝까지 없으면 false를 반환합니다. 값이 없을 때의 결과도 절차의 일부입니다.",
+        "목록이 커지면 확인할 항목 수가 늘어날 수 있습니다. 작은 예제로 정확성을 확인한 다음 시간 복잡도와 자료구조 선택을 배우면 비용을 구체적으로 이해할 수 있습니다."
+      ],
+      "example": {
+        "language": "javascript",
+        "code": "function contains(items, target) {\n  for (const item of items) {\n    if (item === target) return true;\n  }\n  return false;\n}\nconsole.log(contains([\"A1\", \"A2\"], \"A2\")); // true",
+        "explanation": "항목을 하나씩 확인하고 A2를 만나면 true를 반환합니다."
+      },
+      "pitfalls": [
+        "값이 없는 입력과 빈 배열도 고려합니다.",
+        "작은 입력에서 빨랐다는 사실로 모든 규모의 비용을 일반화하지 않습니다."
+      ],
+      "checkQuestion": "빈 배열을 전달하면 어떤 값이 반환될까요?",
+      "selfCheck": {
+        "hint": "예제의 값을 하나 바꿔 보고, 바뀌는 부분과 그대로인 부분을 구분해 보세요.",
+        "keyPoints": [
+          "알고리즘은 입력을 원하는 결과로 바꾸는 구체적인 절차입니다.",
+          "항목을 하나씩 확인하고 A2를 만나면 true를 반환합니다."
+        ],
+        "exampleAnswer": "반복할 항목이 없으므로 마지막 return false가 실행됩니다."
+      },
+      "relatedConceptIds": [
+        "algo-analysis"
+      ],
+      "references": [
+        {
+          "title": "MDN · 배열과 순회 (영문)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections"
+        }
+      ]
+    }
+  ]
+}

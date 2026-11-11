@@ -43,15 +43,13 @@ test("기록10회와 다음5회 설정을 구분하고 이력 링크는10회만 
   expect(JSON.parse(await page.getByTestId("run-record").textContent() || "null").conditions.repetitionsPerTarget).toBe(10);
 });
 
-test("모바일에서 자기 설명의 힌트와 예시 답변을 키보드로 펼친다", async ({ page }) => {
+test("모바일에서 단서를 바로 읽고 예시 답변만 키보드로 연다", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const id of ["js-scope", "ts-generics", "os-paging", "fe-windowing", "react-performance", "js-promises", "js-event-loop", "react-state-snapshot", "react-render-model"]) {
     await page.goto(`/notes/${id}`);
     const guide = page.locator(".self-check-guide");
-    await guide.getByText("힌트 보기", { exact: true }).focus();
-    await page.keyboard.press("Enter");
-    await expect(guide.locator("details").first().locator("p")).toBeVisible();
-    await guide.getByText("핵심 포인트와 예시 답변", { exact: true }).focus();
+    await expect(guide.locator(".self-check-hint")).toBeVisible();
+    await guide.getByText("예시 답변 확인", { exact: true }).focus();
     await page.keyboard.press("Enter");
     await expect(guide.getByRole("heading", { name: "예시 답변", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
