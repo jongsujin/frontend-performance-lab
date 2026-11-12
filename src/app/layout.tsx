@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" data-theme="dark" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: `(function(){var theme="dark";try{if(localStorage.getItem("performance-lab-theme")==="light")theme="light"}catch{}document.documentElement.dataset.theme=theme})()` }} /></head>
       <body>
         <a className="skip-link" href="#main">본문으로 건너뛰기</a>
         <LearningSidebar />

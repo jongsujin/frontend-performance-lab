@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "./ThemeToggle";
 import { subjects } from "../../content/learning/subjects";
 
 export function LearningSidebar() {
@@ -18,6 +19,7 @@ export function LearningSidebar() {
   const current = (href: string) => pathname === href ? "page" as const : undefined;
   return <aside className="learning-sidebar" aria-label="학습 공간">
     <Link className="sidebar-brand" href="/" aria-label="실험실 홈"><span aria-hidden="true">[ ]</span>Performance Lab</Link>
+    <ThemeToggle />
     <div className="sidebar-menu">
       <button className="sidebar-toggle" type="button" aria-expanded={menuOpen} aria-controls="learning-navigation" onClick={() => setMenuOpen(!menuOpen)}>학습 메뉴 <span aria-hidden="true">{menuOpen ? "−" : "+"}</span></button>
       <div id="learning-navigation" onClick={(event) => { if ((event.target as HTMLElement).closest("a")) setMenuOpen(false); }} className={`sidebar-menu-body${menuOpen ? " is-open" : ""}`}>

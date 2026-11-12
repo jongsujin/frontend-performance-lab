@@ -614,3 +614,14 @@ T32의 ‘심화는 접어서 선택’은 초기 구현 기록이며 T33에서 
 - [x] 학습 콘텐츠·섹션 순서·실행/계측/Worker/저장 로직 보존 및 기존 브라우저 흐름 확인
 
 검증: typecheck/lint/build(322경로) 통과. home/curriculum/knowledge/subjects/quiz/request-race/react-state/scenario/runs E2E 28건 중 27건 통과 후, 사이드바 추가로 중복된 React 테스트 링크 선택자를 홈 카드로 한정하여 React 3건 재통과. 데스크톱·390px 화면과 실제 기본 정렬 결과/저장 기록 선택·상세를 확인했다. 주요 글/버튼 대비 15.74:1, 보조 글/올린 표면 6.31:1. 세부 검증 경계·T34 시안 이력·출처는 `docs/UI_POLISH.md` 참고. 전체 E2E·기준 성능 측정·배포·커밋·push·PR은 이 로컬 구현에서 수행하지 않았다.
+
+## T36. 승인된 흑백 디자인에 라이트 모드 추가 (2026-11-12)
+
+선행: 사용자 T35 디자인 승인. 기본 다크와 기존 레이아웃을 유지하고 라이트 선택만 추가한다.
+
+- [x] 공통 색 역할 토큰과 무채색 라이트 ramp를 추가하고 코드·표·결과 차트·hover·초점을 대응
+- [x] 데스크톱/접힌 모바일 메뉴 밖에서 접근할 수 있는 키보드 테마 버튼 제공
+- [x] 유효한 선택만 localStorage에 저장·첫 페인트 전 복원, 저장소 차단 시 탭 내 전환 유지
+- [x] 양방향 전환·이동/새로고침·첫 프레임·잘못된 값·저장소 실패·모바일 메뉴 공존 검증
+
+검증: `npm run typecheck`, `npm run lint`, `npm run build`(322경로), `npm run test:e2e -- tests/e2e/theme.spec.ts tests/e2e/quiz.spec.ts tests/e2e/react-state.spec.ts tests/e2e/runs.spec.ts` 13건 통과. 다크 홈과 라이트 홈/노트/퀴즈/실제 정렬 결과/390px 홈 시각 검토. 라이트 본문 대비 17.18:1·보조 글 5.52:1·버튼 17.93:1. `git diff --check` 통과. 실행/계측/저장 계약·콘텐츠·의존성 변경 없음. 세부 구현과 검증 경계는 `docs/UI_POLISH.md` T36 참고. 전체 E2E·기준 성능 측정·배포·커밋·push·PR 갱신은 이 로컬 구현에서 수행하지 않았다.
