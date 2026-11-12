@@ -18,7 +18,7 @@ export function LearningSidebar() {
   );
   const current = (href: string) => pathname === href ? "page" as const : undefined;
   return <aside className="learning-sidebar" aria-label="학습 공간">
-    <Link className="sidebar-brand" href="/" aria-label="실험실 홈"><span aria-hidden="true">[ ]</span>Performance Lab</Link>
+    <Link className="sidebar-brand" href="/" aria-label="실험실 홈"><span aria-hidden="true">[ ]</span>Fanta Lab</Link>
     <ThemeToggle />
     <div className="sidebar-menu">
       <button className="sidebar-toggle" type="button" aria-expanded={menuOpen} aria-controls="learning-navigation" onClick={() => setMenuOpen(!menuOpen)}>학습 메뉴 <span aria-hidden="true">{menuOpen ? "−" : "+"}</span></button>

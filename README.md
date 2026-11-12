@@ -1,4 +1,4 @@
-# Frontend Performance Lab
+# Fanta Lab
 
 대용량 데이터 대시보드에서 브라우저와 React의 성능 문제를 재현하고, 구현 전략을 비교하며, 측정 근거를 공개하는 프론트엔드 실험실입니다.
 

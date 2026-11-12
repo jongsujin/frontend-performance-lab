@@ -14,7 +14,7 @@ import { StudyReferences } from "../../../features/knowledge/StudyReferences";
 export const dynamicParams = false;
 export function generateStaticParams() { return concepts.map(({ id }) => ({ concept: id })); }
 type Props = { params: Promise<{ concept: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> { return { title: `${getConcept((await params).concept)?.title ?? "개념 노트"} | Frontend Performance Lab` }; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { return { title: `${getConcept((await params).concept)?.title ?? "개념 노트"} | Fanta Lab` }; }
 export default async function ConceptPage({ params }: Props) {
   const note = getConcept((await params).concept); if (!note) notFound();
   const questions = questionsForConcept(note.id), scenarios = scenariosForConcept(note.id), experiments = experimentsForConcept(note.id);

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { LearningSidebar } from "../features/learning/LearningSidebar";
+import { FeedbackFooter } from "../features/feedback/FeedbackFooter";
 import "./globals.css";
 import "./learning-ui.css";
 
 export const metadata: Metadata = {
-  title: "Frontend Performance Lab",
+  title: "Fanta Lab",
   description: "같은 데이터, 다른 실행 전략. 브라우저 성능을 재현하고 근거로 이해하는 실험실.",
 };
 
@@ -16,7 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a className="skip-link" href="#main">본문으로 건너뛰기</a>
         <LearningSidebar />
-        <div className="app-content">{children}</div>
+        <div className="app-content">{children}<FeedbackFooter /></div>
       </body>
     </html>
   );

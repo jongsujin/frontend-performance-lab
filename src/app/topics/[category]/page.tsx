@@ -11,7 +11,7 @@ export const dynamicParams = false;
 export function generateStaticParams() { return topicRouteIds.map(category => ({ category })); }
 type Props = { params: Promise<{ category: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: `${getSubject((await params).category)?.title ?? "CS 주제"} | Frontend Performance Lab` };
+  return { title: `${getSubject((await params).category)?.title ?? "CS 주제"} | Fanta Lab` };
 }
 export default async function CategoryPage({ params }: Props) {
   const subject = getSubject((await params).category);
