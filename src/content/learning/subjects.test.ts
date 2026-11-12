@@ -14,7 +14,7 @@ describe("subject navigation integrity", () => {
   it("keeps every executable lesson and practice reachable without claiming unavailable content", () => {
     const activities = subjects.flatMap(subjectActivities);
     expect(activities.map(activity => activity.id).sort()).toEqual([...lessons, ...practices].map(activity => activity.id).sort());
-    expect(getSubject("nextjs")?.conceptIds).toEqual([]);
+    expect(getSubject("nextjs")?.conceptIds.length).toBeGreaterThan(0);
     expect(subjectActivities(getSubject("nextjs")!)).toEqual([]);
   });
   it("resolves legacy experiment topic URLs to their new parent subjects", () => {

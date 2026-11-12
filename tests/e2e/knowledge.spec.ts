@@ -43,18 +43,16 @@ test("모바일 학습 화면과 실제 SQLite 배포 파일", async ({ page, re
 });
 
 
-test("기본 설명 뒤 실습으로 이동하고 심화는 선택해서 읽는다", async ({ page }) => {
+test("기본·심화 설명과 출처를 바로 읽고 실습으로 이동한다", async ({ page }) => {
   for (const concept of ["react-state-snapshot", "react-render-model", "js-promises", "js-event-loop"]) {
     await page.goto(`/notes/${concept}`);
     const connections = page.getByRole("region", { name: "직접 실행해 보기" });
     const link = connections.locator(`a[href="${concept.startsWith("react-") ? "/practice/react-state" : "/learn/microtasks"}"]`);
     await expect(link).toBeVisible();
     const more = page.locator(".study-more");
-    await expect(more).not.toHaveAttribute("open");
+    await expect(more.getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(page.getByRole("region", { name: "공식 참고 자료" }).getByRole("link").first()).toBeVisible();
     expect(await connections.evaluate((element) => !!(element.compareDocumentPosition(document.querySelector('.study-more')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-    await more.locator("summary").focus();
-    await page.keyboard.press("Enter");
-    await expect(more).toHaveAttribute("open", "");
     if (concept === "js-promises" || concept === "react-state-snapshot") {
       await page.setViewportSize({ width: 390, height: 844 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

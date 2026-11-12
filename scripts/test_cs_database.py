@@ -42,6 +42,22 @@ class KnowledgeDatabaseTest(unittest.TestCase):
                 expected = {note["id"]: note["selfCheck"] for note in self.content["concepts"] if "selfCheck" in note}
                 self.assertEqual(checks, expected)
 
+    def test_curriculum_export_and_invalid_destinations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "knowledge.sqlite"
+            module.build_snapshot(self.content, path)
+            with closing(sqlite3.connect(path)) as database:
+                actual = json.loads(database.execute("SELECT value FROM metadata WHERE key='curriculum'").fetchone()[0])
+                self.assertEqual(actual, self.content["curriculum"])
+        invalid = copy.deepcopy(self.content)
+        invalid["curriculum"]["javascript"]["stages"][0]["conceptIds"].append("missing-concept")
+        with self.assertRaisesRegex(ValueError, "curriculum concept"):
+            module.validate_content(invalid)
+        invalid = copy.deepcopy(self.content)
+        invalid["curriculum"]["javascript"]["stages"][3]["activityIds"].append("nonexistent-lab")
+        with self.assertRaisesRegex(ValueError, "curriculum activity"):
+            module.validate_content(invalid)
+
     def test_missing_source_question_is_rejected(self):
         data = copy.deepcopy(self.content)
         data["questions"].pop()
