@@ -5,7 +5,7 @@ import { LearningHeader } from "../../../features/learning/LearningHeader";
 import { RequestRacePractice } from "../../../features/learning/request-race/RequestRacePractice";
 import { CodeWindow } from "../../../features/code/CodeWindow";
 
-export const metadata = { title: "티켓팅 요청 경쟁 | Frontend Performance Lab" };
+export const metadata = { title: "티켓팅 요청 경쟁 | Fanta Lab" };
 const source = readFileSync(join(process.cwd(), "src/features/learning/request-race/model.ts"), "utf8");
 export default function TicketingRequestsPage() {
   return <main id="main"><LearningHeader /><nav className="breadcrumbs" aria-label="현재 위치"><Link href="/#categories-title">주제별 학습</Link><span>/</span><Link href="/topics/javascript">JavaScript</Link><span>/</span><span aria-current="page">티켓팅 요청 경쟁</span></nav>

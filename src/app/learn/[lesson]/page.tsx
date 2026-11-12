@@ -13,7 +13,7 @@ export function generateStaticParams() { return lessons.map(({ id }) => ({ lesso
 type Props = { params: Promise<{ lesson: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lesson = getLesson((await params).lesson);
-  return { title: `${lesson?.title ?? "학습 실험"} | Frontend Performance Lab` };
+  return { title: `${lesson?.title ?? "학습 실험"} | Fanta Lab` };
 }
 export default async function LessonPage({ params }: Props) {
   const lesson = getLesson((await params).lesson);

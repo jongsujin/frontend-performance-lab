@@ -3,7 +3,7 @@ import { categories, concepts, questions } from "../../content/knowledge/catalog
 import { LearningHeader } from "../../features/learning/LearningHeader";
 import { KnowledgeLibrary } from "../../features/knowledge/KnowledgeLibrary";
 
-export const metadata: Metadata = { title: "개념과 질문 전체 검색 | Frontend Performance Lab" };
+export const metadata: Metadata = { title: "개념과 질문 전체 검색 | Fanta Lab" };
 export default function NotesPage() {
   return <main id="main"><LearningHeader /><section className="study-intro"><p className="eyebrow">전체 검색 · 개념 노트와 면접 질문</p><h1>개념과 질문 찾아보기</h1><p className="lead">개념 노트로 핵심 원리를 먼저 익히고, 질문 목록에서 실전 면접 답변을 정리해 보세요. 실습이 연결된 노트에서는 바로 코드를 실행해 볼 수 있습니다.</p><p className="muted">면접 질문 {questions.length}개 · 카테고리 {categories.length}개 · 개념 노트 {concepts.length}개</p></section>
     <KnowledgeLibrary categories={categories} concepts={concepts.map(({ id, categoryId, title, summary }) => ({ id, categoryId, title, summary, questionCount: questions.filter((question) => question.conceptIds.includes(id)).length }))} questions={questions.map(({ id, sourceNumber, categoryId, title, kind, answer }) => ({ id, sourceNumber, categoryId, title, kind, preview: answer.split(/(?<=[.!?])\s+/)[0] ?? answer }))} />
