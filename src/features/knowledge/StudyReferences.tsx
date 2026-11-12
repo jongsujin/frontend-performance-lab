@@ -1,5 +1,6 @@
 import type { Reference } from "../../content/knowledge/types";
 
 export function StudyReferences({ references }: { references: Reference[] }) {
-  return <details className="study-references"><summary>공식 자료로 더 읽기</summary><ul>{references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.title} ↗</a></li>)}</ul></details>;
+  if (!references.length) return null;
+  return <section className="study-references reference-list" aria-label="공식 참고 자료"><h2>공식 참고 자료</h2><ul>{references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.title} ↗</a></li>)}</ul></section>;
 }

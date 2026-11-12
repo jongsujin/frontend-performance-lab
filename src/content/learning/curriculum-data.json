@@ -1,0 +1,658 @@
+{
+  "html": {
+    "prerequisite": "웹 페이지를 열고 텍스트 파일을 저장할 수 있으면 시작할 수 있습니다.",
+    "readyWhen": "제목·목록·링크·입력 폼을 의미에 맞게 작성할 수 있다면 CSS를 시작해도 좋습니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "문서 하나를 만들고 브라우저에서 확인합니다.",
+        "conceptIds": [
+          "html-first-page"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "콘텐츠와 입력의 역할을 태그로 표현합니다.",
+        "conceptIds": [
+          "html-content-basics",
+          "html-links-images",
+          "html-forms-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "기본 동작과 문서 상태, 스크립트가 연결되는 방식을 읽습니다.",
+        "conceptIds": [
+          "html-semantics",
+          "html-script"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "실제 예매 폼의 입력·키보드 사용·제출 경계를 점검합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": [
+          "booking-boundaries"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "공연 제목·안내 목록·이름 입력·요청 버튼이 있는 HTML 문서를 작성해 보세요.",
+      "criteria": [
+        "label을 눌렀을 때 해당 입력창으로 초점이 이동하는가",
+        "Tab으로 링크·입력·버튼에 접근할 수 있는가",
+        "제출 버튼을 만드는 것과 서버 예매 확정을 구분해 설명할 수 있는가"
+      ]
+    }
+  },
+  "css": {
+    "prerequisite": "HTML의 요소·class·문서 구조를 먼저 알아두면 좋습니다.",
+    "readyWhen": "선택자로 대상을 고르고 여백과 기본 배치를 조절할 수 있다면 JavaScript를 시작해도 좋습니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "HTML에 스타일을 연결하고 한 속성을 바꿔 봅니다.",
+        "conceptIds": [
+          "css-first-rule"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "스타일 대상·여백·간단한 배치를 작은 예제로 익힙니다.",
+        "conceptIds": [
+          "css-selectors-basics",
+          "css-spacing-basics",
+          "css-layout-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "박스·캐스케이드·배치·반응형의 규칙과 비용을 확장합니다.",
+        "conceptIds": [
+          "html-box",
+          "html-cascade",
+          "html-layout",
+          "html-responsive",
+          "html-animation",
+          "html-style-tools"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "작은 화면과 키보드에서도 사용할 수 있는 버튼 영역을 구성합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": []
+      }
+    ],
+    "challenge": {
+      "prompt": "예매 요청·취소 버튼을 나란히 배치하고 좁은 화면에서는 넘치지 않도록 바꿔 보세요.",
+      "criteria": [
+        "글자 주변 누를 영역과 버튼 사이 간격을 구분했는가",
+        "320px 너비에서 가로 넘침 없이 내용에 접근할 수 있는가",
+        "키보드 초점이 어디에 있는지 확인할 수 있는가"
+      ]
+    }
+  },
+  "javascript": {
+    "prerequisite": "HTML 요소와 기본 CSS 선택자를 알아두면 DOM 예제를 읽기 쉽습니다.",
+    "readyWhen": "함수·배열·객체와 이벤트를 다룰 수 있다면 모든 심화를 끝내지 않아도 React를 시작할 수 있습니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "JavaScript의 역할과 결과를 확인하는 방법부터 시작합니다.",
+        "conceptIds": [
+          "js-first-run"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "값 저장 → 분기·반복 → 함수 → 목록·객체 → 화면·비동기 순서로 익힙니다.",
+        "conceptIds": [
+          "js-variables-basics",
+          "js-types-basics",
+          "js-conditions-basics",
+          "js-loops-basics",
+          "js-functions-basics",
+          "js-arrays-basics",
+          "js-objects-basics",
+          "js-callbacks-basics",
+          "js-array-transform-basics",
+          "js-dom-basics",
+          "js-modules-basics",
+          "js-async-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "앞에서 사용한 코드의 값·범위·실행 순서와 실패 경계를 깊게 읽습니다.",
+        "conceptIds": [
+          "js-values",
+          "js-collections",
+          "js-scope",
+          "js-objects",
+          "js-promises",
+          "js-event-loop",
+          "js-network",
+          "js-events",
+          "js-memory",
+          "js-iteration"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "예상과 실제 결과를 비교하고 비동기 화면의 처리 전략을 선택합니다.",
+        "conceptIds": [],
+        "activityIds": [
+          "microtasks",
+          "main-thread",
+          "web-workers",
+          "worker-transfer",
+          "ticketing-requests"
+        ],
+        "scenarioIds": [
+          "ticketing-requests",
+          "chatbot-stream"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "날짜 선택에 따라 좌석을 보여 주는 화면에서 로딩·성공·실패·오래된 응답을 어떻게 구분할지 정리해 보세요.",
+      "criteria": [
+        "선택 날짜와 응답 날짜가 다른 상황을 설명할 수 있는가",
+        "취소와 오래된 응답 무시의 차이를 구분하는가",
+        "비동기 예약과 별도 스레드 실행을 구분하는가"
+      ]
+    }
+  },
+  "typescript": {
+    "prerequisite": "JavaScript의 값·함수·객체와 모듈 문법을 먼저 익혀 주세요.",
+    "readyWhen": "기본 타입·함수·객체·유니온을 읽을 수 있으면 React 코드에 타입을 점진적으로 붙여도 좋습니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "실행 전 검사와 실행 중 검증의 차이를 처음부터 구분합니다.",
+        "conceptIds": [
+          "ts-first-types"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "함수와 객체에 타입을 적고 조건으로 타입을 좁힙니다.",
+        "conceptIds": [
+          "ts-functions-basics",
+          "ts-objects-basics",
+          "ts-unions-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "모델링·제네릭·클래스·설정의 계약과 한계를 확장합니다.",
+        "conceptIds": [
+          "ts-modeling",
+          "ts-generics",
+          "ts-classes",
+          "ts-config"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "외부 응답과 화면 상태를 안전하게 다루는 기준을 정합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": [
+          "ticketing-requests"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "로딩 중·성공·실패 중 하나를 표현하는 요청 상태 타입을 작성하고, 각 경우 표시할 내용을 설명해 보세요.",
+      "criteria": [
+        "성공하지 않은 상태에서 성공 데이터에 접근할 수 없게 했는가",
+        "서버 JSON을 타입 단언만으로 신뢰하지 않는가",
+        "타입 검사와 런타임 검사의 역할을 설명할 수 있는가"
+      ]
+    }
+  },
+  "react": {
+    "prerequisite": "JavaScript 함수·배열·객체·함수 전달·import 문법을 먼저 알아두면 좋습니다.",
+    "readyWhen": "컴포넌트·props·상태·입력을 다룰 수 있다면 Next.js 기초를 시작할 수 있습니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "화면을 작은 컴포넌트로 나누는 이유부터 익힙니다.",
+        "conceptIds": [
+          "react-first-component"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "데이터 표시 → 목록 → 클릭과 상태 → 입력으로 작은 화면을 만듭니다.",
+        "conceptIds": [
+          "react-props-basics",
+          "react-lists-basics",
+          "react-state-basics",
+          "react-input-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "직접 사용한 상태와 화면이 어떻게 연결되는지 읽습니다.",
+        "conceptIds": [
+          "react-render-model",
+          "react-state-snapshot",
+          "react-component-hooks",
+          "react-data-flow",
+          "react-identity",
+          "react-effects",
+          "react-performance",
+          "react-state-libraries"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "상태 갱신·식별·요청 정리를 실제 동작과 상황에 적용합니다.",
+        "conceptIds": [],
+        "activityIds": [
+          "react-state"
+        ],
+        "scenarioIds": [
+          "seat-selection",
+          "chatbot-stream"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "공연 이름을 props로 받고 수량을 상태로 관리하는 컴포넌트를 작성해 보세요.",
+      "criteria": [
+        "클릭 전후 수량을 설명할 수 있는가",
+        "부모가 준 props를 직접 수정하지 않는가",
+        "목록 순서가 바뀌어도 항목을 식별할 안정적인 key를 정했는가"
+      ]
+    }
+  },
+  "nextjs": {
+    "prerequisite": "React 컴포넌트·props·상태와 JavaScript의 Promise·모듈을 먼저 알아두면 좋습니다.",
+    "readyWhen": "Next.js 16 App Router 기준의 읽기 학습입니다. 코드 예제는 별도 프로젝트 환경이 필요하며 이 사이트에서 서버를 실행하지 않습니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "React와 Next.js의 관계를 알고 시작합니다.",
+        "conceptIds": [
+          "next-introduction"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "페이지·레이아웃·이동·실행 환경·데이터 표시를 연결합니다.",
+        "conceptIds": [
+          "next-pages-layouts",
+          "next-navigation-basics",
+          "next-boundaries-basics",
+          "next-data-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "초기 화면·상호작용 연결·전달 방식과 캐시 조건을 구분합니다.",
+        "conceptIds": [
+          "next-rendering-basics",
+          "next-cache-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "입력 검증과 서버 변경 작업을 사용자·실패 경계에 맞게 설계합니다.",
+        "conceptIds": [
+          "next-mutations-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": [
+          "booking-boundaries"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "공개 공연 소개와 로그인 사용자의 예매 내역 화면을 나누어 실행 위치와 재사용 정책을 설명해 보세요.",
+      "criteria": [
+        "브라우저 이벤트와 서버 전용 작업을 구분했는가",
+        "개인 데이터의 재사용 범위와 계정 전환 처리를 정했는가",
+        "조회·입력 검증·권한 확인·변경 후 갱신을 각각 설명할 수 있는가"
+      ]
+    }
+  },
+  "network": {
+    "prerequisite": "브라우저에서 주소를 열어 본 경험이면 시작할 수 있습니다.",
+    "readyWhen": "필요한 CS 주제부터 골라 읽어도 됩니다. 이 과정은 해당 분야 전체를 다루는 전공 과정은 아닙니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "일상적인 화면과 연결되는 작은 개념부터 시작합니다.",
+        "conceptIds": [
+          "net-first-request"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "기본 용어와 경계를 읽습니다.",
+        "conceptIds": [
+          "net-http",
+          "net-methods"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "예외·비용·한계를 확장합니다.",
+        "conceptIds": [
+          "net-tls",
+          "net-transport"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "프론트엔드 화면의 선택 근거로 연결합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": [
+          "booking-boundaries"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "결제 요청의 타임아웃과 HTTP 오류 응답을 구분하고 다음 화면을 정해 보세요.",
+      "criteria": [
+        "입력·조건·실패 상황을 구체적으로 적었는가",
+        "관찰한 사실과 아직 확인하지 않은 가정을 구분했는가"
+      ]
+    }
+  },
+  "browser": {
+    "prerequisite": "HTML·CSS·JavaScript의 역할을 알고 있으면 연결하기 쉽습니다.",
+    "readyWhen": "필요한 CS 주제부터 골라 읽어도 됩니다. 이 과정은 해당 분야 전체를 다루는 전공 과정은 아닙니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "일상적인 화면과 연결되는 작은 개념부터 시작합니다.",
+        "conceptIds": [
+          "browser-first-view"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "기본 용어와 경계를 읽습니다.",
+        "conceptIds": [
+          "fe-browser-pipeline"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "예외·비용·한계를 확장합니다.",
+        "conceptIds": [
+          "fe-storage-security",
+          "fe-performance-observability"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "프론트엔드 화면의 선택 근거로 연결합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": [
+          "large-dashboard"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "입력 지연의 원인이 계산인지 화면 배치인지 구분할 관찰 계획을 적어 보세요.",
+      "criteria": [
+        "입력·조건·실패 상황을 구체적으로 적었는가",
+        "관찰한 사실과 아직 확인하지 않은 가정을 구분했는가"
+      ]
+    }
+  },
+  "engineering": {
+    "prerequisite": "작은 화면을 구현해 본 뒤 요구사항을 정리하는 연습에 사용하세요.",
+    "readyWhen": "필요한 CS 주제부터 골라 읽어도 됩니다. 이 과정은 해당 분야 전체를 다루는 전공 과정은 아닙니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "일상적인 화면과 연결되는 작은 개념부터 시작합니다.",
+        "conceptIds": [
+          "fe-requirements-basics"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "기본 용어와 경계를 읽습니다.",
+        "conceptIds": [
+          "fe-api-boundaries",
+          "fe-rendering-delivery"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "예외·비용·한계를 확장합니다.",
+        "conceptIds": [
+          "fe-build-quality",
+          "fe-engineering-process",
+          "fe-retry-idempotency",
+          "fe-windowing"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "프론트엔드 화면의 선택 근거로 연결합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": [
+          "ticketing-requests",
+          "booking-boundaries"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "요청 중·실패·결과 불명 상태에서 사용자에게 제공할 다음 행동을 정해 보세요.",
+      "criteria": [
+        "입력·조건·실패 상황을 구체적으로 적었는가",
+        "관찰한 사실과 아직 확인하지 않은 가정을 구분했는가"
+      ]
+    }
+  },
+  "operating-systems": {
+    "prerequisite": "JavaScript 함수·값의 개념을 알고 브라우저 실행 환경과 연결해 읽어 보세요.",
+    "readyWhen": "필요한 CS 주제부터 골라 읽어도 됩니다. 이 과정은 해당 분야 전체를 다루는 전공 과정은 아닙니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "일상적인 화면과 연결되는 작은 개념부터 시작합니다.",
+        "conceptIds": [
+          "os-first-model"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "기본 용어와 경계를 읽습니다.",
+        "conceptIds": [
+          "os-process",
+          "os-memory"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "예외·비용·한계를 확장합니다.",
+        "conceptIds": [
+          "os-sync",
+          "os-paging"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "프론트엔드 화면의 선택 근거로 연결합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": []
+      }
+    ],
+    "challenge": {
+      "prompt": "Worker를 추가하는 일과 서버의 좌석 소유권을 보장하는 일의 차이를 설명해 보세요.",
+      "criteria": [
+        "입력·조건·실패 상황을 구체적으로 적었는가",
+        "관찰한 사실과 아직 확인하지 않은 가정을 구분했는가"
+      ]
+    }
+  },
+  "algorithms": {
+    "prerequisite": "배열·반복문·함수를 먼저 익혀 주세요.",
+    "readyWhen": "필요한 CS 주제부터 골라 읽어도 됩니다. 이 과정은 해당 분야 전체를 다루는 전공 과정은 아닙니다.",
+    "stages": [
+      {
+        "id": "start",
+        "title": "시작하기",
+        "goal": "일상적인 화면과 연결되는 작은 개념부터 시작합니다.",
+        "conceptIds": [
+          "algo-first-search"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "basics",
+        "title": "기초 익히기",
+        "goal": "기본 용어와 경계를 읽습니다.",
+        "conceptIds": [
+          "algo-analysis"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "principles",
+        "title": "원리 이해하기",
+        "goal": "예외·비용·한계를 확장합니다.",
+        "conceptIds": [
+          "algo-structures"
+        ],
+        "activityIds": [],
+        "scenarioIds": []
+      },
+      {
+        "id": "application",
+        "title": "설계에 적용하기",
+        "goal": "프론트엔드 화면의 선택 근거로 연결합니다.",
+        "conceptIds": [],
+        "activityIds": [],
+        "scenarioIds": [
+          "large-dashboard"
+        ]
+      }
+    ],
+    "challenge": {
+      "prompt": "같은 탐색을 빈 배열·첫 항목·마지막 항목·없는 값으로 확인해 보세요.",
+      "criteria": [
+        "입력·조건·실패 상황을 구체적으로 적었는가",
+        "관찰한 사실과 아직 확인하지 않은 가정을 구분했는가"
+      ]
+    }
+  }
+}

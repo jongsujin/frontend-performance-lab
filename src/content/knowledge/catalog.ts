@@ -3,6 +3,7 @@ import jsTs from "./javascript-typescript.json";
 import reactFrontend from "./react-frontend.json";
 import systemsWeb from "./systems-web.json";
 import supplemental from "./supplemental.json";
+import foundations from "./foundations.json";
 import scenarioData from "./scenarios.json";
 import crossLinks from "./connections.json";
 import experimentData from "./experiment-links.json";
@@ -10,7 +11,7 @@ import provenance from "./source.json";
 import type { ConceptNote, ExperimentLink, KnowledgeCategory, KnowledgeQuestion, StudyScenario } from "./types";
 
 interface ContentPack { questions: KnowledgeQuestion[]; concepts: ConceptNote[] }
-const packs = [jsTs, reactFrontend, systemsWeb, supplemental] as unknown as ContentPack[];
+const packs = [jsTs, reactFrontend, systemsWeb, supplemental, foundations] as unknown as ContentPack[];
 export const categories = categoryData as KnowledgeCategory[];
 const links = crossLinks as Record<string, string[]>;
 export const concepts: ConceptNote[] = packs.flatMap((pack) => pack.concepts).map((concept) => ({ ...concept, relatedConceptIds: [...new Set([...concept.relatedConceptIds, ...(links[concept.id] ?? [])])] }));

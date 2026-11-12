@@ -104,7 +104,7 @@ test("390px 직접 진입: 키보드 단계 이동·실행·초기화와 넘침 
 test("상태 개념 노트의 읽기 예제에서 실제 동작 실습으로 이동한다", async ({ page }) => {
   await page.goto("/notes/react-state-snapshot");
   await expect(page.getByText("동작을 설명하는 읽기 전용 예제입니다.", { exact: true })).toBeVisible();
-  await page.getByRole("region", { name: "직접 실행해 보기" }).getByRole("link", { name: "상태 스냅샷과 업데이트 대기열 · 동작 실습" }).click();
+  await page.getByRole("region", { name: "직접 실행해 보기" }).locator('a[href="/practice/react-state"]').click();
   await expect(page).toHaveURL("/practice/react-state");
   const replace = page.getByTestId("counter-replace");
   const updater = page.getByTestId("counter-updater");
