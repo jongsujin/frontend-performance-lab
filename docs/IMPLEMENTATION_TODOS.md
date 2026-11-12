@@ -591,3 +591,37 @@ T32의 ‘심화는 접어서 선택’은 초기 구현 기록이며 T33에서 
 ### T32·T33 PR 제출
 
 사용자의 로컬 검토 승인 후 두 작업을 함께 제출한다. 위의 커밋·push·PR 미수행 표기는 각 로컬 검토 시점의 기록이다. 커밋과 GitHub 작업은 개인 계정 jongsujin만 사용하며 배포·자동 병합은 수행하지 않는다.
+
+## T34. 문서형 인상을 줄이는 학습 UI 개선 (2026-11-12)
+
+선행: T32·T33. 별도 브랜치 `feat/learning-workspace-polish`.
+
+- [x] 홈의 실제 Promise 퀴즈 코드 일부 미리보기와 기술별 구체적인 학습 범위 표시
+- [x] 네 단계 커리큘럼 구획, 개념 상세의 데스크톱 학습 안내·읽기 영역 분리, 모바일 단일 흐름
+- [x] 중립 표면·일관된 간격/곡률·주요 행동 강조·키보드 초점·reduced-motion 적용
+- [x] 기존 학습 본문·섹션 순서·실험 실행/측정/저장 로직 보존 및 연관 브라우저 흐름 검증
+
+검증: `npm run typecheck`, `npm run lint`, `npm run build`(322경로), home/curriculum/knowledge/subjects/quiz/request-race/react-state/scenario E2E 24건 통과. 마지막 홈 수정 뒤 typecheck/lint/build 및 home E2E 3건 재통과. `git diff --check` 통과. 홈 데스크톱·390px, Next.js 입문 노트 모바일을 시각 확인. 상세 방향·변경·출처·실행 명령·검증 경계는 `docs/UI_POLISH.md` 참고. 원본 Unslop은 개인 Codex 스킬 폴더에 설치했고 앱 의존성은 추가하지 않았다. 전체 E2E·새 성능 측정·커밋·push·PR·배포는 수행하지 않았다. production 로컬 미리보기 `http://127.0.0.1:3101` 유지.
+
+## T35. 흑백 학습 공간으로 UI 재작업 (2026-11-12)
+
+선행: T34 로컬 시안 검토. 사용자가 밝은 배경·녹색 강조 시안을 채택하지 않아
+제공한 검정/회색 참고 화면에 맞춰 같은 브랜치에서 다시 작업했다.
+
+- [x] 순수 무채색 ramp·232px 공통 사이드바·절제된 제목과 작은 카드로 재구성
+- [x] 홈·커리큘럼·노트·퀴즈·React·요청 경쟁·시나리오·측정/기록의 표면과 컨트롤 통일
+- [x] 모바일 메뉴 열기/이동 후 닫기·키보드 초점·reduced-motion·가로 넘침 검증
+- [x] 학습 콘텐츠·섹션 순서·실행/계측/Worker/저장 로직 보존 및 기존 브라우저 흐름 확인
+
+검증: typecheck/lint/build(322경로) 통과. home/curriculum/knowledge/subjects/quiz/request-race/react-state/scenario/runs E2E 28건 중 27건 통과 후, 사이드바 추가로 중복된 React 테스트 링크 선택자를 홈 카드로 한정하여 React 3건 재통과. 데스크톱·390px 화면과 실제 기본 정렬 결과/저장 기록 선택·상세를 확인했다. 주요 글/버튼 대비 15.74:1, 보조 글/올린 표면 6.31:1. 세부 검증 경계·T34 시안 이력·출처는 `docs/UI_POLISH.md` 참고. 전체 E2E·기준 성능 측정·배포·커밋·push·PR은 이 로컬 구현에서 수행하지 않았다.
+
+## T36. 승인된 흑백 디자인에 라이트 모드 추가 (2026-11-12)
+
+선행: 사용자 T35 디자인 승인. 기본 다크와 기존 레이아웃을 유지하고 라이트 선택만 추가한다.
+
+- [x] 공통 색 역할 토큰과 무채색 라이트 ramp를 추가하고 코드·표·결과 차트·hover·초점을 대응
+- [x] 데스크톱/접힌 모바일 메뉴 밖에서 접근할 수 있는 키보드 테마 버튼 제공
+- [x] 유효한 선택만 localStorage에 저장·첫 페인트 전 복원, 저장소 차단 시 탭 내 전환 유지
+- [x] 양방향 전환·이동/새로고침·첫 프레임·잘못된 값·저장소 실패·모바일 메뉴 공존 검증
+
+검증: `npm run typecheck`, `npm run lint`, `npm run build`(322경로), `npm run test:e2e -- tests/e2e/theme.spec.ts tests/e2e/quiz.spec.ts tests/e2e/react-state.spec.ts tests/e2e/runs.spec.ts` 13건 통과. 다크 홈과 라이트 홈/노트/퀴즈/실제 정렬 결과/390px 홈 시각 검토. 라이트 본문 대비 17.18:1·보조 글 5.52:1·버튼 17.93:1. `git diff --check` 통과. 실행/계측/저장 계약·콘텐츠·의존성 변경 없음. 세부 구현과 검증 경계는 `docs/UI_POLISH.md` T36 참고. 전체 E2E·기준 성능 측정·배포·커밋·push·PR 갱신은 이 로컬 구현에서 수행하지 않았다.

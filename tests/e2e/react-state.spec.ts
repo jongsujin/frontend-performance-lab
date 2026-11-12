@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 test("홈에서 React 실습: 실제 독립 업데이트, 반복, 선택 예상과 초기화", async ({ page }) => {
   await page.goto("/");
-  await page.locator('a[href="/topics/react"]').click();
+  await page.locator('a.subject-card[href="/topics/react"]').click();
   await expect(page).toHaveURL("/topics/react");
   await expect(page.getByText("준비 중", { exact: true })).toHaveCount(0);
   await page.locator('a[href="/practice/react-state"]').click();
