@@ -10,7 +10,7 @@ import { StudyReferences } from "../../../features/knowledge/StudyReferences";
 export const dynamicParams = false;
 export function generateStaticParams() { return questions.map(({ id }) => ({ id })); }
 type Props = { params: Promise<{ id: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> { return { title: `${getQuestion((await params).id)?.title ?? "학습 질문"} | Frontend Performance Lab` }; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { return { title: `${getQuestion((await params).id)?.title ?? "학습 질문"} | Fanta Lab` }; }
 export default async function QuestionPage({ params }: Props) {
   const question = getQuestion((await params).id); if (!question) notFound();
   const subject = subjectForConcept(question.conceptIds[0]);

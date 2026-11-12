@@ -5,7 +5,7 @@ import { LearningHeader } from "../../../features/learning/LearningHeader";
 import { StatePractice } from "../../../features/learning/state-practice/StatePractice";
 import { CodeWindow } from "../../../features/code/CodeWindow";
 
-export const metadata = { title: "상태 스냅샷과 업데이트 대기열 | Frontend Performance Lab" };
+export const metadata = { title: "상태 스냅샷과 업데이트 대기열 | Fanta Lab" };
 // Fixed repository path, read from the same source compiled into this build.
 const source = readFileSync(join(process.cwd(), "src/features/learning/state-practice/updates.ts"), "utf8");
 // Extract the actual three calls; fail the build if the displayed contract drifts.
