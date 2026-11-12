@@ -5,7 +5,10 @@ test("홈에서 준비 상태와 문서 연결을 확인할 수 있다", async (
   await expect(page).toHaveTitle("Frontend Performance Lab");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "출력 순서 퀴즈 시작" })).toHaveAttribute("href", "/learn/microtasks");
-  await expect(page.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/jongsujin/frontend-performance-lab");
+  await expect(page.locator('a[href*="github.com/jongsujin/frontend-performance-lab"]')).toHaveCount(0);
+  const icon = await page.request.get("/favicon.ico");
+  expect(icon.ok()).toBe(true);
+  expect((await icon.body()).subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]));
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "본문으로 건너뛰기" })).toBeFocused();
   await page.screenshot({ path: "test-results/home-desktop.png", fullPage: true });
