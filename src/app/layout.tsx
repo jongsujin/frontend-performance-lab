@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { LearningSidebar } from "../features/learning/LearningSidebar";
 import { FeedbackFooter } from "../features/feedback/FeedbackFooter";
 import "./globals.css";
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main">본문으로 건너뛰기</a>
         <LearningSidebar />
         <div className="app-content">{children}<FeedbackFooter /></div>
+        <Analytics />
       </body>
     </html>
   );
