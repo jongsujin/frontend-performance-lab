@@ -4,6 +4,10 @@
 
 같은 합성 이벤트의 정렬을 sync·Promise Microtask·Worker cold·Worker warm으로 실행해 계산 시간, 완료 시간, 메인 스레드 Long Task를 구분한다. Promise가 별도 스레드라는 가정이나 Worker 총시간의 우위를 전제하지 않는다. 입력 반응은 독립 입력창과 frame 표시로 체험하며 수치/INP로 기록하지 않는다.
 
+## 보관 기준 실행의 가용성
+
+2026-11-16 공개 준비에서 기존 Chrome trace Release를 삭제했다. 보관 기준 실행의 JSON·CSV와 당시 검산 기록은 유지하지만, 새 clone에는 원래 trace가 없어 기존 `verify-baseline.py`의 전체 trace 대조를 완료할 수 없다. 아래 자동 수집 절차는 새 trace를 생성한 경우에 적용한다. 원본 커밋 해시는 [이력 재작성 안내](HISTORY_REWRITE.md)의 대응표로 찾는다.
+
 ## 코드·환경 고정
 
 1. 재현할 Git 커밋으로 이동하고 `git status --short`가 비어 있는지 확인한다. 원본이 바뀌면 기존 기준 실행 디렉터리를 덮어쓰지 않는다.
@@ -51,4 +55,4 @@ python3 scripts/verify-baseline.py results/main-thread/1.1.0/실제-baselineId
 
 `verify-baseline.py`는 앱 통계 코드를 가져오지 않고 Python 표준 `statistics`로 중앙값·표본 수를 재계산하고 CSV와 JSON의 표본/단위를 대조한다. trace 진단에서도 User Timing duration과 메인 스레드 관측 범위를 검산한다. 원본 파일 SHA-256을 생성한다.
 
-측정 구간과 한계는 [계측 계약](MEASUREMENT_BOUNDARIES.md)을 따른다. 코드·원본 결과 커밋의 영구 링크를 보고서에 남긴다. 큰 trace는 Release asset로 올려 정확한 URL·해시를 기록한다. 배포에서 측정했다면 실제 URL·배포 버전을 함께 기록하며, 로컬 주소를 공개 데모 주소로 부르지 않는다.
+측정 구간과 한계는 [계측 계약](MEASUREMENT_BOUNDARIES.md)을 따른다. 코드·원본 결과 커밋의 영구 링크를 보고서에 남긴다. 큰 trace는 공개 전에 로컬 경로·개인정보 포함 여부를 검토한다. 별도로 배포하는 경우에만 실제 다운로드 URL·해시를 기록한다. 배포에서 측정했다면 실제 URL·배포 버전을 함께 기록하며, 로컬 주소를 공개 데모 주소로 부르지 않는다.

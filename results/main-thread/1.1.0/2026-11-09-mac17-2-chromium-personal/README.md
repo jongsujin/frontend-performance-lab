@@ -1,7 +1,7 @@
 # main-thread@1.1.0 기준 실행
 
 - baselineId: `2026-11-09-mac17-2-chromium-personal`
-- 실제 코드: [`779dcc4`](https://github.com/jongsujin/frontend-performance-lab/commit/779dcc48e4b2c77378940ac6970e49b6a2e66433) · 깨끗한 production 빌드, dirty 없음
+- 실제 코드 (수집 당시 해시, 링크는 동일 트리의 재작성 커밋): [`779dcc4`](https://github.com/jongsujin/frontend-performance-lab/commit/a032b6f8a0778acb6c013928e7d7cd47c15feb94) · 깨끗한 production 빌드, dirty 없음
 - 수집: 2026-11-09T04:48:44.405Z → 2026-11-09T04:50:19.894Z
 - 환경: macOS 26.5.1, Mac17,2, arm64, 16 GiB, 10 logical CPUs, AC 전원
 - 브라우저: Chromium 158.0.8127.18, headless Playwright. DevTools UI 닫힘, CPU rate 1, network emulation 없음, reduced-motion false
@@ -32,7 +32,9 @@ JSON 원본: [1만](10000.json), [10만](100000.json), [100만](1000000.json). C
 
 ## 별도 trace와 재계산
 
-진단 원본: [JSON](trace-1000000.json), [CSV](trace-1000000.csv). 압축 trace는 Git 저장소에 넣지 않고 [Release asset](https://github.com/jongsujin/frontend-performance-lab/releases/download/baseline-main-thread-1.1.0-2026-11-09/trace-1000000.chrome.json.gz)으로 제공한다. 실제 크기 3,965,274 bytes, SHA-256 `adf93b0b65ac0b0be0353888d483c02d2715a3417384b95f6ded75437edc74f1`. 내려받아 이 디렉터리의 `trace-1000000.chrome.json.gz`로 저장한 뒤 검산한다.
+진단 실행의 표본 원본: [JSON](trace-1000000.json), [CSV](trace-1000000.csv). Chrome trace 압축 파일은 2026-11-16 공개 준비 과정에서 Release와 함께 삭제했으며 현재 다운로드를 제공하지 않는다. manifest의 `traceAsset` URL·해시·크기는 수집 당시 기록으로 보존하며 유효한 다운로드 안내가 아니다. JSON·CSV·당시 검산 결과와 해시는 변경하지 않았다.
+
+아래 검산 명령은 로컬에 원래 `trace-1000000.chrome.json.gz`를 보유한 경우 전체 실행할 수 있다. 새 clone에는 trace 파일이 없으므로 전체 trace 대조를 실행할 수 없다. 검산 스크립트는 파일을 자동 다운로드하지 않는다. 새 수집과 검산은 [재현 절차](../../../../docs/EXPERIMENT_PROTOCOL.md)를 따른다. 커밋 해시 대응은 [이력 재작성 안내](../../../../docs/HISTORY_REWRITE.md)에 있다.
 
 ```sh
 python3 scripts/verify-baseline.py results/main-thread/1.1.0/2026-11-09-mac17-2-chromium-personal
